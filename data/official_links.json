@@ -1,0 +1,89 @@
+{
+  "accessed_date": "16 December 2026",
+  "instruments": [
+    {
+      "id": "reg_2023_1115",
+      "title": "Regulation (EU) 2023/1115 (the EUDR)",
+      "date": "31 May 2023 (consolidated 26 Dec 2025)",
+      "weight": "Binding",
+      "summary": "Basic law establishing scope, definitions (Art. 2), three conditions (Art. 3), due diligence (Arts. 8–13), benchmarking (Art. 29), cooperation (Art. 30), and enforcement.",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023R1115-20251226"
+    },
+    {
+      "id": "reg_2025_2650",
+      "title": "Regulation (EU) 2025/2650 (Simplification & Timeline Amendment)",
+      "date": "19 December 2025 (in force 26 Dec 2025)",
+      "weight": "Binding",
+      "summary": "Only first operators file a due diligence statement; simplified declaration for micro/small primary operators in low-risk countries; updated check rates & dates (30 Dec 2026 / 30 Jun 2027); Chapter 49 printed products removed.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj"
+    },
+    {
+      "id": "impl_reg_2025_1093",
+      "title": "Commission Implementing Regulation (EU) 2025/1093 (Country Benchmarking)",
+      "date": "22 May 2025",
+      "weight": "Binding",
+      "summary": "Official list of low-risk and high-risk countries under Art. 29; all other countries are standard risk by default.",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj/eng"
+    },
+    {
+      "id": "del_reg_2026_2102",
+      "title": "Commission Delegated Regulation (EU) 2026/2102 (Annex I Update)",
+      "date": "13 July 2026 (OJ 17 September 2026)",
+      "weight": "Binding",
+      "summary": "Removed cattle hides/leather, certain rubber goods, and sowing soya; added soluble coffee, frozen bovine tongues, and palm-oil oleochemicals effective 30 December 2027.",
+      "url": "https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj"
+    },
+    {
+      "id": "guidance_2026_3896",
+      "title": "Commission Notice C/2026/3896 (EUDR Guidance Document)",
+      "date": "20 July 2026",
+      "weight": "Non-binding guidance",
+      "summary": "Explains operator roles, due diligence, Art. 2(40) legality, product scope, certification (ch. 10), and agroforestry / agricultural use (ch. 11).",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/3896/oj"
+    }
+  ],
+  "portals": [
+    {
+      "id": "ec_eudr_main",
+      "title": "European Commission — EU Deforestation Regulation (DG Environment)",
+      "use": "Background, policy objectives, and official publications",
+      "url": "https://environment.ec.europa.eu/topics/forests/deforestation/eu-deforestation-regulation-eudr_en"
+    },
+    {
+      "id": "green_forum_impl",
+      "title": "Commission Green Forum — Implementing the EUDR",
+      "use": "Roles, due diligence steps, timeline, and official glossary",
+      "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
+    },
+    {
+      "id": "green_forum_countries",
+      "title": "Commission Green Forum — Countries & Partnerships",
+      "use": "Art. 30 cooperation with producer countries and Team Europe support",
+      "url": "https://green-forum.ec.europa.eu/countries-and-partnerships_en"
+    },
+    {
+      "id": "green_forum_risk_list",
+      "title": "Commission Green Forum — Country Classification List",
+      "use": "Live official low, standard, and high risk tier lookup",
+      "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/eudr-cooperation-and-partnerships/country-classification-list_en"
+    },
+    {
+      "id": "green_forum_is",
+      "title": "Commission Green Forum — EUDR Information System",
+      "use": "How due diligence statements and simplified declarations are filed in TRACES",
+      "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en"
+    },
+    {
+      "id": "itc_repositories",
+      "title": "EUDR Legislation & Certifications Repositories (EC & ITC)",
+      "use": "Opened 11 Dec 2026: where producer governments submit national legislation",
+      "url": "https://lcr.intracen.org/"
+    },
+    {
+      "id": "team_europe",
+      "title": "Team Europe Initiative on Deforestation-free Value Chains",
+      "use": "Technical assistance and partner-country support (EUR 81.5M+ across 26+ countries)",
+      "url": "https://zerodeforestationhub.eu/"
+    }
+  ]
+}

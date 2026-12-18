@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E5A68" />
+  <title>From Plot to Port — Facilitating Access to EU Markets under the EUDR</title>
+  <meta name="description" content="Evidence-based decision aid and learning guide for African governments on the EU Deforestation Regulation (EUDR), from plot to port." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="From Plot to Port Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V12" /><path d="M12 12C12 7 16 4 21 4c0 5-3 9-9 8Z" /><path d="M12 15C12 10 8 7 3 7c0 5 3 9 9 8Z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">From Plot to Port</span>
+          <span class="brand-sub">Governments &amp; EUDR Market Access</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#why-it-matters" class="nav-link" data-route="why-it-matters">Why it matters</a>
+        <a href="#plot-to-port" class="nav-link" data-route="plot-to-port">From plot to port</a>
+        <a href="#what-to-do" class="nav-link" data-route="what-to-do">What to do</a>
+        <a href="#lessons" class="nav-link" data-route="lessons">Lessons</a>
+        <a href="#cases" class="nav-link" data-route="cases">Cases &amp; sources</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <a href="#why-it-matters/dashboard" class="btn btn-primary btn-sm" id="nav-cta-explore">Explore your country</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="orientation-mount"></div>
+
+  <main id="main-content" tabindex="-1"></main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-credit">
+        <strong>Prepared by a team from the World Bank Group · Financed by the Umbrella Facility for Trade Trust Fund</strong>
+        <div class="footer-credit-actions">
+          <span class="footer-updated">Last updated: December 2026</span>
+          <a href="#about-data" class="btn-ed-link" style="font-weight:500;">About the Data</a>
+          <a href="#team" class="btn-ed-link" id="btn-open-team">Meet the Team →</a>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <span>Prototype &amp; Disclaimer (Work in Progress): This website is an experimental prototype developed for informational and educational purposes only and must not be used for decision-making.</span>
+        <button type="button" class="btn-ed-link footer-disclaimer-btn" id="btn-open-disclaimer">
+          Read Full Legal Disclaimer →
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="disclaimer-modal-backdrop" id="disclaimer-modal" role="dialog" aria-modal="true" aria-labelledby="disclaimer-modal-title" hidden>
+    <div class="disclaimer-modal card">
+      <div class="disclaimer-modal-head">
+        <h2 id="disclaimer-modal-title" style="margin:0; font-size:1.15rem;">Prototype Status &amp; Full Legal Disclaimer</h2>
+        <button type="button" class="modal-close-btn" id="btn-close-disclaimer" aria-label="Close legal disclaimer">✕</button>
+      </div>
+      <div class="disclaimer-modal-body">
+        <p>This website is an experimental prototype and work in progress developed for informational and educational purposes only. It is provided “as is” without warranty of any kind, express or implied, including as to accuracy, completeness, currency, or fitness for a particular purpose.</p>
+        <p>Nothing on this website constitutes legal, regulatory, customs, or compliance advice, and this prototype must not be relied upon for commercial, sourcing, export, customs clearance, or EU Deforestation Regulation (EUDR) compliance decisions. Enterprises and operators remain solely responsible for verifying all applicable EU and national legal requirements with qualified legal counsel and competent authorities.</p>
+        <p>The findings, interpretations, and tools presented herein—including country summaries, trade data profiles, readiness diagnostics, and third-party references—are those of the project team and do not necessarily reflect the views of the World Bank Group, its Executive Directors, or the governments they represent. The World Bank Group does not guarantee the accuracy of external data or endorse third-party websites.</p>
+        <p>Neither the World Bank Group nor the Umbrella Facility for Trade Trust Fund donors assume any liability for any errors, omissions, losses, penalties, or customs delays arising directly or indirectly from the use of this prototype.</p>
+      </div>
+      <div class="disclaimer-modal-foot">
+        <span class="footer-updated">Last updated: December 2026</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-ack-disclaimer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

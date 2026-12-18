@@ -1,0 +1,9 @@
+{
+  "name": "From Plot to Port — EUDR Readiness Navigator",
+  "short_name": "Plot to Port",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0E5A68",
+  "description": "Facilitating Access to EU Markets under the EUDR: country exposure dashboard, six plot-to-port themes, readiness planner, and Ndorana simulation."
+}

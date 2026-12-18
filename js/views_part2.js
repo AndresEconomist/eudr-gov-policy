@@ -1,0 +1,323 @@
+import { commLabel, getContent, getLang } from "./i18n.js";
+import { esc } from "./utils.js";
+
+const PLAN_STORAGE_KEY = "eudr_plot_to_port_plan_v1";
+
+function getProposalIds() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || "null");
+    return new Set(saved?.selectedInterventions || ["INT_T1_BASE", "INT_T1_REG", "INT_T3_TRAC", "INT_T5_MON"]);
+  } catch (_) {
+    return new Set(["INT_T1_BASE", "INT_T1_REG", "INT_T3_TRAC", "INT_T5_MON"]);
+  }
+}
+
+function toggleProposalId(id) {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || "{}"); } catch (_) {}
+  const cur = new Set(saved.selectedInterventions || ["INT_T1_BASE", "INT_T1_REG", "INT_T3_TRAC", "INT_T5_MON"]);
+  if (cur.has(id)) cur.delete(id);
+  else cur.add(id);
+  saved.selectedInterventions = [...cur];
+  try { localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+}
+
+function needsCountryReview(title) {
+  return /cameroon|gabon|ghana/i.test(title);
+}
+
+export function renderPart2(mount, themeParam = "T1") {
+  const lang = getLang();
+  const { ACTORS, COMMODITIES, EIGHT_LESSONS, INTERVENTION_FINANCING, INTERVENTIONS, THEMES } = getContent(lang);
+  let activeThemeId = THEMES.some((t) => t.id === themeParam) ? themeParam : "T1";
+  let actorFilter = "all";
+  let commFilter = "All";
+
+  const L = lang === "fr" ? {
+    kicker: "Partie 2 · De la parcelle au port",
+    h1: "Six thèmes de préparation : ce qu’il faut prouver et qui agit",
+    sub: "Chaque thème suit la même trame — question de l’acheteur, exemples comparés, coûts documentés et mesures à ajouter à votre proposition.",
+    thWord: "Thème", actorLbl: "Filtrer par acteur :", commLbl: "Matière première :",
+    propBtn: "Ma proposition", buyerQ: "La question de l’acheteur",
+    mustProve: "Ce que l’acheteur doit prouver :", whyGov: "Pourquoi l’État a un rôle :",
+    govDo: "Ce que l’État peut faire", privDo: "Ce que fait le secteur privé et action conjointe",
+    joint: "Agir ensemble :", paired: "Expériences comparées : ce qui a fonctionné vs pourquoi c’est plus difficile qu’il n’y paraît",
+    worked: "Ce qui a fonctionné (conditions, source et année)", struggled: "Pourquoi c’est plus difficile (mécanisme et signal d’alerte)",
+    costsQ: "Fourchettes de coûts documentées, questions et zones d’ombre",
+    costsH: "Fourchettes de coûts documentées", qMin: "Questions pour votre ministère", qInd: "Questions pour la filière",
+    unknown: "Ce que nous ne savons pas :", menuH: "Menu d’interventions",
+    addProp: "+ Ajouter à ma proposition", addedProp: "Ajouté à la proposition ✓",
+    nextStep: "Étape suivante :", nextTh: "Continuer vers le thème", goP3: "Aller à la Partie 3 : Planificateur et simulation →"
+  } : lang === "es" ? {
+    kicker: "Parte 2 · De la parcela al puerto",
+    h1: "Seis temas de preparación: qué debe probarse y quién actúa",
+    sub: "Cada tema sigue la misma estructura: pregunta del comprador, casos comparados, costes documentados e intervenciones listas para su propuesta.",
+    thWord: "Tema", actorLbl: "Filtrar por actor:", commLbl: "Materia prima:",
+    propBtn: "Mi propuesta", buyerQ: "La pregunta del comprador",
+    mustProve: "Qué debe probar el comprador:", whyGov: "Por qué interviene el Gobierno:",
+    govDo: "Qué puede hacer el Gobierno", privDo: "Qué hace el sector privado y acción conjunta",
+    joint: "Trabajar juntos:", paired: "Casos comparados: qué funcionó frente a por qué es más difícil de lo que parece",
+    worked: "Qué funcionó (condiciones, fuente y año)", struggled: "Por qué es más difícil (mecanismo y señal de alerta)",
+    costsQ: "Rangos de costes documentados, preguntas y brechas de evidencia",
+    costsH: "Rangos de costes documentados", qMin: "Preguntas para su ministerio", qInd: "Preguntas para la industria",
+    unknown: "Qué no sabemos:", menuH: "Menú de intervenciones",
+    addProp: "+ Añadir a mi propuesta", addedProp: "Añadido a la propuesta ✓",
+    nextStep: "Siguiente paso:", nextTh: "Continuar al tema", goP3: "Ir a la Parte 3: Planificador y simulación →"
+  } : {
+    kicker: "Part 2 · From plot to port",
+    h1: "Six Readiness Themes: What Must Be Proven & Who Acts",
+    sub: "Every theme follows the same structure—opening with the EU buyer's question, pairing what worked with what struggled, and listing costed interventions you can add directly to your ministerial proposal.",
+    thWord: "Theme", actorLbl: "Filter by Actor (\"What is my part?\"):", commLbl: "Commodity:",
+    propBtn: "My Proposal", buyerQ: "The Buyer's Question",
+    mustProve: "What the buyer must prove:", whyGov: "Why government has a role:",
+    govDo: "What Government Can Do", privDo: "What the Private Sector Does & Joint Action",
+    joint: "Working together:", paired: "What Others Have Done vs. Why It Is Harder Than It Looks (Paired Evidence)",
+    worked: "What worked (with conditions, source & year)", struggled: "Why it is harder than it looks (mechanism & warning sign)",
+    costsQ: "Documented Cost Ranges, Diagnostic Questions & Evidence Gaps",
+    costsH: "Documented Cost Ranges", qMin: "Questions to ask in your ministry", qInd: "Questions to ask industry",
+    unknown: "What we do not know:", menuH: "Intervention Menu",
+    addProp: "+ Add to My Proposal", addedProp: "Added to Ministerial Proposal ✓",
+    nextStep: "Next step:", nextTh: "Continue to Theme", goP3: "Go to Part 3: Planning Tool & Simulation →"
+  };
+
+  function draw() {
+    const th = THEMES.find((t) => t.id === activeThemeId) || THEMES[0];
+    const nextTh = THEMES.find((t) => t.num === th.num + 1);
+
+    const matchingInts = INTERVENTIONS.filter((item) => {
+      if (item.theme !== th.id) return false;
+      const actorOk = actorFilter === "all" || item.actors.includes(actorFilter);
+      const commOk = commFilter === "All" || item.commodities.includes(commFilter);
+      return actorOk && commOk;
+    });
+
+    const relatedLessons = EIGHT_LESSONS.filter((l) => l.themes.includes(th.id));
+    const proposalIds = getProposalIds();
+    const activeActorLabel = (ACTORS.find((a) => a.id === actorFilter) || ACTORS[0]).label;
+
+    mount.innerHTML = `
+      <div class="container page-wrap">
+        <div class="page-header">
+          <span class="kicker">${esc(L.kicker)}</span>
+          <h1>${esc(L.h1)}</h1>
+          <p>${esc(L.sub)}</p>
+        </div>
+
+        <div class="theme-pills" role="tablist" aria-label="Six EUDR Readiness Themes">
+          ${THEMES.map((t) => {
+            const isAct = t.id === th.id;
+            return `
+              <button
+                class="theme-pill-btn ${isAct ? "active" : ""}"
+                style="${isAct ? `background:${t.color};` : `border-top:3px solid ${t.color};`}"
+                data-theme="${t.id}"
+              >
+                <span class="tp-num">${esc(L.thWord)} ${t.num}</span>
+                <span class="tp-name">${esc(t.name)}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <label for="actor-filter">${esc(L.actorLbl)}</label>
+            <select id="actor-filter">
+              ${ACTORS.map((a) => `<option value="${esc(a.id)}" ${a.id === actorFilter ? "selected" : ""}>${esc(a.label)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="comm-filter">${esc(L.commLbl)}</label>
+            <select id="comm-filter">
+              ${COMMODITIES.map((c) => `<option value="${esc(c)}" ${c === commFilter ? "selected" : ""}>${esc(commLabel(c, lang))}</option>`).join("")}
+            </select>
+          </div>
+          <span style="font-size:0.84rem; color:var(--ink-muted); margin-left:auto;">${esc(th.regCodes)}</span>
+          <a href="#what-to-do/planner" class="btn btn-primary btn-sm">${esc(L.propBtn)} (${proposalIds.size}) →</a>
+        </div>
+
+        ${actorFilter !== "all" ? `
+          <div class="callout" style="margin-bottom:18px;">
+            <strong>Ministry Lens Active — ${esc(activeActorLabel)}:</strong> Highlighting interventions and actions where <strong>${esc(activeActorLabel)}</strong> holds a lead or co-financing role.
+          </div>
+        ` : ""}
+
+        <div class="card" style="border-top:5px solid ${th.color}; margin-bottom:20px;">
+          <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:${th.color}; margin-bottom:4px;">
+            ${esc(L.thWord)} ${th.num}: ${esc(th.name)} — ${esc(L.buyerQ)}
+          </div>
+          <h2 style="margin:0 0 12px; font-size:1.5rem;">« ${esc(th.buyerQuestion)} »</h2>
+          <p class="prose" style="margin:0 0 12px;"><strong>${esc(L.mustProve)}</strong> ${esc(th.whatBuyerMustProve)}</p>
+          <p class="prose" style="margin:0; color:var(--ink-muted);"><strong>${esc(L.whyGov)}</strong> ${esc(th.whyGovRole)}</p>
+        </div>
+
+        ${th.subPages ? `
+          <div class="grid-2" style="margin-bottom:20px;">
+            <div class="card" style="border-left:4px solid ${th.color}; background:var(--bg-canvas);">
+              <h3 style="margin:0 0 6px; font-size:1.05rem; color:${th.color};">${esc(th.subPages.credibility.title)}</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">${esc(th.subPages.credibility.summary)}</p>
+            </div>
+            <div class="card" style="border-left:4px solid var(--accent); background:var(--bg-canvas);">
+              <h3 style="margin:0 0 6px; font-size:1.05rem; color:var(--accent);">${esc(th.subPages.marketStrategy.title)}</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">${esc(th.subPages.marketStrategy.summary)}</p>
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <h3 style="margin:0 0 10px; font-size:1.08rem; color:${th.color};">${esc(L.govDo)}</h3>
+            <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:0.93rem;">
+              <li>${esc(th.govCanDo.policyLaw)}</li>
+              <li>${esc(th.govCanDo.publicSystems)}</li>
+              <li>${esc(th.govCanDo.institutions)}</li>
+              <li>${esc(th.govCanDo.supportFirms)}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px; font-size:1.08rem;">${esc(L.privDo)}</h3>
+            <ul style="margin:0 0 14px; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:0.93rem;">
+              ${th.privateDoes.map((p) => `<li>${esc(p)}</li>`).join("")}
+            </ul>
+            <div style="background:var(--bg-subtle); padding:12px 14px; border-radius:8px; font-size:0.9rem;">
+              <strong>${esc(L.joint)}</strong> ${esc(th.workingTogether)}
+            </div>
+          </div>
+        </div>
+
+        <details class="theme-sec" open>
+          <summary>
+            <span>${esc(L.paired)}</span>
+            <span class="badge badge-teal">${th.casesWorked.length} · ${th.casesStruggled.length}</span>
+          </summary>
+          <div class="sec-body grid-2">
+            <div>
+              <h4 style="margin:0 0 10px; color:var(--ok-pine);">${esc(L.worked)}</h4>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${th.casesWorked.map((c) => `
+                  <div style="border:1px solid var(--border); border-left:4px solid var(--ok-pine); border-radius:8px; padding:10px 12px;">
+                    <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+                      <strong>${esc(c.title)}</strong>
+                      ${needsCountryReview(c.title) ? `<span class="badge badge-muted" style="font-size:0.68rem;">Subject to country-team review</span>` : ""}
+                    </div>
+                    <p style="margin:4px 0; font-size:0.89rem;">${esc(c.detail)}</p>
+                    <div style="font-size:0.77rem; color:var(--ink-muted);">Source: ${esc(c.source)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 10px; color:var(--warn-terra);">${esc(L.struggled)}</h4>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                ${th.casesStruggled.map((c) => `
+                  <div style="border:1px solid var(--border); border-left:4px solid var(--warn-terra); border-radius:8px; padding:10px 12px; background:#FFFCFA;">
+                    <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+                      <strong>${esc(c.title)}</strong>
+                      ${needsCountryReview(c.title) ? `<span class="badge badge-muted" style="font-size:0.68rem;">Subject to country-team review</span>` : ""}
+                    </div>
+                    <p style="margin:4px 0; font-size:0.89rem;">${esc(c.mechanism)}</p>
+                    <div style="font-size:0.8rem; color:var(--warn-terra); font-weight:600;">Warning sign: ${esc(c.warning)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="theme-sec">
+          <summary>
+            <span>${esc(L.costsQ)}</span>
+            <span class="badge badge-muted">COSTS</span>
+          </summary>
+          <div class="sec-body">
+            <h4 style="margin:0 0 8px;">${esc(L.costsH)}</h4>
+            <ul style="margin:0 0 14px; padding-left:18px; font-size:0.92rem;">
+              ${th.costs.map((co) => `<li><strong>${esc(co.item)}:</strong> ${esc(co.range)} <span style="color:var(--ink-muted);">(${esc(co.source)})</span></li>`).join("")}
+            </ul>
+            <div class="grid-2">
+              <div>
+                <h4 style="margin:0 0 6px;">${esc(L.qMin)}</h4>
+                <ul style="margin:0; padding-left:18px; font-size:0.9rem;">${th.questionsMinistry.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <h4 style="margin:0 0 6px;">${esc(L.qInd)}</h4>
+                <ul style="margin:0; padding-left:18px; font-size:0.9rem;">${th.questionsIndustry.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
+              </div>
+            </div>
+            <p style="margin:14px 0 0; font-size:0.88rem; color:var(--ink-muted);"><strong>${esc(L.unknown)}</strong> ${esc(th.whatWeDoNotKnow)}</p>
+          </div>
+        </details>
+
+        <details class="theme-sec" open>
+          <summary>
+            <span>${esc(L.menuH)} — ${esc(L.thWord)} ${th.num}</span>
+            <span class="badge badge-teal">${matchingInts.length}</span>
+          </summary>
+          <div class="sec-body">
+            ${matchingInts.length ? `
+              <div class="grid-2">
+                ${matchingInts.map((it) => {
+                  const fin = INTERVENTION_FINANCING[it.id] || {};
+                  const inProp = proposalIds.has(it.id);
+                  const trackLbl = fin.track === "immediate_12m" ? "Start Right Away (0–12m)" : "World Bank / External Investment";
+                  return `
+                  <div style="border:1px solid ${inProp ? "var(--accent)" : "var(--border)"}; border-radius:10px; padding:14px 16px; background:${inProp ? "var(--accent-soft)" : "var(--bg-canvas)"};">
+                    <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                      <span class="badge ${fin.track === "immediate_12m" ? "badge-low" : "badge-teal"}">${esc(trackLbl)}</span>
+                      <span class="badge badge-muted">${esc(it.responseType)}</span>
+                    </div>
+                    <h4 style="margin:0 0 8px; font-size:1rem;">${esc(it.name)}</h4>
+                    <p style="margin:0 0 5px; font-size:0.86rem;"><strong>Government:</strong> ${esc(it.govRole)}</p>
+                    <p style="margin:0 0 5px; font-size:0.86rem;"><strong>Private sector:</strong> ${esc(it.privateRole)}</p>
+                    <p style="margin:0 0 5px; font-size:0.84rem; color:var(--ink-muted);"><strong>Financing fit:</strong> ${esc(fin.instrument || it.responseType)} · <strong>Range:</strong> ${esc(fin.budgetBand || it.costRange)}</p>
+                    <p style="margin:0 0 10px; font-size:0.81rem; color:var(--warn-terra);"><strong>Watch out:</strong> ${esc(it.warningSigns)}</p>
+                    <button type="button" class="btn ${inProp ? "btn-primary" : "btn-secondary"} btn-sm prop-toggle" data-pid="${it.id}">
+                      ${inProp ? esc(L.addedProp) : esc(L.addProp)}
+                    </button>
+                  </div>
+                `;
+                }).join("")}
+              </div>
+            ` : `<p style="color:var(--ink-muted);">No interventions match this exact actor + commodity filter in Theme ${th.num}. Reset filters to "All" to view the full menu.</p>`}
+          </div>
+        </details>
+
+        ${relatedLessons.length ? `
+          <div class="callout" style="margin-top:18px;">
+            <strong>Key Lesson Reminder:</strong> ${relatedLessons.map((l) => `#${l.id} ${esc(l.title)}`).join(" · ")}
+            <a href="#lessons" style="margin-left:8px; font-weight:600;">View all 8 lessons →</a>
+          </div>
+        ` : ""}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:24px; padding-top:18px; border-top:1px solid var(--border);">
+          <div class="prose" style="font-size:0.93rem; color:var(--ink-muted);">
+            <strong>${esc(L.nextStep)}</strong> ${esc(th.nextBridge)}
+          </div>
+          ${nextTh
+            ? `<button class="btn btn-primary" id="next-theme-btn">${esc(L.nextTh)} ${nextTh.num}: ${esc(nextTh.name)} →</button>`
+            : `<a href="#what-to-do" class="btn btn-primary">${esc(L.goP3)}</a>`
+          }
+        </div>
+      </div>
+    `;
+
+    mount.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeThemeId = btn.getAttribute("data-theme");
+        window.location.hash = `#plot-to-port/${activeThemeId}`;
+      });
+    });
+    mount.querySelector("#actor-filter").addEventListener("change", (e) => { actorFilter = e.target.value; draw(); });
+    mount.querySelector("#comm-filter").addEventListener("change", (e) => { commFilter = e.target.value; draw(); });
+    mount.querySelectorAll(".prop-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleProposalId(btn.getAttribute("data-pid"));
+        draw();
+      });
+    });
+    const nb = mount.querySelector("#next-theme-btn");
+    if (nb) nb.addEventListener("click", () => { window.location.hash = `#plot-to-port/${nextTh.id}`; });
+  }
+
+  draw();
+}
