@@ -1,4 +1,4 @@
-const CACHE_NAME = "plot-to-port-v11";
+const CACHE_NAME = "plot-to-port-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",

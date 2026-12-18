@@ -1,114 +1,112 @@
-// Contenido en español revisado y conforme a la terminología oficial EUR-Lex / CITES / FAO:
-// «De la parcela al puerto: el papel de los Gobiernos para facilitar el acceso a los mercados de la UE bajo el EUDR»
-// Terminología verificada: EUDR, EUTR, DDD (DDS), AVA, CLPI (FPIC), código SA, madera en rollo / trozas,
-// madera aserrada, chapa de madera / contrachapado, cadena de custodia (CdC), segregación física,
-// riesgo despreciable, preocupación fundada (art. 31), introducción en el mercado, financiación.
+// Contenido editorial en español (España) — lenguaje claro para responsables públicos y precisión jurídica EUDR
+// Base jurídica: Reglamento (UE) 2023/1115 modificado por el Reglamento (UE) 2025/2650, Reg. de Ejec. (UE) 2025/1093,
+// Reg. Delegado (UE) 2026/2102 y Orientaciones CE C(2026) 3896.
 
 export const APP_META_ES = {
   title: "De la parcela al puerto",
   fullTitle: "De la parcela al puerto: el papel de los Gobiernos para facilitar el acceso a los mercados de la UE bajo el EUDR",
-  subtitle: "Descubra qué pone en juego el Reglamento europeo sobre la deforestación para las exportaciones de su país, qué debe demostrarse de la parcela al puerto y cómo pueden actuar juntos Gobiernos e industria.",
-  contactOwner: "Andres F. Garcia, Economista Senior, Banco Mundial",
-  disclaimer: "Las señales de los datos públicos indican dónde son probables las brechas; nunca demuestran que un país tenga un problema. Esta herramienta no constituye asesoramiento jurídico, no certifica el cumplimiento y sus propuestas de programa son meramente indicativas."
+  subtitle: "Descubra qué exportaciones africanas están afectadas por las normas europeas contra la deforestación, qué deben probar los compradores del campo al puerto y cómo pueden actuar juntos Gobiernos y empresas.",
+  contactOwner: "Andres F. Garcia, Economista sénior, Banco Mundial",
+  disclaimer: "Las señales procedentes de datos públicos indican dónde es probable que existan brechas de preparación; nunca demuestran que un país tenga un incumplimiento. Esta herramienta no constituye asesoramiento jurídico, no certifica el cumplimiento y sus resultados son meramente indicativos."
 };
 
 export const CORE_MESSAGES_ES = [
-  "Las empresas cumplen; los Gobiernos abaratan el cumplimiento y lo hacen más creíble.",
-  "El cumplimiento protege el acceso al mercado; rara vez genera una prima de precio.",
-  "Las intervenciones dependen unas de otras: la secuencia y la combinación importan.",
-  "Verificar, no limitarse a aceptar declaraciones.",
-  "Financiar a las personas y los costes operativos, no solo la plataforma.",
-  "Conectarse a lo que ya existe antes de construir algo nuevo.",
-  "La cooperación regional es valiosa pero lenta: conviene empezar por pilotos bilaterales.",
-  "El sector privado es un socio, no un mero beneficiario."
+  "Las empresas tramitan las declaraciones; los Gobiernos construyen las bases compartidas.",
+  "Cumplir las normas protege el acceso al mercado europeo; rara vez trae un precio más alto.",
+  "Las reformas dependen unas de otras: el orden en que se actúa importa.",
+  "Compruebe los hechos sobre el terreno; nunca confíe solo en autodeclaraciones.",
+  "Presupueste el personal y los costes de funcionamiento, no solo el software.",
+  "Conéctese a lo que ya existe antes de construir desde cero.",
+  "Los acuerdos regionales llevan tiempo: empiece con un solo país vecino.",
+  "Trate al sector privado como socio coinversor, no solo como beneficiario."
 ];
 
 export const GLOSSARY_ES = [
-  { term: "Operador", cite: "Art. 2(15), art. 4 (modificado por el Regl. 2025/2650)", def: "Persona física o jurídica que introduce por primera vez un producto pertinente en el mercado de la UE o lo exporta desde la UE. Con arreglo al Reglamento (UE) 2025/2650, solo el primer operador presenta una declaración de diligencia debida (DDD / DDS)." },
-  { term: "Comerciante", cite: "Art. 2(17), art. 5", def: "Toda persona de la cadena de suministro distinta del operador que comercializa productos pertinentes en el mercado de la UE. Los comerciantes posteriores recopilan y conservan los números de referencia anteriores." },
-  { term: "Geolocalización", cite: "Art. 2(28)", def: "Coordenadas geográficas de las parcelas de producción: un punto (latitud y longitud) para parcelas de menos de 4 ha (y para todos los establecimientos bovinos), o un polígono para parcelas de más de 4 ha." },
-  { term: "Polígono", cite: "Art. 2(28)", def: "Figura cerrada de coordenadas de latitud y longitud que delimita el perímetro de una parcela de producción superior a 4 ha." },
-  { term: "Fecha límite", cite: "Art. 2(13)", def: "31 de diciembre de 2020. La tierra no debe haber sufrido deforestación (ni, en el caso de la madera, degradación forestal) después de esa fecha." },
-  { term: "Declaración de diligencia debida (DDD / DDS)", cite: "Art. 4, art. 33", def: "Declaración electrónica presentada por el operador de la UE en el Sistema de Información del EUDR, que confirma un riesgo despreciable de deforestación e ilegalidad y genera un número de referencia aduanero." },
-  { term: "Nivel de riesgo", cite: "Art. 29, Regl. de Ejecución (UE) 2025/1093", def: "Clasificación asignada al país de producción (riesgo bajo, estándar o alto). Determina el porcentaje mínimo de controles de las autoridades de la UE (1 %, 3 % o 9 %) y el acceso a la diligencia debida simplificada." },
-  { term: "Segregación física", cite: "Art. 9, art. 10(2)(j)", def: "Separación física estricta entre las materias primas conformes al EUDR y aquellas de origen desconocido o no conforme durante el transporte, almacenamiento y transformación (el balance de masas está prohibido)." },
-  { term: "Cadena de custodia (CdC)", cite: "Orientaciones C/2026/3896", def: "Registro documental continuo que vincula cada lote exportado con las parcelas exactas donde se cultivó o aprovechó la materia prima." },
-  { term: "Preocupación fundada", cite: "Art. 31", def: "Notificación respaldada por pruebas presentada por cualquier persona física o jurídica ante las autoridades competentes de la UE sobre un posible incumplimiento." }
+  { term: "Operador", cite: "Art. 2(15), Art. 4 (modificado por el Reg. 2025/2650)", def: "La persona física o jurídica que introduce por primera vez un producto cubierto en el mercado de la UE (o lo exporta desde la UE). Con las normas actualizadas, solo este primer operador presenta la declaración oficial." },
+  { term: "Comerciante", cite: "Art. 2(17), Art. 5 (modificado por el Reg. 2025/2650)", def: "Cualquier empresa posterior en la cadena que revende productos cubiertos en el mercado de la UE. Los comerciantes no presentan declaraciones; solo la primera empresa que compra directamente al operador de la UE conserva el número de referencia DDD durante 5 años." },
+  { term: "Geolocalización", cite: "Art. 2(28)", def: "La ubicación GPS exacta de la tierra donde se cultivó o aprovechó el producto: un único punto GPS para parcelas de 4 hectáreas o menos (y todas las explotaciones ganaderas), o un contorno completo para parcelas de más de 4 hectáreas." },
+  { term: "Polígono", cite: "Art. 2(28)", def: "Un contorno digital cerrado trazado en un mapa alrededor de una parcela agrícola o forestal mayor de 4 hectáreas, como dibujar la linde de una finca con coordenadas GPS." },
+  { term: "Fecha límite (cut-off)", cite: "Art. 2(13)", def: "31 de diciembre de 2020. La tierra no puede haber sido deforestada después de esa fecha y, en el caso de la madera, el bosque tampoco puede haber sido degradado después de esa fecha." },
+  { term: "Declaración de diligencia debida — DDD (DDS)", cite: "Art. 4, Art. 33", def: "La declaración electrónica que presenta el importador europeo en el portal de la UE confirmando que el riesgo de deforestación e ilegalidad es nulo o despreciable. Genera el número de referencia necesario en aduanas." },
+  { term: "Nivel de riesgo del país", cite: "Art. 29, Reg. de Ejec. (UE) 2025/1093", def: "La calificación asignada por la UE (Bajo, Estándar o Alto) a cada país productor. Fija las cuotas mínimas anuales de control de la UE —1 % de los operadores (Bajo), 3 % (Estándar) o 9 % de los operadores y 9 % del volumen (Alto)— y el acceso a comprobaciones simplificadas." },
+  { term: "Segregación física", cite: "Art. 9, Art. 10(2)(j)", def: "Mantener los lotes verificados y conformes con el EUDR físicamente separados de los lotes no verificados durante el transporte, el almacenamiento y la transformación. Mezclarlos sobre el papel («balance de masas») no está permitido." },
+  { term: "Cadena de custodia (CdC)", cite: "Orientaciones C/2026/3896", def: "El rastro documental o digital ininterrumpido que vincula cada envío exportado con las parcelas exactas donde se cultivó o aprovechó la materia prima." },
+  { term: "Preocupación fundada", cite: "Art. 31", def: "Una denuncia respaldada por pruebas que cualquier persona u organización puede enviar a las autoridades europeas para señalar un posible incumplimiento." }
 ];
 
 export const INTRO_SCREENS_ES = [
   {
     id: 1,
-    tag: "Pantalla 1 de 5 · Ámbito de aplicación",
-    title: "Siete materias primas y sus productos derivados",
-    keyIdea: "El EUDR cubre ganado bovino, cacao, café, palma aceitera, caucho, soja y madera, además de productos derivados específicos.",
-    body: "En virtud del Reglamento (UE) 2023/1115 (arts. 1–2, anexo I), los productos que se introduzcan en el mercado de la UE, se comercialicen en él o se exporten desde él deben cumplir la norma. El anexo I fue actualizado por el Reglamento (UE) 2025/2650 (exclusión del capítulo 49 sobre productos impresos) y el Reglamento Delegado (UE) 2026/2102 (exclusión de cueros y pieles bovinas y ciertos artículos de caucho; inclusión del café soluble y derivados oleoquímicos a partir del 30 de diciembre de 2027).",
-    cite: "Reglamento (UE) 2023/1115, arts. 1–2 y anexo I, modificado por los Reglamentos (UE) 2025/2650 y (UE) 2026/2102.",
+    tag: "Paso 1 de 5 · Qué productos cubre",
+    title: "Siete materias primas cotidianas — en bruto y transformadas",
+    keyIdea: "Las normas europeas cubren ganado bovino, cacao, café, aceite de palma, caucho, soja y madera, además de muchos productos elaborados con ellos.",
+    body: "Si un envío entra o sale de la Unión Europea y contiene una de estas siete materias primas —o un producto transformado incluido en la lista, como manteca de cacao, chocolate, madera aserrada, contrachapado, pasta, papel, neumáticos o muebles de madera—, las reglas se aplican. Las actualizaciones recientes excluyeron libros impresos, pieles/cuero y algunos artículos de caucho, y añadieron el café soluble y ciertos derivados de palma a partir del 30 de diciembre de 2027.",
+    cite: "Reglamento (UE) 2023/1115, arts. 1–2 y anexo I, modificado por el Reg. (UE) 2025/2650 y el Reg. Del. (UE) 2026/2102.",
     check: {
-      prompt: "Un ministerio pregunta: «Dado que nuestros exportadores envían manteca de cacao y madera aserrada en lugar de habas o madera en rollo, ¿están exentos?»",
+      prompt: "Un colega pregunta: «Nuestros exportadores envían manteca de cacao y madera aserrada en lugar de granos o trozas en bruto. ¿Estamos exentos?»",
       options: [
-        { label: "Sí: solo están cubiertas las materias primas agrícolas sin transformar.", correct: false, feedback: "Consecuencia: los envíos de manteca de cacao (código SA 1804) y madera aserrada (código SA 4407) quedarían bloqueados en las aduanas de la UE. El anexo I incluye expresamente estos productos transformados." },
-        { label: "No: el anexo I abarca tanto materias primas como productos derivados enumerados.", correct: true, feedback: "Correcto. Pasta, manteca y cacao en polvo, chocolate, madera aserrada, chapa de madera, pasta de papel, papel y muebles de madera figuran en el anexo I." }
+        { label: "Sí — solo se cubren materias primas agrícolas y trozas en bruto.", correct: false, feedback: "No es así. Los envíos de manteca de cacao y madera aserrada quedarían retenidos en aduanas de la UE, ya que la lista oficial incluye tanto materias primas como productos transformados." },
+        { label: "No — la lista cubre tanto materias primas como productos transformados específicos.", correct: true, feedback: "Exacto. Manteca de cacao, chocolate, madera aserrada, tableros, papel y muebles de madera figuran en la lista oficial europea." }
       ]
     }
   },
   {
     id: 2,
-    tag: "Pantalla 2 de 5 · Tres condiciones",
-    title: "Tres condiciones acumulativas, una sola declaración",
-    keyIdea: "Todo envío cubierto debe estar libre de deforestación, haber sido producido legalmente y contar con una declaración de diligencia debida (DDD / DDS).",
-    body: "El artículo 3 exige tres requisitos simultáneos: (1) estar libre de deforestación tras el 31 de diciembre de 2020 (y, en madera, libre de degradación forestal); (2) cumplir la legislación pertinente del país de producción en ocho ámbitos jurídicos (art. 2(40)); y (3) estar amparado por una DDD electrónica (o declaración simplificada para micro y pequeños operadores primarios en países de riesgo bajo).",
+    tag: "Paso 2 de 5 · Las tres reglas",
+    title: "Tres cosas que cada envío debe demostrar",
+    keyIdea: "Sin deforestación desde 2020, legal según las leyes de su país y respaldado por una declaración electrónica en la UE.",
+    body: "Antes de vender un producto cubierto en Europa, debe superar tres pruebas a la vez: (1) proceder de tierras no deforestadas desde el 31 de diciembre de 2020 (y, para la madera, sin degradar bosques naturales), (2) cumplir las leyes del país productor en ocho ámbitos —tierras, medio ambiente, bosques, derechos de terceros, trabajo, derechos humanos, consentimiento comunitario (CLPI) e impuestos/aduanas— y (3) contar con una Declaración de diligencia debida — DDD (DDS) presentada por el importador europeo.",
     cite: "Reglamento (UE) 2023/1115, arts. 2(13), 2(40) y 3.",
     check: {
-      prompt: "Un exportador demuestra que su cacao procede de tierras desmontadas en 2015, pero carece de los permisos de uso del suelo exigidos por la ley nacional. ¿Puede un comprador europeo introducirlo en el mercado?",
+      prompt: "Un exportador demuestra que su cacao procede de tierras despejadas en 2015, pero carece de los permisos de uso de la tierra exigidos por la ley nacional. ¿Puede importarlo un comprador de la UE?",
       options: [
-        { label: "Sí: basta con estar libre de deforestación después de 2020.", correct: false, feedback: "Consecuencia: el envío incumple el artículo 3, letra b). Es obligatorio acreditar tanto la ausencia de deforestación como la legalidad nacional (art. 2(40))." },
-        { label: "No: deben acreditarse ambas condiciones de forma conjunta.", correct: true, feedback: "Correcto. Las tres condiciones del artículo 3 son acumulativas." }
+        { label: "Sí — demostrar que no hubo deforestación tras 2020 es suficiente.", correct: false, feedback: "No. El envío falla la segunda prueba: no basta con ser libre de deforestación; también debe cumplir las leyes nacionales." },
+        { label: "No — debe ser libre de deforestación Y legal en el país de origen.", correct: true, feedback: "Correcto. Las tres condiciones son acumulativas: fallar una sola bloquea la entrada en el mercado europeo." }
       ]
     }
   },
   {
     id: 3,
-    tag: "Pantalla 3 de 5 · Reparto de funciones",
-    title: "Las empresas cumplen; el Gobierno facilita",
-    keyIdea: "La obligación jurídica recae sobre los operadores de la UE; los Gobiernos aportan bienes públicos para mantener la competitividad.",
-    body: "Los Gobiernos de los países productores no tienen obligaciones jurídicas directas bajo el EUDR. Sin embargo, las pruebas que exigen los compradores europeos (mapa forestal base 2020, registros parcelarios, permisos verificables, pasarelas aduaneras) son en gran medida bienes públicos. El Estado abarata el cumplimiento y lo hace más creíble e inclusivo, en alianza con el sector privado.",
-    cite: "Reglamento (UE) 2023/1115, arts. 3–5 y 30; Foro Verde de la Comisión Europea.",
+    tag: "Paso 3 de 5 · Quién hace qué",
+    title: "Las empresas presentan los papeles; los Gobiernos construyen las carreteras",
+    keyIdea: "El deber legal recae en los importadores europeos; los Gobiernos aportan los mapas, permisos y enlaces aduaneros compartidos que mantienen competitivos a los productores locales.",
+    body: "Los Gobiernos africanos no tienen ninguna obligación jurídica directa bajo el EUDR y los ministerios no pueden presentar declaraciones aduaneras en la UE en nombre de empresas privadas. Sin embargo, las pruebas que exigen los compradores europeos —mapas forestales de 2020 fiables, registros de parcelas verificados, permisos digitales y aduanas conectadas— son bienes públicos que los pequeños agricultores no pueden construir solos. La inversión pública inteligente abarata el cumplimiento para todos.",
+    cite: "Reglamento (UE) 2023/1115, arts. 3–5 y 30; Foro Verde de la CE, «Países y asociaciones».",
     check: {
-      prompt: "¿Debe un ministerio crear una agencia estatal para presentar las DDD europeas en nombre de todos los exportadores nacionales?",
+      prompt: "¿Debe un ministerio crear una agencia estatal para presentar las declaraciones DDD europeas en nombre de todos los exportadores?",
       options: [
-        { label: "Sí: el Estado debe asumir la presentación regulatoria de los operadores.", correct: false, feedback: "Consecuencia: carga fiscal innecesaria y confusión jurídica. Solo el operador de la UE (o su representante autorizado) puede presentar una DDD en el Sistema de Información del EUDR." },
-        { label: "No: las empresas presentan y cumplen; el Estado aporta mapas públicos, permisos verificables e infraestructuras compartidas.", correct: true, feedback: "Correcto. La ventaja comparativa pública radica en proveer bienes públicos y reducir los costes para pymes y pequeños productores." }
+        { label: "Sí — el Gobierno debería asumir la presentación legal de las empresas.", correct: false, feedback: "Eso generaría costes innecesarios y confusión jurídica. Según la ley de la UE, solo el importador europeo (o su representante autorizado) puede presentar la DDD en el portal de la UE." },
+        { label: "No — las empresas declaran; el Gobierno aporta mapas fiables, permisos verificables e infraestructura compartida.", correct: true, feedback: "Acertado. El mayor valor del Gobierno está en proporcionar bases públicas creíbles que hagan asequible el cumplimiento para pequeños productores y pymes." }
       ]
     }
   },
   {
     id: 4,
-    tag: "Pantalla 4 de 5 · Evaluación comparativa",
-    title: "El nivel de riesgo cambia la intensidad del control, no las pruebas",
-    keyIdea: "Incluso en países de riesgo bajo, los compradores siguen necesitando la geolocalización y la prueba de legalidad.",
-    body: "Según el Reglamento de Ejecución (UE) 2025/1093, 25 países africanos figuran como de riesgo bajo (controles anuales al 1 % de los operadores; diligencia debida simplificada del art. 13) y 29 como de riesgo estándar (controles al 3 %; evaluación y reducción plenas del riesgo). El país de producción —y no el de tránsito— define la categoría, y la geolocalización sigue siendo obligatoria siempre.",
+    tag: "Paso 4 de 5 · Clasificación de riesgo",
+    title: "Riesgo bajo significa menos inspecciones en la UE, no menos pruebas",
+    keyIdea: "Incluso en países de «Riesgo bajo», los compradores siguen necesitando las coordenadas GPS de las parcelas y pruebas de legalidad nacional.",
+    body: "La UE clasifica a los países productores en riesgo Bajo, Estándar o Alto. Hoy, 25 países africanos están en Riesgo bajo (al menos el 1 % de los operadores europeos inspeccionados al año, con comprobaciones simplificadas si no hay señales de alerta) y 29 en Riesgo estándar (al menos el 3 % inspeccionado, con evaluación y mitigación completas del riesgo). Lo decisivo es dónde se cultivó el producto —no desde qué puerto salió— y las coordenadas GPS junto con la legalidad son obligatorias en todos los niveles.",
     cite: "Reglamento (UE) 2023/1115, arts. 13, 16 y 29; Reglamento de Ejecución (UE) 2025/1093.",
     check: {
-      prompt: "Si un país está clasificado como de riesgo bajo, ¿quedan exentos sus exportadores de aportar las coordenadas GPS de las parcelas?",
+      prompt: "Si un país recibe la calificación de «Riesgo bajo» de la UE, ¿dejan sus exportadores de necesitar coordenadas GPS de las parcelas?",
       options: [
-        { label: "Sí: el riesgo bajo exime de la geolocalización.", correct: false, feedback: "Consecuencia: los envíos serían rechazados en puerto. El artículo 13 suprime la evaluación y mitigación de riesgos, pero mantiene la recopilación de información del artículo 9 (geolocalización y legalidad)." },
-        { label: "No: la geolocalización y los registros de legalidad siguen siendo obligatorios.", correct: true, feedback: "Correcto. El riesgo bajo aligera las comprobaciones del comprador y las inspecciones (1 % frente a 3 %), pero no elimina los datos parcelarios." }
+        { label: "Verdadero — el Riesgo bajo exime del mapeo GPS.", correct: false, feedback: "Cuidado: los envíos sin datos GPS serán rechazados. El Riesgo bajo aligera las evaluaciones adicionales si no hay alertas, pero nunca elimina la geolocalización ni la prueba de legalidad." },
+        { label: "Falso — las coordenadas de parcela y la legalidad siguen siendo obligatorias.", correct: true, feedback: "Correcto. El Riesgo bajo reduce la tasa de control en la UE (1 % frente a 3 %) y simplifica comprobaciones, pero la ubicación de las parcelas y la legalidad siguen siendo obligatorias." }
       ]
     }
   },
   {
     id: 5,
-    tag: "Pantalla 5 de 5 · Qué está en juego",
-    title: "Acceso al mercado, no primas de precio",
-    keyIdea: "El cumplimiento protege los ingresos de exportación actuales; el mayor riesgo social es la exclusión de los pequeños productores.",
-    body: "La evidencia indica que el cumplimiento del EUDR protege el acceso al mercado europeo, pero rara vez genera primas de precio estables. Cuando los costes por tonelada son altos o faltan polígonos, los compradores tienden a sustituir cadenas fragmentadas de pequeños agricultores por grandes fincas ya cartografiadas. La acción pública decide la inclusión de los pequeños productores.",
-    cite: "Nota de traspaso § 2 y § 5.1; Eurostat Comext DS-045409 (2016–2025); fechas: 30 dic. 2026 y 30 jun. 2027.",
+    tag: "Paso 5 de 5 · Por qué actuar ahora",
+    title: "Proteja su mercado y mantenga a los pequeños agricultores dentro",
+    keyIdea: "El cumplimiento defiende los ingresos actuales de exportación más que generar una prima de precio; el gran riesgo social es que los pequeños productores queden excluidos.",
+    body: "La experiencia demuestra que estas normas rara vez pagan un precio más alto: son el nuevo billete para seguir vendiendo en Europa (21 550 millones de euros en exportaciones africanas en 2025). Cuando reunir pruebas es caro o lento, los compradores europeos suelen prescindir de miles de pequeños agricultores y comprar solo a grandes fincas ya mapeadas. Los plazos entran en vigor el 30 de diciembre de 2026 para grandes y medianas empresas —y para TODOS los productos de madera ya cubiertos por el EUTR, con independencia del tamaño de la empresa— y el 30 de junio de 2027 para micro y pequeñas empresas en el resto de bienes.",
+    cite: "Reglamento (UE) 2023/1115, art. 38(2)–(3) modificado por el Reg. (UE) 2025/2650; Eurostat Comext DS-045409 (2016–2025).",
     check: {
-      prompt: "¿Cómo debe presentar un Ministerio de Comercio la preparación para el EUDR ante el Consejo de Ministros y el sector privado?",
+      prompt: "¿Cómo debería un Ministerio de Comercio o Economía presentar la preparación al EUDR ante el Consejo de Ministros?",
       options: [
-        { label: "Como una vía garantizada para cobrar precios más altos en Europa.", correct: false, feedback: "Consecuencia: genera expectativas irreales entre los productores cuando las primas no aparecen." },
-        { label: "Como una defensa del acceso actual al mercado de la UE y una medida para evitar la exclusión de los pequeños productores.", correct: true, feedback: "Correcto. El argumento económico consiste en proteger las exportaciones en riesgo (21 550 M€ en África en 2025) y mantener conectados a los pequeños productores." }
+        { label: "Como una forma segura de conseguir precios más altos en Europa.", correct: false, feedback: "Enfoque arriesgado: si la prima de precio no llega, los productores pierden la confianza en el programa." },
+        { label: "Como la defensa de las exportaciones actuales a la UE y la protección de los pequeños agricultores.", correct: true, feedback: "Exacto. El argumento más sólido es proteger 21 550 M€ anuales de exportaciones y evitar que los pequeños productores queden fuera." }
       ]
     }
   }
@@ -116,13 +114,13 @@ export const INTRO_SCREENS_ES = [
 
 export const ACTORS_ES = [
   { id: "all", label: "Todos los actores" },
-  { id: "forestry_ag", label: "Silvicultura y Agricultura" },
-  { id: "lands", label: "Tierras y Catastro" },
+  { id: "forestry_ag", label: "Bosques y Agricultura" },
+  { id: "lands", label: "Tierras y Cartografía" },
   { id: "customs_trade", label: "Aduanas y Comercio" },
   { id: "finance", label: "Hacienda y Economía" },
-  { id: "coordination", label: "Unidad de coordinación" },
+  { id: "coordination", label: "Presidencia / Coordinación" },
   { id: "private", label: "Sector privado" },
-  { id: "regional", label: "Organismos regionales" }
+  { id: "regional", label: "Socios regionales" }
 ];
 
 export const COMMODITIES_ES = ["All", "Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"];
@@ -133,139 +131,140 @@ export const THEMES_ES = [
     num: 1,
     name: "La tierra",
     color: "#2D6A4F",
-    buyerQuestion: "¿Dónde se produjo y era bosque esa tierra en 2020?",
-    regCodes: "EUDR arts. 2(3–7), 2(13), 2(28), 9 (códigos internos: 1, 2)",
-    whatBuyerMustProve: "El comprador debe demostrar que cada parcela no sufrió deforestación después del 31 de diciembre de 2020 (ni degradación forestal en el caso de la madera) y aportar sus coordenadas: un punto para parcelas menores de 4 ha (y ganado bovino) y un polígono para parcelas mayores de 4 ha.",
-    whyGovRole: "Los mapas satelitales globales suelen discrepar con las definiciones forestales nacionales y entre sí. Los pequeños productores no pueden costear solos un registro catastral sistemático ni la conciliación con el mapa base.",
+    buyerQuestion: "¿Dónde se cultivó, y esa tierra era bosque en 2020?",
+    regCodes: "EUDR arts. 2(3–7), 2(13), 2(28), 9 (Códigos internos: 1, 2)",
+    whatBuyerMustProve: "Los compradores deben demostrar que cada parcela no fue deforestada tras el 31 de diciembre de 2020 (ni degradada en el caso de la madera) y presentar su ubicación GPS: un punto para parcelas de 4 hectáreas o menos (y fincas ganaderas), o un contorno completo para parcelas mayores de 4 hectáreas.",
+    whyGovRole: "Los mapas satelitales globales suelen discrepar de los mapas nacionales e incluso entre sí. Los pequeños agricultores no pueden pagar solos el mapeo sistemático de sus fincas ni resolver disputas cartográficas con Europa.",
     govCanDo: {
-      policyLaw: "Publicar un mapa forestal base oficial de 2020 validado en campo y conciliado con los mapas globales; fijar estándares geoespaciales abiertos (GeoJSON) y proteger los datos.",
-      publicSystems: "Operar un sistema nacional de monitoreo forestal que vincule alertas satelitales con inspecciones en campo; mantener registros validados de concesiones, permisos y parcelas.",
-      institutions: "Establecer un procedimiento claro para resolver discrepancias cartográficas entre ministerios nacionales y herramientas europeas.",
-      supportFirms: "Financiar campañas sistemáticas de cartografía por zonas para pequeños productores, con salvaguardias para los derechos de tenencia de las mujeres."
+      policyLaw: "Publicar un mapa forestal oficial de 2020 verificado sobre el terreno y conciliado con datos globales; fijar formatos abiertos (GeoJSON) y proteger la privacidad de los agricultores.",
+      publicSystems: "Operar una vigilancia forestal que conecte alertas satelitales con inspecciones de campo, y mantener registros verificados de concesiones, permisos y parcelas.",
+      institutions: "Crear un procedimiento sencillo entre ministerios para resolver discrepancias entre mapas nacionales y herramientas de la UE.",
+      supportFirms: "Financiar campañas de mapeo zona por zona para pequeños agricultores con salvaguardas claras para los derechos sobre la tierra de las mujeres."
     },
     privateDoes: [
-      "Cartografiar los polígonos de sus zonas de aprovisionamiento y mantenerlos actualizados.",
-      "Verificar las parcelas frente al mapa nacional de referencia y herramientas abiertas (p. ej., WHISP).",
-      "Organizar cooperativas para cartografiar colectivamente las parcelas de sus socios."
+      "Mapear las fincas proveedoras y mantener actualizadas las coordenadas GPS.",
+      "Comprobar las zonas de abastecimiento frente al mapa nacional de 2020 y herramientas abiertas (como WHISP).",
+      "Colaborar a través de cooperativas para mapear juntas las parcelas de sus socios."
     ],
-    workingTogether: "Campañas conjuntas Estado–industria basadas en el mapa nacional de referencia y acuerdos de intercambio de datos que protejan la privacidad del agricultor y entreguen polígonos verificables.",
+    workingTogether: "Campañas conjuntas Gobierno–sector con un único mapa nacional de 2020 y acuerdos cooperativos que protejan la privacidad del agricultor mientras entregan contornos verificados al comprador.",
     casesWorked: [
-      { title: "Mapa nacional de cobertura del suelo 2020 de Côte d’Ivoire", detail: "Elaborado con validación en campo de varias instituciones, publicado en abierto y comparado con los mapas del Centro Común de Investigación (JRC) de la UE.", source: "Nota de traspaso § 6.4, 2026" },
-      { title: "Registro de tierras en Ruanda y Etiopía", detail: "El registro sistemático mediante imágenes costó entre 5 y 6 USD por parcela (una fuente cita 10 USD) y elevó la inversión en la tierra, también entre hogares encabezados por mujeres.", source: "Banco Mundial / Análisis comparativo, 2024" },
-      { title: "Registro sistemático por zonas en Uganda", detail: "Pasar de la titulación caso por caso al registro sistemático por zonas redujo el coste rural de ~842 USD a ~25 USD por parcela.", source: "Informe de cierre del Banco Mundial" },
-      { title: "Monitoreo comunitario en Perú y plan PPCDAm en Brasil", detail: "Las patrullas comunitarias con alertas satelitales redujeron a la mitad la pérdida forestal en el primer año; en Brasil, las alertas vinculadas a inspecciones y restricciones de crédito frenaron la deforestación en los años 2000.", source: "Revisión de impacto del monitoreo forestal, 2024" }
+      { title: "Mapa nacional de cobertura 2020 de Costa de Marfil", detail: "Elaborado con verificación de campo entre varias instituciones, publicado en abierto y comparado con los mapas del Centro Común de Investigación (JRC) de la UE.", source: "Nota de entrega §6.4, 2026" },
+      { title: "Mapeo masivo en Ruanda y Etiopía", detail: "Registrar zonas completas con imagen aérea costó solo ~5–6 USD por parcela (hasta 10 USD en un estudio) e impulsó la inversión agrícola, incluso en hogares encabezados por mujeres.", source: "Banco Mundial, 2024" },
+      { title: "Registro rural por zonas en Uganda", detail: "Pasar de títulos individuales aislados al registro sistemático por zonas redujo el coste rural de ~842 USD a ~25 USD por parcela.", source: "Informe de cierre Banco Mundial" },
+      { title: "Patrullas comunitarias en Perú y alertas en Brasil", detail: "Las patrullas guiadas por satélite redujeron a la mitad la pérdida forestal el primer año; en Brasil, las alertas acompañadas de inspecciones y restricciones de crédito frenaron con fuerza la deforestación en los años 2000.", source: "Revisión de impacto forestal, 2024" }
     ],
     casesStruggled: [
-      { title: "Registro ambiental rural autodeclarado de Brasil (CAR)", mechanism: "Límites autodeclarados con mínima validación (apenas un pequeño porcentaje) se llenaron de solapamientos y se usaron como reclamos informales de título.", warning: "Aumento acelerado de inscripciones mientras la validación en campo permanece estancada." },
-      { title: "Guyana y Brasil tras 2019", mechanism: "La deforestación repuntó cuando cesaron los pagos por resultados o se debilitó la fiscalización en campo.", warning: "Monitoreo financiado exclusivamente con subvenciones externas temporales." }
+      { title: "Registro rural autodeclarado de Brasil (CAR)", mechanism: "Al trazar los propios agricultores sus lindes con escasa validación de campo, el registro se llenó de solapamientos.", warning: "Aumento rápido de inscripciones mientras la verificación de campo apenas avanza." },
+      { title: "Guyana y Brasil tras 2019", mechanism: "La deforestación repuntó en cuanto terminaron los pagos externos o se debilitó el control sobre el terreno.", warning: "Depender únicamente de subvenciones temporales externas para costear la vigilancia." }
     ],
     costs: [
-      { item: "Sistema nacional de monitoreo forestal (operación anual)", range: "1,0 M€ – 3,5 M€ / año", source: "Revisión de impacto del monitoreo forestal" },
-      { item: "Registro sistemático de parcelas rurales", range: "5 – 25 USD / parcela", source: "Informes Banco Mundial Ruanda / Etiopía / Uganda" }
+      { item: "Sistema nacional de vigilancia forestal (coste anual)", range: "1,0 M€ – 3,5 M€ / año", source: "Revisión de vigilancia forestal (ajustar por país)" },
+      { item: "Mapeo rural sistemático por zonas", range: "5 USD – 25 USD / parcela", source: "Informes Banco Mundial Ruanda / Etiopía / Uganda" }
     ],
     questionsMinistry: [
-      "¿Disponemos de un mapa forestal base 2020 oficial conciliado con el mapa del JRC de la UE y de un procedimiento para resolver discrepancias?",
-      "¿Están validados los registros de concesiones y parcelas frente a solapamientos en lugar de ser meramente autodeclarados?"
+      "¿Contamos con un mapa forestal oficial de 2020 verificado en campo y un mecanismo para resolver discrepancias con mapas de la UE?",
+      "¿Se comprueban nuestros registros de parcelas y concesiones contra solapamientos en lugar de ser solo autodeclarados?"
     ],
     questionsIndustry: [
-      "¿Qué porcentaje de nuestro suministro hacia la UE cuenta ya con polígonos GeoJSON (> 4 ha) o puntos GPS (< 4 ha)?",
-      "¿Están capacitadas las cooperativas para cartografiar sin generar registros duplicados?"
+      "¿Qué porcentaje de nuestras exportaciones a la UE ya tiene contornos GPS (>4 ha) o puntos (≤4 ha)?",
+      "¿Pueden las cooperativas mapear a sus socios sin crear registros duplicados?"
     ],
-    whatWeDoNotKnow: "El coste exacto por pequeño productor al combinar cartografía inicial y actualización plurianual de polígonos en zonas agroforestales fragmentadas.",
-    nextBridge: "Una vez ubicado el origen de la parcela, el comprador pregunta quién produjo la mercancía y si cumplió la legislación nacional."
+    whatWeDoNotKnow: "El coste total plurianual de mapear y mantener actualizados los contornos de pequeños agricultores en zonas agroforestales mixtas.",
+    nextBridge: "Una vez sabido dónde se cultivó el producto, la siguiente pregunta del comprador es: ¿quién lo produjo y fue legal?"
   },
   {
     id: "T2",
     num: 2,
     name: "El productor",
     color: "#B96B20",
-    buyerQuestion: "¿Quién lo produjo y fue legal?",
-    regCodes: "EUDR art. 2(40) — ocho ámbitos jurídicos (códigos internos: 3, B, K)",
-    whatBuyerMustProve: "El comprador debe acreditar el cumplimiento de la legislación del país de producción en ocho ámbitos: derechos de uso del suelo, protección ambiental, normativa forestal, derechos de terceros, derechos laborales, derechos humanos, consentimiento libre, previo e informado (CLPI / FPIC) y normas fiscales, anticorrupción, comerciales y aduaneras.",
-    whyGovRole: "Solo el Estado define, expide y autentica permisos, títulos de tenencia y comprobantes fiscales. Sin listas de verificación claras ni formalización asequible, los pequeños operadores quedan relegados al mercado informal.",
+    buyerQuestion: "¿Quién lo produjo, y fue legal en el país?",
+    regCodes: "EUDR art. 2(40) — ocho ámbitos jurídicos (Códigos internos: 3, B, K)",
+    whatBuyerMustProve: "Los compradores deben demostrar el cumplimiento de las leyes del país productor en ocho ámbitos: derechos de uso de la tierra, medio ambiente, normas forestales, derechos de terceros, derechos laborales, derechos humanos, consentimiento libre, previo e informado — CLPI (FPIC), e impuestos, lucha anticorrupción, comercio y aduanas.",
+    whyGovRole: "Solo el Estado redacta, expide y valida permisos, derechos de tierra y recibos fiscales. Sin listas claras ni una formalización asequible, los pequeños productores acaban desplazados al mercado informal local.",
     govCanDo: {
-      policyLaw: "Mapear la legislación nacional frente a los ocho ámbitos del art. 2(40), cerrar vacíos en permisos menores, integrar los derechos sobre los árboles en el registro de tierras y cargar las leyes en el Repositorio Legislativo CE/ITC (abierto el 11 dic. 2026).",
-      publicSystems: "Digitalizar permisos de aprovechamiento, recibos fiscales y registros laborales para su verificación en línea.",
-      institutions: "Crear una vía sencilla y económica de formalización para pequeños productores y operadores artesanales.",
-      supportFirms: "Exigir productos legales verificados en la contratación pública para sostener la demanda interna."
+      policyLaw: "Vincular las leyes nacionales con los ocho ámbitos europeos, cerrar brechas en pequeños permisos de tala, integrar los derechos sobre árboles en el catastro y subir los textos oficiales al Repositorio EUDR de la UE/ITC.",
+      publicSystems: "Digitalizar permisos de aprovechamiento, certificados fiscales y laborales para que los compradores puedan verificarlos rápido en línea.",
+      institutions: "Crear una vía rápida y barata de formalización para pequeños agricultores y operadores artesanales.",
+      supportFirms: "Exigir madera y productos legales verificados en la contratación pública para sostener la demanda interna formal."
     },
     privateDoes: [
-      "Conservar expedientes completos de legalidad por cada envío.",
-      "Documentar el cumplimiento laboral y el consentimiento comunitario (CLPI).",
-      "Organizar cooperativas que custodien y actualicen los registros de sus socios."
+      "Mantener un expediente de legalidad completo para cada envío.",
+      "Documentar el cumplimiento laboral y el consentimiento comunitario — CLPI (FPIC).",
+      "Apoyar a las cooperativas para custodiar y actualizar los documentos legales de sus socios."
     ],
-    workingTogether: "Las asociaciones sectoriales codiseñan guías simplificadas de formalización mientras los ministerios publican la normativa oficial en el Repositorio Legislativo del EUDR.",
+    workingTogether: "Las asociaciones empresariales ayudan a diseñar listas prácticas de legalidad mientras los ministerios publican las leyes oficiales en el Repositorio de la UE/ITC.",
     casesWorked: [
-      { title: "Sistema indonesio de verificación de legalidad de la madera (SVLK)", detail: "Verificación obligatoria en casi todas las concesiones, con un papel formal para observadores independientes; permitió emitir licencias FLEGT.", source: "Revisión de reformas globales de legalidad" },
-      { title: "Silvicultura comunitaria en México y Guatemala", detail: "Comunidades con tenencia colectiva segura gestionan bosques bajo planes aprobados con respaldo técnico público.", source: "Informe de cierre Banco Mundial (México)" },
-      { title: "Subvenciones FAO-UE FLEGT", detail: "Pequeñas subvenciones apoyaron la redacción de reglamentos para el Código Forestal 2019 de Côte d’Ivoire y la contratación pública de madera legal en Perú.", source: "Revisión de reformas globales de legalidad" }
+      { title: "Sistema indonesio de legalidad maderera (SVLK)", detail: "Control obligatorio de legalidad con papel formal para observadores independientes, que permitió emitir licencias FLEGT.", source: "Revisión de reformas de legalidad" },
+      { title: "Silvicultura comunitaria en México y Guatemala", detail: "Comunidades con derechos colectivos seguros gestionaron bosques bajo planes aprobados con respaldo técnico público.", source: "Informe de cierre Banco Mundial (México)" },
+      { title: "Subvenciones jurídicas FAO–UE", detail: "Ayudas focalizadas completaron reglamentos del Código Forestal 2019 de Costa de Marfil y normas de compra pública legal en Perú.", source: "Revisión de reformas de legalidad" }
     ],
     casesStruggled: [
-      { title: "Vacíos en permisos menores (Liberia y Camerún)", mechanism: "Permisos de uso privado y títulos menores se utilizaron para talar grandes superficies al margen del régimen ordinario de concesiones.", warning: "Crecimiento rápido de volúmenes movidos mediante permisos menores o de salvamento." },
-      { title: "Registro separado de árboles en Ghana", mechanism: "Un registro independiente y burocrático tuvo baja adopción; integrar los derechos sobre los árboles en el catastro de tierras funciona mejor.", warning: "Registros en papel aislados que los agricultores evitan." },
-      { title: "Mercado dual informal", mechanism: "Endurecer las reglas de exportación sin demanda interna de madera legal empuja a los pequeños operadores hacia el mercado local informal.", warning: "Caída de volúmenes formales mientras los precios informales internos se mantienen." }
+      { title: "Brechas en pequeños permisos (Liberia y Camerún)", mechanism: "Permisos privados o de tala menor se usaron para aprovechar grandes áreas fuera de los controles ordinarios.", warning: "Salto repentino de volúmenes movidos bajo permisos menores o de salvamento." },
+      { title: "Registro separado de árboles en Ghana", mechanism: "Un registro en papel aparte para árboles tuvo poca adopción; vincular los derechos sobre árboles al registro de tierras funciona mucho mejor.", warning: "Formularios en papel aislados que los agricultores evitan." },
+      { title: "Desplazamiento hacia el mercado informal", mechanism: "Endurecer la exportación sin premiar la oferta legal en el mercado interno empuja a las pymes a la informalidad.", warning: "Caída del volumen formal mientras el mercado local informal sigue creciendo." }
     ],
     costs: [
-      { item: "Mapeo jurídico nacional frente al art. 2(40)", range: "100 000 – 250 000 USD (asistencia técnica)", source: "Referencias FAO-UE FLEGT / ONU-REDD" },
-      { item: "Registro digital de pequeños productores", range: "22 USD / agricultor (frente a 225–300 USD en papel)", source: "Banco Mundial AgriBook / CGAP (2014–2018)" },
-      { item: "Divulgación jurídica y capacitación comunitaria", range: "~300 € (~325 USD) / aldea", source: "Estudio Universidad de Lund (2023)" }
+      { item: "Mapeo de leyes nacionales frente a los 8 ámbitos UE", range: "100 kUSD – 250 kUSD (asistencia técnica)", source: "Referencias FAO-UE FLEGT / ONU-REDD" },
+      { item: "Registro digital de pequeños agricultores", range: "22 USD / agricultor (frente a 225–300 USD en papel)", source: "Banco Mundial AgriBook / CGAP" },
+      { item: "Difusión legal y de cumplimiento en aldeas", range: "~300 € (~325 USD) / aldea", source: "Estudio Universidad de Lund (2023)" }
     ],
     questionsMinistry: [
-      "¿Hemos publicado nuestras leyes de los ocho ámbitos del art. 2(40) en el Repositorio Legislativo CE/ITC?",
-      "¿Generan los permisos menores o de salvamento una vía de evasión?"
+      "¿Hemos subido nuestras leyes de los ocho ámbitos jurídicos al Repositorio EUDR de la UE/ITC?",
+      "¿Crean los pequeños permisos una brecha que debilite la credibilidad de nuestras exportaciones?"
     ],
     questionsIndustry: [
-      "¿Pueden nuestros proveedores aportar documentación verificable de tierras, trabajo y tributos para cada lote?",
-      "¿Cuentan las organizaciones de productores con personería jurídica y capacidad de registro?"
+      "¿Pueden nuestros proveedores presentar documentos verificables de tierra, trabajo e impuestos por cada lote?",
+      "¿Tienen las asociaciones de productores personalidad jurídica y capacidad básica de archivo?"
     ],
-    whatWeDoNotKnow: "Cómo evaluarán las autoridades competentes de la UE la documentación de tenencia consuetudinaria cuando no existan títulos formales.",
-    nextBridge: "Una producción legal y cartografiada sigue fallando el EUDR si los lotes conformes se mezclan con suministro de origen desconocido."
+    whatWeDoNotKnow: "Cómo valorarán en la práctica las autoridades europeas los derechos consuetudinarios de la tierra donde no existen títulos escritos formales.",
+    nextBridge: "Incluso una cosecha legal y mapeada incumple el EUDR si los lotes verificados se mezclan con oferta desconocida por el camino."
   },
   {
     id: "T3",
     num: 3,
     name: "La cadena de suministro",
     color: "#6B3E26",
-    buyerQuestion: "¿Por dónde pasó y se mantuvo separado?",
-    regCodes: "EUDR arts. 9, 10(2)(j) (códigos internos: 4, D, I)",
-    whatBuyerMustProve: "El comprador debe trazar cada lote exportado hasta sus parcelas de origen y probar la segregación física estricta respecto a material desconocido o no conforme (el balance de masas está prohibido).",
-    whyGovRole: "Las pymes fragmentadas no pueden construir por sí solas una red nacional interoperable ni financiar plantas compartidas de secado o aserrado. El Estado fija los estándares de trazabilidad y cruza bases de datos para frenar el fraude de créditos en papel.",
+    buyerQuestion: "¿Por dónde pasó, y se mantuvo separado?",
+    regCodes: "EUDR arts. 9, 10(2)(j) (Códigos internos: 4, D, I)",
+    whatBuyerMustProve: "Los compradores deben rastrear cada lote exportado hasta sus parcelas de origen y probar que el material verificado se mantuvo físicamente separado de cualquier oferta no verificada. Mezclar lotes sobre el papel («balance de masas») está prohibido.",
+    whyGovRole: "Las pymes no pueden construir cada una un sistema nacional de trazabilidad ni financiar solas centros compartidos de secado o aserrado. El Gobierno fija normas comunes y cruza bases de datos para frenar el fraude documental.",
     govCanDo: {
-      policyLaw: "Establecer estándares de cadena de custodia (CdC) conectados con aduanas y reglas claras de gobernanza para instalaciones compartidas; verificar el origen de materias primas importadas de países vecinos.",
-      publicSystems: "Operar una plataforma pública de trazabilidad que cruce inventarios forestales, guías de transporte, entradas a aserradero, aduanas y registros satelitales.",
-      institutions: "Asignar tasas o cánones internos (regalías retenidas, gravámenes sectoriales) para financiar personal, conectividad en campo y mantenimiento.",
-      supportFirms: "Cofinanciar centros compartidos de transformación solo cuando el suministro legal de trozas y la disciplina fiscal estén asegurados."
+      policyLaw: "Fijar estándares comunes de cadena de custodia, gobernar con transparencia las zonas compartidas de transformación y verificar el origen de materias llegadas de países vecinos.",
+      publicSystems: "Operar una plataforma pública de trazabilidad conectada a aduanas que cruce automáticamente cosechas, guías de transporte, entradas a fábrica y datos satelitales.",
+      institutions: "Reservar tasas forestales o de exportación para costear de forma permanente el personal, la conexión de campo y el mantenimiento tras el fin de proyectos donantes.",
+      supportFirms: "Cofinanciar centros compartidos de secado o molienda solo cuando el suministro legal y la disciplina fiscal estén garantizados."
     },
     privateDoes: [
-      "Etiquetar y registrar los lotes en cada eslabón; mantener la segregación física en patios y aserraderos.",
-      "Conectar el software empresarial con la plataforma pública.",
-      "Coinvertir capital propio en centros compartidos y comprometer suministro legal."
+      "Etiquetar y registrar lotes en cada traspaso y mantener la segregación física en patios y fábricas.",
+      "Conectar los sistemas de gestión de la empresa a la plataforma nacional.",
+      "Coinvertir en centros compartidos y garantizar materia prima legal."
     ],
-    workingTogether: "Cofinanciación público-privada de centros de transformación compartidos (capital cooperativo + inversión pública) junto con cruces automáticos entre registros de aserraderos y guías de transporte.",
+    workingTogether: "Coinversión público-privada en centros compartidos (capital cooperativo más fondos públicos) combinada con cruces automáticos entre entradas a planta y permisos públicos de transporte.",
     casesWorked: [
-      { title: "Trazabilidad nacional bovina en Uruguay", detail: "Iniciada con un préstamo del Banco Mundial (~6 M USD), rastrea todo el ganado desde hace ~20 años como bien público financiado internamente.", source: "Revisión de trazabilidad / Banco Mundial" },
-      { title: "Sistema de trazabilidad de la madera en Ghana (GWTS)", detail: "Gastos operativos financiados mediante el 50 % de los cánones forestales retenidos, reduciendo la dependencia de donantes.", source: "Chatham House / FAO" },
-      { title: "Modelo radial de Japón (Saiki) y complejos madereros de Corea", detail: "Pequeños aserraderos realizan el corte primario y una planta compartida seca y acaba la madera; Corea cofinancia (~50 % Estado, 20 % local, 30 % cooperativa; ~5,0 mil M KRW totales, 3,5 mil M públicos).", source: "Modelos de transformación compartida, 2026" }
+      { title: "Trazabilidad ganadera nacional en Uruguay", detail: "Iniciada con un préstamo del Banco Mundial de ~6 MUSD, rastrea todo el ganado desde hace ~20 años con presupuesto nacional, protegiendo mercados de alto valor.", source: "Revisión de trazabilidad / BM" },
+      { title: "Sistema de trazabilidad de madera en Ghana", detail: "Financia sus costes de funcionamiento con tasas forestales retenidas en lugar de depender de renovaciones de donantes.", source: "Revisión de sistemas de trazabilidad" },
+      { title: "Aserraderos en red (Japón) y polos madereros (Corea)", detail: "Pequeños aserraderos hacen el corte inicial y plantas compartidas secan y acaban la madera; Corea cofinanció polos regionales (~50 % Estado, 20 % local, 30 % cooperativas, ~3,7 MUSD en total).", source: "Modelos de plantas compartidas, 2026" }
     ],
     casesStruggled: [
-      { title: "Fraude de créditos digitales de madera en Brasil", mechanism: "Sin cruce automático entre bases de datos, el fraude se trasladó a la venta de créditos ficticios por aserraderos que no habían aprovechado nada.", warning: "Volúmenes de salida en planta superiores a las cosechas verificadas." },
-      { title: "SIGIF 2 en Camerún y zona de Nkok en Gabón (TraCer)", mechanism: "Puestos de control sin conexión restaron confianza (SIGIF 2); en Nkok las exenciones fiscales superaron el impuesto del sector y TraCer fue suspendido en 2023 por irregularidades.", warning: "Puestos manuales desconectados, exenciones opacas o controles suspendidos." },
-      { title: "Plantas subvencionadas desabastecidas (Japón / Corea)", mechanism: "Instalaciones subvencionadas incumplieron metas por no asegurar suministro continuo de trozas.", warning: "Construir maquinaria antes de asegurar contratos de madera legal." }
+      { title: "Fraude de créditos digitales de madera en Brasil", mechanism: "Sin cruce con cosechas reales, el fraude pasó a internet: fábricas vendieron créditos digitales falsos sin talar madera legal.", warning: "Salidas declaradas de planta superiores a las cosechas verificadas." },
+      { title: "SIGIF 2 (Camerún) y zona de Nkok (Gabón)", mechanism: "Puestos de control sin conexión restaron confianza (SIGIF 2); la zona de Nkok disparó las exportaciones, pero sus exenciones fiscales superaron el impuesto del sector y su sistema TraCer fue suspendido en 2023.", warning: "Puestos desconectados, exenciones excesivas o controles suspendidos." },
+      { title: "Plantas subvencionadas sin suministro (Japón y Corea)", mechanism: "Instalaciones subvencionadas incumplieron metas al no asegurar suministro continuo de trozas.", warning: "Construir maquinaria antes de asegurar contratos de materia prima legal." }
     ],
     costs: [
-      { item: "Sistema nacional de trazabilidad (inversión inicial)", range: "~6 M USD (referencia Uruguay) + gastos operativos internos", source: "Banco Mundial / IDH (3× más barato en plataforma compartida)" },
-      { item: "Complejo regional compartido de madera", range: "~5,0 mil M KRW (~3,7 M USD) en 3 años (~3,5 mil M públicos)", source: "Modelos de transformación compartida, 2026" }
+      { item: "Plataforma nacional de trazabilidad", range: "~6 MUSD de inversión inicial (Uruguay) + presupuesto anual propio", source: "Banco Mundial / Revisión de trazabilidad" },
+      { item: "Plataforma pública compartida frente a sistemas aislados", range: "Hasta 3× más barata por empresa en una plataforma nacional", source: "Análisis sectorial IDH (2025–2026)" },
+      { item: "Centro regional compartido de transformación de madera", range: "~3,7 MUSD total (~70 % aporte público en 3 años, Corea)", source: "Modelos de plantas compartidas (2026)" }
     ],
     questionsMinistry: [
-      "¿Se cruzan automáticamente nuestras bases de aprovechamiento, transporte, aserrado y aduanas?",
-      "¿Existe una partida presupuestaria interna estable para el personal y la conectividad en campo?"
+      "¿Se cruzan automáticamente nuestras bases de cosecha, transporte, planta y exportación?",
+      "¿Existe una fuente estable de ingresos nacionales (como tasas retenidas) para mantener operativo el sistema?"
     ],
     questionsIndustry: [
-      "¿Pueden nuestros aserraderos y almacenes separar físicamente los lotes conformes al EUDR de los destinos locales?",
-      "¿Estamos integrados en la plataforma sectorial en lugar de depender de hojas de cálculo aisladas?"
+      "¿Pueden nuestras plantas y almacenes separar físicamente los lotes para la UE de los lotes del mercado interno?",
+      "¿Nos conectamos a plataformas sectoriales existentes en lugar de usar hojas de cálculo aisladas?"
     ],
-    whatWeDoNotKnow: "Aún no se han publicado datos de utilización y rentabilidad a largo plazo de los complejos madereros cofinanciados en Corea.",
-    nextBridge: "Incluso una cadena trazable y segregada fracasa si los datos no llegan limpiamente al comprador y a las aduanas de la UE."
+    whatWeDoNotKnow: "Aún no está documentada la rentabilidad a largo plazo de los nuevos polos regionales de madera cofinanciados en Corea.",
+    nextBridge: "Incluso una cadena limpia y separada se atasca si las pruebas no llegan sin fricciones al comprador y a las aduanas de la UE."
   },
   {
     id: "T4",
@@ -273,342 +272,417 @@ export const THEMES_ES = [
     name: "La frontera",
     color: "#1D5B79",
     buyerQuestion: "¿Pueden llegar los datos al comprador y a las aduanas de la UE?",
-    regCodes: "EUDR arts. 4, 9, 33 y ventanilla CSW-CERTEX (códigos internos: 6, H, J)",
-    whatBuyerMustProve: "El operador europeo presenta su DDD (DDS) con geolocalización en el Sistema de Información (TRACES) e incluye el número de referencia en la declaración aduanera verificada mediante CSW-CERTEX. Las mercancías que transitan por países vecinos requieren un registro continuo.",
-    whyGovRole: "Las ventanillas únicas aduaneras, los permisos electrónicos fitosanitarios/CITES y los protocolos de tránsito son infraestructura soberana. Conectarse a centros globales cuesta mucho menos que construir enlaces bilaterales propios.",
+    regCodes: "EUDR arts. 4, 9, 33 y CSW-CERTEX de la UE (Códigos internos: 6, H, J)",
+    whatBuyerMustProve: "Los importadores europeos cargan los datos GPS y presentan la declaración electrónica DDD (DDS) en el portal de la UE, e incluyen su número de referencia en la declaración aduanera. Las mercancías en tránsito por países vecinos exigen pruebas de origen ininterrumpidas.",
+    whyGovRole: "Ventanillas únicas aduaneras, permisos fitosanitarios o CITES digitales y acuerdos de tránsito son infraestructura pública. Conectarse a plataformas globales existentes es mucho más barato que crear enlaces bilaterales a medida.",
     govCanDo: {
-      policyLaw: "Adoptar estándares internacionales (GeoJSON, ePhyto, eCITES) para que un único expediente sirva ante EUDR, CITES, FLEGT y normas de EE. UU. o Reino Unido.",
-      publicSystems: "Conectar los registros forestales y agrícolas con las ventanillas únicas aduaneras y centros globales.",
-      institutions: "Negociar acuerdos bilaterales de intercambio de datos y verificación de origen con los países vecinos de tránsito sin esperar a tratados regionales completos.",
-      supportFirms: "Fortalecer a las autoridades científicas CITES (dictámenes de extracción no perjudicial — DENP) y mesas de predespacho."
+      policyLaw: "Adoptar formatos internacionales (GeoJSON, ePhyto, eCITES) para que un solo expediente del exportador sirva para EUDR, CITES y los mercados del Reino Unido o EE. UU.",
+      publicSystems: "Conectar los permisos forestales y agrícolas con la ventanilla única aduanera nacional y las plataformas digitales globales.",
+      institutions: "Acordar primero corredores bilaterales de verificación de origen con un país vecino de tránsito en vez de esperar tratados regionales completos.",
+      supportFirms: "Reforzar las oficinas CITES y mesas de apoyo previo al embarque para exportadores."
     },
     privateDoes: [
-      "Enviar paquetes completos de geolocalización y legalidad antes del embarque.",
-      "Probar el intercambio de datos DDD (DDS) con los compradores europeos antes de la campaña punta.",
-      "Garantizar precintos intactos y trazabilidad documental continua en el transporte transfronterizo."
+      "Enviar a los compradores europeos paquetes completos de GPS y legalidad antes de zarpar.",
+      "Realizar cargas de prueba con compradores de la UE antes de la temporada alta.",
+      "Usar manifiestos sellados y registros continuos en envíos transfronterizos."
     ],
-    workingTogether: "Pilotos conjuntos aduanas–exportadores para probar la transmisión de extremo a extremo desde los sistemas empresariales hasta la DDD del comprador europeo.",
+    workingTogether: "Pruebas piloto aduanas–exportadores para confirmar que los datos fluyen sin errores desde las empresas hasta las declaraciones de los compradores en la UE.",
     casesWorked: [
-      { title: "Centro global ePhyto", detail: "Plataforma mundial para certificados fitosanitarios electrónicos usada por múltiples agencias: mucho más económica que crear enlaces bilaterales uno a uno.", source: "Legalidad forestal y sistemas aduaneros, 2026" },
-      { title: "Conectividad aduanera en la SACU", detail: "Desplegada por pares de países antes de su integración regional, facilitando el reconocimiento mutuo de operadores fiables.", source: "Legalidad forestal y sistemas aduaneros, 2026" },
-      { title: "Portal de trazabilidad del café en Etiopía", detail: "Permite a los compradores internacionales consultar lotes y descargar directamente los polígonos de las parcelas.", source: "Casos de cumplimiento en países exportadores" }
+      { title: "Hub global ePhyto", detail: "Una central mundial compartida para certificados fitosanitarios electrónicos, mucho más económica que crear enlaces uno a uno con cada socio.", source: "Sistemas aduaneros y legalidad, 2026" },
+      { title: "Enlaces aduaneros en África austral (SACU)", detail: "Conectó países de dos en dos antes de extenderse a toda la región, facilitando el reconocimiento mutuo de operadores fiables.", source: "Sistemas aduaneros y legalidad, 2026" },
+      { title: "Portal de consulta de café de Etiopía", detail: "Permite a compradores internacionales consultar lotes de café en línea y descargar directamente los contornos de las parcelas.", source: "Casos de cumplimiento exportador" }
     ],
     casesStruggled: [
-      { title: "Retrasos de licencias FLEGT en Viet Nam", mechanism: "Verificar el origen legal de la madera en rollo importada para transformación retrasó durante años la emisión de licencias.", warning: "Elevada proporción de materia prima reexportada o en tránsito sin acuerdos de origen." },
-      { title: "Conexión electrónica sin expedientes completos (SACU)", mechanism: "Los enlaces aduaneros digitales no aceleraron el despacho cuando la documentación previa de los operadores seguía incompleta.", warning: "Suponer que la integración informática resuelve documentos faltantes en origen." }
+      { title: "Retrasos de licencias FLEGT en Viet Nam", mechanism: "Verificar el origen legal de la madera importada procesada para reexportación retrasó años la emisión de licencias.", warning: "Gran volumen de materia prima en tránsito sin acuerdos de origen." },
+      { title: "Conexión digital sin documentos completos (SACU)", mechanism: "Los enlaces electrónicos no agilizaron el despacho cuando seguían faltando documentos de los operadores.", warning: "Esperar que el software resuelva documentación incompleta en origen." }
     ],
     costs: [
-      { item: "Conexión a centros globales (ePhyto / eCITES)", range: "100 000 – 500 000 USD de integración", source: "Legalidad forestal y sistemas aduaneros (2026)" },
-      { item: "Configuración informática DDD (DDS) por empresa", range: "5 000 € (pyme) – 90 000 € (gran empresa)", source: "Comisión Europea SWD(2021) 326" }
+      { item: "Conexión a hubs globales (ePhyto / eCITES)", range: "100 kUSD – 500 kUSD (muy inferior a enlaces bilaterales a medida)", source: "Sistemas aduaneros y legalidad (2026)" },
+      { item: "Implantación informática inicial DDD (por importador UE)", range: "5 000 € (pyme) – 90 000 € (gran empresa)", source: "Comisión Europea SWD(2021) 326" }
     ],
     questionsMinistry: [
-      "¿Intercambia nuestra ventanilla única aduanera referencias electrónicas con las autoridades forestales y agrícolas?",
-      "¿Tenemos un protocolo bilateral de verificación de origen con los vecinos cuya madera o cacao transita por nuestros puertos?"
+      "¿Intercambia ya nuestra ventanilla única aduanera números de permiso con los ministerios de Bosques y Agricultura?",
+      "¿Tenemos un acuerdo bilateral de verificación de origen con el vecino cuya madera o cacao pasa por nuestros puertos?"
     ],
     questionsIndustry: [
-      "¿Hemos realizado una prueba en vivo con nuestros compradores de la UE en el formato del Sistema de Información del EUDR?",
-      "¿Comparten los permisos CITES y certificados fitosanitarios el mismo identificador de lote?"
+      "¿Hemos probado ya un archivo real con nuestros compradores europeos en el formato del portal de la UE?",
+      "¿Comparten nuestros permisos CITES y certificados fitosanitarios el mismo identificador de lote?"
     ],
-    whatWeDoNotKnow: "No se han medido formalmente las reducciones exactas de tiempo de despacho derivadas de la conectividad bilateral en la SACU.",
-    nextBridge: "Cuando los datos fluyen hacia la frontera europea, la cuestión decisiva pasa a ser si compradores y autoridades confían en el sistema."
+    whatWeDoNotKnow: "Aún no se han medido formalmente los ahorros exactos de tiempo en frontera logrados por las conexiones bilaterales de la SACU.",
+    nextBridge: "Cuando los datos llegan sin problemas a la frontera europea, la cuestión decisiva es si compradores y autoridades de la UE confían en ellos."
   },
   {
     id: "T5",
     num: 5,
     name: "Confianza y mercados",
     color: "#5E4B7A",
-    buyerQuestion: "¿Creerán en ello los compradores y la UE, y merece la pena?",
-    regCodes: "EUDR arts. 10, 29, 30, 31 (códigos internos: 5, 7, 8, A, F)",
-    whatBuyerMustProve: "Los compradores deben evaluar y mitigar riesgos (salvo riesgo bajo) y responder a cualquier preocupación fundada (art. 31). Una sola denuncia creíble puede paralizar toda una cadena de suministro.",
-    whyGovRole: "La credibilidad es un bien público nacional: un escándalo perjudica a todos los exportadores del país. Solo el Estado puede publicar concesiones y sanciones, dar un papel formal a observadores independientes, dialogar con la UE sobre el nivel de riesgo (art. 29) y operar un protocolo rápido ante denuncias.",
-    subPages: {
-      credibility: {
-        title: "5A. Credibilidad, monitoreo independiente y respuesta a denuncias",
-        summary: "Publicar en abierto los registros de concesiones y permisos, otorgar mandato formal a observadores independientes y activar un protocolo de investigación de 14 días ante preocupaciones fundadas (art. 31) antes de que llegue la primera denuncia."
-      },
-      marketStrategy: {
-        title: "5B. Relación comercial y competitividad sectorial",
-        summary: "Dialogar con la Comisión Europea (art. 30) aportando datos forestales validados para el nivel de riesgo (art. 29); impulsar la transición desde madera en rollo hacia madera aserrada, chapa de madera y carpintería conformes de mayor valor añadido."
-      }
-    },
+    buyerQuestion: "¿Confiarán los compradores y la UE, y merece la pena?",
+    regCodes: "EUDR arts. 10, 11, 29, 30, 31 (Códigos internos: 5, 7, 8, A, F)",
+    whatBuyerMustProve: "Para países de riesgo Estándar o Alto, los compradores europeos deben evaluar el riesgo (art. 10) y reducirlo siempre que no sea despreciable (art. 11). Incluso en países de Riesgo bajo, toda preocupación fundada (art. 31) exige respuesta —y una sola alerta creíble de una ONG puede congelar toda la cadena.",
+    whyGovRole: "La reputación del país se comparte entre todos sus exportadores: un escándalo perjudica a todo el sector. Solo el Gobierno puede publicar concesiones y sanciones en abierto, respaldar a observadores independientes, aportar datos verificados a la UE sobre el nivel de riesgo y operar una mesa rápida de respuesta a denuncias.",
     govCanDo: {
-      policyLaw: "Exigir la publicación de concesiones, permisos y sanciones; instituir un protocolo oficial de respuesta a preocupaciones fundadas (art. 31).",
-      publicSystems: "Publicar portales de datos abiertos (p. ej., Open Timber Portal) y aportar datos nacionales verificados para la revisión de niveles de riesgo.",
-      institutions: "Otorgar mandato formal a observadores independientes y medir la tasa de respuesta ministerial; liderar el diálogo estructurado con la UE (art. 30).",
-      supportFirms: "Cofinanciar la certificación grupal (sin crear nuevos sellos nacionales) y apoyar la inteligencia comercial y la diversificación."
+      policyLaw: "Exigir la publicación abierta de concesiones, permisos y sanciones, y aprobar un protocolo rápido para investigar preocupaciones fundadas.",
+      publicSystems: "Alimentar portales abiertos (como Open Timber Portal) y remitir datos forestales verificados para las revisiones del nivel de riesgo de la UE.",
+      institutions: "Otorgar mandato formal a observadores independientes, medir la rapidez de respuesta ministerial y mantener un diálogo estructurado con la UE.",
+      supportFirms: "Cofinanciar la certificación grupal con sellos reconocidos (sin inventar etiquetas nacionales) y apoyar la transformación hacia productos de mayor valor."
     },
     privateDoes: [
-      "Adoptar certificaciones independientes reconocidas (incluidos esquemas grupales) como apoyo a la evaluación de riesgos.",
-      "Divulgar mapas de abastecimiento y responder con agilidad a las consultas de diligencia debida.",
-      "Cofinanciar la promoción sectorial y la mejora de la calidad."
+      "Usar certificación independiente creíble (incluida la grupal para pequeños productores) como apoyo a la evaluación de riesgos, sabiendo que nunca sustituye al GPS.",
+      "Compartir mapas de abastecimiento y responder rápido a las consultas de los compradores.",
+      "Cofinanciar la promoción sectorial y la mejora de calidad."
     ],
-    workingTogether: "Pactos tripartitos de transparencia (Gobierno + industria + sociedad civil) combinados con mesas de investigación rápida ante alertas del art. 31.",
+    workingTogether: "Pactos tripartitos de transparencia (Gobierno, empresas y sociedad civil) respaldados por una mesa capaz de investigar en 14 días cualquier denuncia europea.",
     casesWorked: [
-      { title: "Incentivos FSC en Gabón y planes de ordenación en la cuenca del Congo", detail: "Los planes de ordenación forestal aprobados reducen notablemente la deforestación; Gabón alcanzó ~2,4 millones de ha certificadas FSC (dic. 2024) con incentivos fiscales y mejoras sociales.", source: "Revisión de certificación / Nota § 9, 2024" },
-      { title: "Monitoreo independiente en Camerún", detail: "Formalizar el monitoreo independiente elevó sustancialmente la tasa de respuesta del ministerio ante informes de infracciones.", source: "Revisión de reformas globales de legalidad" },
-      { title: "Reforma pesquera «tarjeta amarilla» en Tailandia", detail: "El mejor precedente ante una advertencia comercial europea: reformas legales, rastreo de buques y sanciones lograron levantar la tarjeta amarilla y mantener el acceso al mercado.", source: "Casos de cumplimiento en países exportadores" }
+      { title: "Incentivos FSC en Gabón y planes de gestión en la Cuenca del Congo", detail: "Los planes de ordenación aprobados redujeron con fuerza la deforestación; Gabón alcanzó ~2,4 M ha certificadas FSC (dic. 2024) mediante incentivos fiscales, mejorando también la seguridad laboral.", source: "Revisión de certificación / Nota §9, 2024" },
+      { title: "Observación independiente en Camerún", detail: "Formalizar el papel de los observadores independientes aumentó de forma notable la respuesta del ministerio a las infracciones detectadas.", source: "Revisión de reformas de legalidad" },
+      { title: "Salida de la «tarjeta amarilla» pesquera en Tailandia", detail: "El paralelismo más cercano a una advertencia comercial de la UE: reformas legales, rastreo de buques y control levantaron la tarjeta amarilla y devolvieron el acceso al mercado.", source: "Casos de cumplimiento exportador" }
     ],
     casesStruggled: [
-      { title: "La certificación como garantía aislada o fuente de prima", mechanism: "Los estudios muestran escaso impacto adicional contra la deforestación donde ya existen planes de ordenación, y ninguna prima de precio fiable.", warning: "Usar un certificado como sustituto de la geolocalización o del control estatal." },
-      { title: "Fin del AVA FLEGT de Camerún (2025)", mechanism: "Al desplazarse las exportaciones de madera hacia Asia, la palanca europea se redujo y el AVA concluyó en 2025.", warning: "Fatiga reformadora cuando cae la cuota del mercado europeo sin alineación de otros compradores." },
-      { title: "Refutar preocupaciones fundadas (art. 31)", mechanism: "Todavía no existe ningún caso documentado de un Gobierno productor que haya refutado con éxito una denuncia formal en la UE.", warning: "No contar con un protocolo de investigación antes de que llegue la primera denuncia." }
+      { title: "Esperar que un sello sustituya la ley o suba el precio", mechanism: "Los estudios muestran poco efecto adicional sobre la deforestación cuando ya existen planes de gestión, y ninguna prima de precio fiable.", warning: "Presentar un certificado como atajo frente al GPS o la acción estatal." },
+      { title: "Fin del AVA FLEGT de Camerún (2025)", mechanism: "Al desplazarse las exportaciones de madera hacia Asia, la influencia europea perdió fuerza y el acuerdo terminó en noviembre de 2025.", warning: "Pérdida de impulso reformista cuando cae la cuota de mercado de la UE." },
+      { title: "Responder a preocupaciones fundadas (art. 31)", mechanism: "Ningún país productor cuenta aún con un historial probado de refutación rápida ante una denuncia formal en la UE.", warning: "Esperar a recibir la primera denuncia para decidir quién la investiga." }
     ],
+    subPages: {
+      credibility: {
+        title: "5A. Credibilidad, seguimiento y respuesta a denuncias",
+        summary: "Publicar concesiones y permisos en abierto, dar mandato formal a observadores independientes y fijar un protocolo de investigación de 14 días antes de que llegue la primera alerta de la UE."
+      },
+      marketStrategy: {
+        title: "5B. Diálogo con la UE y competitividad sectorial",
+        summary: "Presentar a la Comisión Europea datos forestales verificados en campo para la clasificación de riesgo; impulsar el salto de trozas a madera aserrada, chapa y carpintería conformes, centrando el argumento en conservar el mercado."
+      }
+    },
     costs: [
-      { item: "Pre-certificación FSC (ordenación forestal)", range: "~2,01 USD / ha (evaluación inicial)", source: "WWF / Referencia GDF (2015–2019)" },
-      { item: "Mantenimiento anual FSC", range: "2,64 – 4,16 USD / ha / año (~3,71 USD / m³ aprovechado)", source: "WWF / The Borneo Initiative" },
-      { item: "Certificación grupal de pequeños productores", range: "240 – 290 USD / productor (referencia MSPO)", source: "Journal of Oil Palm Research (2021)" }
+      { item: "Preparación de certificación forestal FSC", range: "~2,01 USD / hectárea (evaluación inicial)", source: "WWF / SFM (2015–2019)" },
+      { item: "Auditorías anuales y mantenimiento FSC", range: "2,64 – 4,16 USD / ha / año (~3,71 USD / m³)", source: "WWF / The Borneo Initiative" },
+      { item: "Certificación grupal de pequeños productores", range: "240 – 290 USD / agricultor (referencia grupal)", source: "Journal of Oil Palm Research (2021)" }
     ],
     questionsMinistry: [
-      "¿Quién tiene mandato para investigar y responder públicamente en pocos días ante una preocupación fundada (art. 31)?",
-      "¿Estamos reuniendo datos forestales verificados para dialogar con la Comisión Europea sobre nuestro nivel de riesgo (art. 29)?"
+      "¿Quién se encarga de investigar y responder públicamente en pocos días a una preocupación fundada en la UE?",
+      "¿Estamos reuniendo datos forestales verificados para dialogar con la Comisión sobre nuestro nivel de riesgo?"
     ],
     questionsIndustry: [
-      "¿Con qué rapidez podemos aislar una parcela señalada si un comprador recibe una alerta?",
-      "¿Utilizamos certificación grupal para reducir los costes de auditoría por productor?"
+      "¿Con qué rapidez podemos rastrear y aislar una parcela señalada por una ONG?",
+      "¿Usamos la certificación grupal para reducir los costes de auditoría de pequeños productores?"
     ],
-    whatWeDoNotKnow: "Cómo ponderarán en la práctica las autoridades competentes de los Estados miembros las respuestas gubernamentales ante denuncias del art. 31.",
-    nextBridge: "Los cinco pilares técnicos se derrumban si falta coordinación interministerial, financiación interna sostenible y cooperación regional pragmática."
+    whatWeDoNotKnow: "Qué peso otorgarán en la práctica las autoridades competentes de los Estados miembros a las respuestas gubernamentales ante las primeras denuncias.",
+    nextBridge: "Los cinco pasos anteriores se desmoronan si los ministerios no se coordinan, no se financian los costes fijos y no se trabaja con los vecinos."
   },
   {
     id: "T6",
     num: 6,
     name: "Hacerlo funcionar",
     color: "#2F6F73",
-    buyerQuestion: "¿Quién paga, quién coordina, quién se asocia?",
-    regCodes: "EUDR art. 30 e Iniciativa Equipo Europa (códigos internos: C, E, G)",
-    whatBuyerMustProve: "Los compradores necesitan sistemas que sigan operando el año próximo, no proyectos piloto pasajeros. Eso requiere coordinación interministerial, financiación interna permanente, acceso al crédito para pymes y pilotos regionales concretos.",
-    whyGovRole: "Silvicultura, Agricultura, Tierras, Aduanas y Hacienda deben actuar al unísono; las pymes afrontan restricciones de crédito; y la armonización regional se estanca sin pilotos bilaterales.",
+    buyerQuestion: "¿Quién paga, quién coordina y quién colabora?",
+    regCodes: "EUDR art. 30 e Iniciativa Equipo Europa (Códigos internos: C, E, G)",
+    whatBuyerMustProve: "Los compradores necesitan sistemas que sigan funcionando el año que viene, no proyectos piloto pasajeros. Eso exige coordinación entre ministerios, financiación nacional permanente, crédito asequible para pymes y pilotos prácticos con vecinos.",
+    whyGovRole: "Bosques, Agricultura, Tierras, Aduanas y Hacienda deben remar en la misma dirección; las pymes tienen dificultades para obtener crédito bancario; y los grandes tratados regionales se estancan si no se empieza por pilotos bilaterales.",
     govCanDo: {
-      policyLaw: "Designar un grupo de trabajo interministerial EUDR (anclado en Presidencia, Economía o Comercio) con responsabilidades claras.",
-      publicSystems: "Asignar ingresos internos permanentes (cánones forestales retenidos, gravamen por tonelada) a los costes operativos.",
-      institutions: "Iniciar la cooperación regional mediante pilotos bilaterales entre dos países vecinos e infraestructuras compartidas.",
-      supportFirms: "Desplegar subvenciones de contrapartida escalonadas y garantías de crédito a través de la banca comercial."
+      policyLaw: "Crear un grupo de trabajo interministerial (anclado en Presidencia o Hacienda/Comercio) con responsabilidades claras para cada organismo.",
+      publicSystems: "Destinar ingresos locales permanentes (tasas forestales retenidas o una modesta contribución por tonelada exportada) a cubrir personal y mantenimiento.",
+      institutions: "Empezar la cooperación regional con un solo país vecino y hubs globales compartidos en lugar de esperar acuerdos de toda la región.",
+      supportFirms: "Ofrecer subvenciones escalonadas de cofinanciación y garantías bancarias para que las pymes financien mejoras sin depender de ayudas eternas."
     },
     privateDoes: [
-      "Coinvertir recursos propios y préstamos bancarios junto con subvenciones públicas.",
-      "Cogestionar tasas sectoriales destinadas a servicios compartidos.",
-      "Operar ventanillas de apoyo gremial para pymes exportadoras."
+      "Aportar capital propio y préstamos bancarios junto a las subvenciones públicas.",
+      "Cogestionar contribuciones sectoriales que financien trazabilidad y apoyo a agricultores.",
+      "Operar mesas de ayuda gremiales para pequeños exportadores."
     ],
-    workingTogether: "Financiación combinada (subvenciones de contrapartida + garantías parciales de crédito) y juntas paritarias de gestión de tasas sectoriales.",
+    workingTogether: "Fondos mixtos público-privados (subvenciones de cofinanciación más garantías parciales de crédito) y juntas paritarias para gestionar las contribuciones del sector.",
     casesWorked: [
-      { title: "Proyecto de Diversificación de Cultivos Arbóreos en Ghana", detail: "Subvenciones de contrapartida escalonadas por tamaño de empresa que exigen fondos propios y crédito bancario respaldado por garantía.", source: "Apoyo público al cumplimiento exportador" },
-      { title: "FOGAPE (Chile) y FAMEX (Túnez)", detail: "Instrumentos duraderos de garantía de crédito (FOGAPE) y subvenciones de contrapartida exportadora (FAMEX) para pymes.", source: "Apoyo público al cumplimiento exportador" },
-      { title: "Tasa sectorial en Malasia", detail: "Un modesto gravamen por tonelada financia de forma sostenible investigación, extensión y servicios de cumplimiento.", source: "Apoyo público al cumplimiento exportador" }
+      { title: "Proyecto de diversificación arbórea de Ghana", detail: "Ofreció subvenciones escalonadas por tamaño empresarial exigiendo capital propio y préstamo bancario respaldado por garantía de crédito.", source: "Apoyo público al cumplimiento exportador" },
+      { title: "FOGAPE (Chile) y FAMEX (Túnez)", detail: "Instrumentos consolidados de garantía de crédito (FOGAPE) y cofinanciación exportadora (FAMEX) que desbloquearon préstamos bancarios para pymes.", source: "Apoyo público al cumplimiento exportador" },
+      { title: "Contribución sectorial en Malasia", detail: "Una modesta tasa por tonelada financia de forma estable investigación, asistencia técnica y servicios de cumplimiento.", source: "Apoyo público al cumplimiento exportador" }
     ],
     casesStruggled: [
-      { title: "Monitoreo regional amazónico (OTCA / ACTO)", detail: "Se crearon salas regionales de monitoreo, pero apenas se contrató a los investigadores previstos y los sistemas divergieron al terminar la financiación externa.", warning: "Financiar inversión inicial con donaciones sin presupuesto nacional de operación." },
-      { title: "Normas regionales ASEAN y CEDEAO", detail: "Adoptadas en papel, pero sin reconocimiento mutuo ni aplicación nacional por falta de capacidad.", warning: "Esperar a un tratado de 15 países antes de resolver un paso fronterizo entre dos vecinos." }
+      { title: "Salas regionales de monitoreo en la Amazonía (OTCA)", detail: "Se construyeron salas con fondos donantes, pero apenas se contrató personal y los sistemas divergieron al terminar la financiación externa.", warning: "Levantar oficinas con donaciones sin presupuesto nacional para pagar al equipo." },
+      { title: "Normas regionales sobre el papel (ASEAN y CEDEAO)", detail: "Estándares acordados en la región cuyo reconocimiento mutuo quedó bloqueado años por diferencias de capacidad nacional.", warning: "Esperar un tratado de 15 países antes de arreglar una frontera entre dos." }
     ],
     costs: [
-      { item: "Subcomponente de monitoreo forestal / MRV (Banco Mundial)", range: "1,54 M USD (Etiopía Oromia) – 2,49 M USD (RDC Maï-Ndombe)", source: "Documentos de proyecto Banco Mundial (2015–2025)" },
-      { item: "Subvenciones de contrapartida y garantías para pymes", range: "Escalonadas por tamaño (50–70 % subvención + crédito bancario)", source: "Ghana / Chile FOGAPE / Túnez FAMEX" },
-      { item: "Financiación interna operativa (modelo autónomo)", range: "50 % cánones retenidos (Ghana) o tasa por tonelada (Malasia)", source: "Chatham House / FAO" }
+      { item: "Componente nacional de vigilancia forestal (Banco Mundial)", range: "1,54 MUSD (Etiopía) – 2,49 MUSD (RDC)", source: "Documentos de proyectos Banco Mundial (2015–2025)" },
+      { item: "Subvenciones escalonadas y garantías de crédito para pymes", range: "Según tamaño (50 %–70 % ayuda + préstamo bancario y garantía)", source: "Ghana / Chile FOGAPE / Túnez FAMEX" },
+      { item: "Presupuesto nacional permanente de funcionamiento", range: "50 % de tasas forestales (Ghana) o contribución por tonelada (Malasia)", source: "Chatham House / FAO" }
     ],
     questionsMinistry: [
-      "¿Integra nuestra mesa de coordinación a Hacienda y Aduanas junto con Silvicultura y Agricultura?",
-      "Si la ayuda externa terminara mañana, ¿qué partes de nuestro sistema seguirían funcionando?"
+      "¿Se sientan Hacienda y Aduanas a la misma mesa que Bosques y Agricultura?",
+      "Si la financiación externa se detuviera mañana, ¿qué partes de nuestro sistema seguirían operando?"
     ],
     questionsIndustry: [
-      "¿Qué proporción de los servicios compartidos puede cubrir una tasa sectorial?",
-      "¿Conocen los bancos comerciales locales las necesidades de inversión ligadas al EUDR?"
+      "¿Qué parte de los servicios compartidos podría cubrir una modesta contribución del sector?",
+      "¿Conocen los bancos locales cómo financiar inversiones de adaptación al EUDR?"
     ],
-    whatWeDoNotKnow: "Las tasas óptimas por tonelada que protejan los márgenes del pequeño productor ante fuertes caídas de precios.",
-    nextBridge: "Convierta ahora estos seis temas en una propuesta ministerial indicativa o ponga a prueba su estrategia en la República de Ndorana."
+    whatWeDoNotKnow: "La tasa óptima por tonelada que sostenga los servicios sin reducir los ingresos de los pequeños agricultores cuando bajen los precios internacionales.",
+    nextBridge: "Convierta ahora estos seis pasos en un plan de acción nacional o ponga a prueba su estrategia en la República de Ndorana."
   }
 ];
 
 export const EIGHT_LESSONS_ES = [
-  { id: 1, title: "El cumplimiento protege el acceso; rara vez paga una prima", worked: "Tailandia levantó su tarjeta amarilla pesquera de la UE mediante reformas de control y recuperó el acceso al mercado.", struggled: "El SVLK indonesio no generó una prima de precio fiable; las tarjetas de la UE ocasionan graves pérdidas.", themes: ["T5"] },
-  { id: 2, title: "Las alertas funcionan si conllevan consecuencias y decaen si falta respaldo", worked: "Alertas de Brasil en los años 2000 ligadas a inspecciones y crédito; patrullas comunitarias en Perú.", struggled: "Repunte de la deforestación en Brasil tras 2019 y en Guyana al cesar los pagos por resultados.", themes: ["T1", "T5", "T6"] },
-  { id: 3, title: "Verificar, no limitarse a aceptar declaraciones", worked: "Las auditorías independientes de OSINFOR en Perú revelaron infracciones y dieron credibilidad ante compradores.", struggled: "El registro rural autodeclarado de Brasil (CAR) acumuló solapamientos por falta de validación.", themes: ["T1", "T2", "T3"] },
-  { id: 4, title: "Financiar a las personas y los costes operativos, no solo la plataforma", worked: "Trazabilidad bovina en Uruguay (20 años) y de madera en Ghana financiadas con tasas retenidas.", struggled: "Las salas regionales amazónicas (ACTO) perdieron personal al terminar las subvenciones.", themes: ["T3", "T4", "T6"] },
-  { id: 5, title: "Conectarse antes que reconstruir; empezar por pares de países", worked: "Adhesión al centro global ePhyto; conectividad aduanera en la SACU por pares de países.", struggled: "Estándar regional ASEAN adoptado en 2020 sin reconocimiento mutuo años después.", themes: ["T4", "T6"] },
-  { id: 6, title: "Los pequeños productores necesitan una unidad colectiva, pero no basta por sí sola", worked: "Silvicultura comunitaria en México y Guatemala; certificación grupal reduciendo costes.", struggled: "Muchos pequeños productores no organizados siguen quedando fuera de las cadenas de exportación.", themes: ["T2", "T6"] },
-  { id: 7, title: "La ordenación importa más que la etiqueta", worked: "Los planes de ordenación forestal aprobados en la cuenca del Congo redujeron notablemente la deforestación.", struggled: "La certificación mostró escaso efecto adicional contra la deforestación donde ya existían planes.", themes: ["T5"] },
-  { id: 8, title: "Las plantas compartidas exigen suministro asegurado y disciplina fiscal", worked: "Modelo radial de Saiki en Japón; complejos cofinanciados en Corea.", struggled: "Plantas japonesas desabastecidas; zona de Nkok en Gabón lastrada por coste fiscal y suspensión de TraCer.", themes: ["T3", "T6"] }
+  { id: 1, title: "Cumplir protege su mercado; rara vez paga un precio más alto", worked: "Tailandia levantó la tarjeta amarilla pesquera de la UE con reformas de control y mantuvo su acceso al mercado.", struggled: "Los estudios comerciales muestran fuertes pérdidas ante sanciones UE, mientras que el sistema SVLK indonesio no logró primas de precio fiables.", themes: ["T5"] },
+  { id: 2, title: "Las alertas satelitales solo funcionan si siguen acciones — y decaen sin fondos", worked: "Alertas de Brasil en los 2000 con inspecciones y bloqueos de crédito; patrullas comunitarias en Perú.", struggled: "La deforestación repuntó en Brasil tras 2019 y en Guyana al acabar los pagos externos.", themes: ["T1", "T5", "T6"] },
+  { id: 3, title: "Compruebe los hechos; nunca confíe solo en autodeclaraciones", worked: "Las auditorías independientes de OSINFOR en Perú destaparon infracciones y generaron confianza en compradores.", struggled: "El registro rural autodeclarado brasileño (CAR) se llenó de solapamientos al faltar validación en campo.", themes: ["T1", "T2", "T3"] },
+  { id: 4, title: "Presupueste el personal y el funcionamiento, no solo el software", worked: "Trazabilidad ganadera en Uruguay (20 años) y maderera en Ghana financiadas con ingresos nacionales propios.", struggled: "Las salas regionales amazónicas perdieron personal y se descoordinaron al concluir las donaciones.", themes: ["T3", "T4", "T6"] },
+  { id: 5, title: "Conéctese a hubs existentes; avance en la región de dos en dos", worked: "Adhesión al Hub global ePhyto; conexiones aduaneras de la SACU desplegadas por parejas de países.", struggled: "La norma regional de madera de la ASEAN siguió sin reconocimiento mutuo años después de aprobarse.", themes: ["T4", "T6"] },
+  { id: 6, title: "Organizar a pequeños agricultores ayuda, pero no garantiza que sigan exportando", worked: "Silvicultura comunitaria en México y Guatemala; certificación grupal reduciendo costes de auditoría.", struggled: "Muchos pequeños productores sin agrupar quedaron fuera al subir los costes de cumplimiento.", themes: ["T2", "T6"] },
+  { id: 7, title: "La gestión forestal real importa más que la etiqueta", worked: "Los planes de gestión aprobados en la Cuenca del Congo redujeron con claridad la deforestación.", struggled: "La certificación aportó poco impacto adicional donde ya existían planes sólidos.", themes: ["T5"] },
+  { id: 8, title: "Las plantas compartidas necesitan suministro asegurado, demanda y finanzas limpias", worked: "Aserraderos en red en Japón; polos regionales de madera cofinanciados en Corea.", struggled: "Plantas subvencionadas quedaron infrautilizadas sin trozas; Nkok sufrió alto coste fiscal y suspensión de TraCer.", themes: ["T3", "T6"] }
 ];
 
 export const MARKET_FAILURES_ES = [
-  { id: "MF1", name: "Falta de bienes públicos", desc: "Ninguna empresa obtiene ingresos por elaborar un mapa forestal base 2020 oficial o una guía jurídica nacional.", themes: ["T1", "T2", "T5"] },
-  { id: "MF2", name: "Fallos de coordinación", desc: "Ministerios, sistemas y países vecinos esperan unos por otros antes de invertir.", themes: ["T3", "T4", "T6"] },
-  { id: "MF3", name: "Brechas de información", desc: "Los compradores no pueden verificar declaraciones y descartan proveedores por precaución.", themes: ["T3", "T5"] },
-  { id: "MF4", name: "Restricciones de financiación", desc: "Las pymes y cooperativas no logran crédito para cartografía o segregación física.", themes: ["T6"] },
-  { id: "MF5", name: "Desventajas de escala", desc: "El coste unitario de cumplimiento es prohibitivo para pequeños productores y microaserraderos.", themes: ["T2", "T3"] },
-  { id: "MF6", name: "Externalidades de reputación", desc: "Un mal actor o una denuncia sin respuesta perjudica a todos los exportadores del país.", themes: ["T5"] },
-  { id: "MF7", name: "Fallos regulatorios públicos", desc: "Normas fragmentadas, vacíos en permisos menores, fiscalización débil y entes sin presupuesto.", themes: ["T2", "T6"] }
+  { id: "MF1", name: "Faltan bases públicas", desc: "Ninguna empresa obtiene beneficio creando un mapa forestal oficial de 2020 o una guía legal nacional; sin el Gobierno, nadie los produce.", themes: ["T1", "T2", "T5"] },
+  { id: "MF2", name: "Todos esperan a que otro empiece", desc: "Ministerios, empresas y países vecinos se bloquean porque cada uno espera a que los demás inviertan primero.", themes: ["T3", "T4", "T6"] },
+  { id: "MF3", name: "Los compradores no pueden verificar pruebas", desc: "Si un comprador europeo no puede comprobar que los documentos del proveedor son reales, prefiere descartar al proveedor.", themes: ["T3", "T5"] },
+  { id: "MF4", name: "Sin crédito asequible para pymes", desc: "Pequeñas empresas y cooperativas no consiguen préstamos bancarios para costear mapeo GPS, separación física o mejoras.", themes: ["T6"] },
+  { id: "MF5", name: "Demasiado caro para pequeños agricultores solos", desc: "El coste por tonelada es asumible para grandes fincas, pero prohibitivo para pequeños productores y microaserraderos.", themes: ["T2", "T3"] },
+  { id: "MF6", name: "Un escándalo perjudica a todos", desc: "Un mal actor o una denuncia sin respuesta daña la reputación de todos los exportadores del país.", themes: ["T5"] },
+  { id: "MF7", name: "Brechas en las normas públicas", desc: "Reglas confusas, brechas en pequeños permisos, control débil y agencias sin presupuesto perjudican a los exportadores cumplidores.", themes: ["T2", "T6"] }
 ];
 
 export const INTERVENTIONS_ES = [
   {
-    id: "INT_T1_BASE", name: "Publicar mapa forestal base 2020 validado en campo", theme: "T1", topic: "Línea base forestal y cartografía",
-    marketFailure: "MF1", responseType: "Cubrir una brecha pública", stage: "Construir", actors: ["forestry_ag", "lands", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
-    govRole: "Conciliar la definición forestal nacional con los mapas satelitales globales y publicar la línea base 2020 en abierto.",
-    privateRole: "Verificar los polígonos de suministro frente al mapa nacional y notificar anomalías.",
-    jointArrangement: "Grupo técnico entre Ministerio de Silvicultura, JRC/cartógrafos e industria.",
-    dependsOn: [], costRange: "1,0 M€ – 3,5 M€ / año (sistema y validación)", relatedCases: "Mapa nacional 2020 de Côte d’Ivoire",
-    warningSigns: "Publicar un mapa sin validación en campo ni procedimiento de resolución de disputas."
+    id: "INT_T1_BASE", name: "Publicar un mapa forestal de 2020 verificado en campo", theme: "T1", topic: "Mapa de referencia y vigilancia forestal",
+    marketFailure: "MF1", responseType: "Construir un bien público ausente", stage: "Build", actors: ["forestry_ag", "lands", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
+    govRole: "Alinear la definición forestal nacional con datos satelitales globales y publicar un mapa de 2020 abierto y validado en campo.",
+    privateRole: "Comprobar las parcelas proveedoras frente al mapa nacional y señalar anomalías.",
+    jointArrangement: "Grupo técnico entre Ministerio de Bosques, cartógrafos de la UE/globales y sector privado.",
+    dependsOn: [], costRange: "1,0 M€ – 3,5 M€ / año (sistema y verificación de campo)", relatedCases: "Mapa nacional 2020 de Costa de Marfil",
+    warningSigns: "Publicar un mapa sin verificación de campo ni mecanismo para resolver discrepancias."
   },
   {
-    id: "INT_T1_REG", name: "Campaña sistemática de cartografía de pequeños productores", theme: "T1", topic: "Geolocalización parcelaria y tenencia",
-    marketFailure: "MF5", responseType: "Modernizar y conectar un sistema público", stage: "Construir", actors: ["lands", "forestry_ag", "private"], commodities: ["Cocoa", "Coffee", "Rubber", "Oil Palm"],
-    govRole: "Ejecutar cartografía sistemática por zonas (polígonos GeoJSON > 4 ha, puntos < 4 ha) con salvaguardias de derechos de las mujeres.",
-    privateRole: "Las cooperativas movilizan socios y validan linderos; los exportadores cofinancian brigadas.",
-    jointArrangement: "El registro público custodia identificadores oficiales; los compradores acceden solo a polígonos de cumplimiento.",
-    dependsOn: ["INT_T1_BASE"], costRange: "5 – 25 USD / parcela (Ruanda / Uganda)", relatedCases: "Registro sistemático en Ruanda, Etiopía y Uganda",
-    warningSigns: "Aceptar autodeclaraciones sin verificar (lección del CAR brasileño)."
+    id: "INT_T1_REG", name: "Lanzar mapeo zona por zona de pequeños agricultores", theme: "T1", topic: "Geolocalización y derechos de tierra",
+    marketFailure: "MF5", responseType: "Modernizar y conectar un sistema público", stage: "Build", actors: ["lands", "forestry_ag", "private"], commodities: ["Cocoa", "Coffee", "Rubber", "Oil Palm"],
+    govRole: "Mapear zonas completas (contornos >4 ha, puntos ≤4 ha) con salvaguardas para los derechos de tierra de las mujeres.",
+    privateRole: "Las cooperativas movilizan a agricultores y verifican lindes; los exportadores cofinancian equipos de campo.",
+    jointArrangement: "El registro público guarda los identificadores oficiales y los compradores acceden solo a los contornos de cumplimiento.",
+    dependsOn: ["INT_T1_BASE"], costRange: "5 USD – 25 USD / parcela (referencias Ruanda, Etiopía, Uganda)", relatedCases: "Mapeo sistemático Ruanda, Etiopía, Uganda",
+    warningSigns: "Aceptar autodeclaraciones sin revisar (lección CAR de Brasil)."
   },
   {
-    id: "INT_T2_LAW", name: "Mapear legislación nacional (art. 2(40)) y cargar en Repositorio ITC", theme: "T2", topic: "Claridad jurídica y repositorio",
-    marketFailure: "MF1", responseType: "Adoptar una herramienta existente", stage: "Construir", actors: ["forestry_ag", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
-    govRole: "Publicar listas claras de los ocho ámbitos y cargar textos oficiales en el Repositorio EUDR CE/ITC.",
-    privateRole: "Adoptar las listas al homologar proveedores y conservar expedientes por envío.",
-    jointArrangement: "Mesa jurídica ministerio–asociaciones validando listas con compradores europeos.",
-    dependsOn: [], costRange: "100 000 – 250 000 USD (asistencia técnica)", relatedCases: "Subvenciones FAO-UE FLEGT",
-    warningSigns: "Dejar abiertos vacíos en permisos menores mientras se endurecen las concesiones."
+    id: "INT_T2_LAW", name: "Publicar guías legales (8 ámbitos) en el Repositorio UE/ITC", theme: "T2", topic: "Claridad jurídica y repositorio",
+    marketFailure: "MF1", responseType: "Adoptar una herramienta existente", stage: "Build", actors: ["forestry_ag", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
+    govRole: "Publicar listas claras de los ocho ámbitos legales y subir los textos oficiales al Repositorio EUDR de la UE/ITC.",
+    privateRole: "Usar las listas al incorporar proveedores y mantener expedientes completos por lote.",
+    jointArrangement: "Taller jurídico ministerio–sector comprobando que las listas coincidan con lo que piden compradores de la UE.",
+    dependsOn: [], costRange: "Coste bajo (asistencia técnica)", relatedCases: "Subvenciones jurídicas FAO-UE FLEGT",
+    warningSigns: "Dejar abiertas brechas en permisos menores mientras se endurecen las reglas a concesiones grandes."
   },
   {
-    id: "INT_T2_FORM", name: "Formalización simplificada y compra pública de madera legal", theme: "T2", topic: "Formalización y competencia leal",
-    marketFailure: "MF7", responseType: "Modernizar y conectar un sistema público", stage: "Modernizar", actors: ["forestry_ag", "finance", "private"], commodities: ["Wood", "Cocoa", "Coffee"],
-    govRole: "Crear un registro sencillo y económico para pequeños operadores y exigir madera legal en obras públicas.",
-    privateRole: "Las asociaciones agrupan solicitudes de socios y adoptan suministro exclusivamente legal.",
-    jointArrangement: "La demanda pública compensa los costes de formalización de las pymes.",
-    dependsOn: ["INT_T2_LAW"], costRange: "0,5 – 2,0 M USD (registro digital y difusión)", relatedCases: "Compra pública en Perú; silvicultura comunitaria en México",
-    warningSigns: "Endurecer la exportación sin demanda interna legal crea un mercado paralelo informal."
+    id: "INT_T2_FORM", name: "Simplificar la formalización y comprar madera legal en obra pública", theme: "T2", topic: "Formalización y demanda interna",
+    marketFailure: "MF7", responseType: "Modernizar y conectar un sistema público", stage: "Upgrade", actors: ["forestry_ag", "finance", "private"], commodities: ["Wood", "Cocoa", "Coffee"],
+    govRole: "Crear una inscripción rápida y económica para pequeños operadores y exigir madera legal verificada en contratación pública.",
+    privateRole: "Las asociaciones agrupan solicitudes de sus socios y se comprometen a suministrar solo producto legal.",
+    jointArrangement: "La demanda pública estable compensa el coste de cumplimiento de las pymes formalizadas.",
+    dependsOn: ["INT_T2_LAW"], costRange: "Coste administrativo y técnico moderado", relatedCases: "Compra pública en Perú; silvicultura comunitaria en México",
+    warningSigns: "Endurecer la exportación sin demanda legal local alimenta un mercado interno informal."
   },
   {
-    id: "INT_T3_TRAC", name: "Plataforma pública de trazabilidad con cruce automático", theme: "T3", topic: "Trazabilidad y segregación física",
-    marketFailure: "MF3", responseType: "Modernizar y conectar un sistema público", stage: "Modernizar", actors: ["forestry_ag", "customs_trade", "private"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Cattle"],
-    govRole: "Operar plataforma pública de cadena de custodia que cruce cosecha, transporte, aserradero y aduanas.",
-    privateRole: "Registrar lotes segregados digitalmente y conectar el software empresarial mediante API.",
-    jointArrangement: "Cánones sectoriales retenidos financian de forma permanente al personal y la conectividad.",
-    dependsOn: ["INT_T1_REG"], costRange: "4 – 8 M USD (inversión inicial; ~6 M USD Uruguay)", relatedCases: "Trazabilidad Uruguay; GWTS Ghana",
-    warningSigns: "Puestos sin conexión (SIGIF 2) o fraude de créditos en aserraderos (Brasil)."
+    id: "INT_T3_TRAC", name: "Construir una plataforma nacional de trazabilidad con cruces", theme: "T3", topic: "Trazabilidad y segregación física",
+    marketFailure: "MF3", responseType: "Modernizar y conectar un sistema público", stage: "Upgrade", actors: ["forestry_ag", "customs_trade", "private"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Cattle"],
+    govRole: "Operar una plataforma nacional que cruce automáticamente cosecha, transporte, entrada a fábrica y aduanas.",
+    privateRole: "Registrar lotes separados digitalmente y enlazar el software de la empresa con la plataforma pública.",
+    jointArrangement: "Tasas retenidas financian de forma permanente personal, mantenimiento y conexión de campo.",
+    dependsOn: ["INT_T1_REG"], costRange: "~6 MUSD inversión inicial (Uruguay) + presupuesto anual propio", relatedCases: "Trazabilidad ganadera Uruguay; madera Ghana",
+    warningSigns: "Puestos de campo sin conexión (SIGIF 2) o créditos digitales de planta sin verificar (Brasil)."
   },
   {
-    id: "INT_T3_HUB", name: "Centro compartido de transformación cofinanciado", theme: "T3", topic: "Infraestructura compartida de cumplimiento",
-    marketFailure: "MF5", responseType: "Subvencionar solución de mercado", stage: "Conectar y sostener", actors: ["finance", "forestry_ag", "private"], commodities: ["Wood", "Cocoa", "Coffee"],
-    govRole: "Cofinanciar plantas compartidas de secado y acabado solo con contratos de suministro legal y disciplina fiscal.",
-    privateRole: "Pymes y cooperativas aportan ~30 % de capital propio, gestionan la planta y garantizan trozas.",
-    jointArrangement: "Junta de gobernanza mixta con tarifas de uso afectadas.",
-    dependsOn: ["INT_T3_TRAC"], costRange: "3 – 5 M USD / complejo (Corea 5,0 mil M KRW)", relatedCases: "Saiki en Japón; complejos de Corea",
-    warningSigns: "Construir plantas subvencionadas sin suministro legal asegurado ni reglas fiscales claras (lección de Nkok)."
+    id: "INT_T3_HUB", name: "Cofinanciar un centro compartido de secado y aserrado", theme: "T3", topic: "Centros compartidos de transformación",
+    marketFailure: "MF5", responseType: "Coinvertir en una solución compartida", stage: "Connect and sustain", actors: ["finance", "forestry_ag", "private"], commodities: ["Wood", "Cocoa", "Coffee"],
+    govRole: "Cofinanciar centros compartidos solo con contratos de suministro legal y reglas fiscales limpias.",
+    privateRole: "Cooperativas y pymes aportan ~30 % de capital, operan el centro y garantizan materia prima.",
+    jointArrangement: "Junta gestora compartida sostenida por tarifas de uso transparentes.",
+    dependsOn: ["INT_T3_TRAC"], costRange: "~3,7 MUSD total (~70 % aporte público en 3 años, Corea)", relatedCases: "Aserraderos Saiki (Japón); polos madera Corea",
+    warningSigns: "Construir fábricas subvencionadas antes de asegurar suministro legal o transparencia fiscal (Nkok)."
   },
   {
-    id: "INT_T4_HUB", name: "Conectar ventanilla única a ePhyto / eCITES y DDD (DDS)", theme: "T4", topic: "Intercambio aduanero de datos",
-    marketFailure: "MF2", responseType: "Adoptar una herramienta existente", stage: "Conectar y sostener", actors: ["customs_trade", "forestry_ag"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
-    govRole: "Integrarse a los centros globales ePhyto/eCITES y enlazar permisos forestales/agrícolas con la ventanilla única aduanera.",
-    privateRole: "Presentar expedientes previos completos compatibles con números de referencia DDD (DDS).",
-    jointArrangement: "Piloto aduanas–exportadores para validar compatibilidad con CSW-CERTEX.",
-    dependsOn: ["INT_T3_TRAC"], costRange: "0,2 – 1,0 M USD (integración y API)", relatedCases: "Centro global ePhyto; portal café Etiopía",
-    warningSigns: "Suponer que el enlace informático corrige expedientes incompletos en origen."
+    id: "INT_T4_HUB", name: "Conectar la ventanilla única aduanera a los hubs ePhyto y eCITES", theme: "T4", topic: "Aduanas e intercambio fronterizo",
+    marketFailure: "MF2", responseType: "Adoptar una herramienta existente", stage: "Connect and sustain", actors: ["customs_trade", "forestry_ag"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
+    govRole: "Conectarse a los hubs globales ePhyto y eCITES y vincular permisos forestales/agrícolas con la ventanilla única aduanera.",
+    privateRole: "Enviar expedientes previos al embarque listos para las declaraciones DDD de los compradores europeos.",
+    jointArrangement: "Piloto conjunto aduanas–exportadores probando el flujo completo hacia fronteras de la UE.",
+    dependsOn: ["INT_T3_TRAC"], costRange: "Bajo–moderado (muy inferior a enlaces bilaterales a medida)", relatedCases: "Hub global ePhyto; portal café Etiopía",
+    warningSigns: "Suponer que el enlace informático resuelve documentación incompleta en origen."
   },
   {
-    id: "INT_T4_BILAT", name: "Corredor bilateral de tránsito y verificación de origen", theme: "T4", topic: "Cadena de custodia transfronteriza",
-    marketFailure: "MF2", responseType: "Conectar y sostener", stage: "Conectar y sostener", actors: ["customs_trade", "regional"], commodities: ["Wood", "Cocoa", "Coffee"],
-    govRole: "Firmar protocolo bilateral de intercambio de datos y verificación de origen con el vecino inmediato de tránsito.",
-    privateRole: "Transportistas y operadores portuarios emplean manifiestos precintados continuos.",
-    jointArrangement: "Piloto bilateral de reconocimiento mutuo aduanero.",
-    dependsOn: ["INT_T4_HUB"], costRange: "0,2 – 0,6 M USD (piloto bilateral)", relatedCases: "Conectividad aduanera por pares SACU",
-    warningSigns: "Esperar a un tratado regional completo antes de resolver un cuello de botella entre dos países."
+    id: "INT_T4_BILAT", name: "Acordar un corredor bilateral de tránsito y verificación de origen", theme: "T4", topic: "Cadena de custodia transfronteriza",
+    marketFailure: "MF2", responseType: "Conectar y sostener", stage: "Connect and sustain", actors: ["customs_trade", "regional"], commodities: ["Wood", "Cocoa", "Coffee"],
+    govRole: "Firmar un acuerdo práctico de control de origen e intercambio de datos con un primer país vecino de tránsito.",
+    privateRole: "Transportistas y puertos emplean manifiestos sellados e ininterrumpidos.",
+    jointArrangement: "Piloto bilateral de confianza aduanera.",
+    dependsOn: ["INT_T4_HUB"], costRange: "Coste moderado de coordinación bilateral", relatedCases: "Conexión aduanera SACU por parejas",
+    warningSigns: "Esperar un tratado regional completo antes de resolver una frontera de dos países."
   },
   {
-    id: "INT_T5_MON", name: "Portal abierto de concesiones, monitoreo y protocolo art. 31", theme: "T5", topic: "Credibilidad y respuesta a denuncias",
-    marketFailure: "MF6", responseType: "Cubrir una brecha pública", stage: "Construir", actors: ["forestry_ag", "coordination", "private"], commodities: ["Wood", "Cocoa", "Coffee", "Oil Palm"],
-    govRole: "Publicar concesiones y permisos, dar mandato a observadores independientes y activar protocolo de investigación en 14 días (art. 31).",
-    privateRole: "Divulgar mapas de abastecimiento y cooperar con auditorías independientes.",
-    jointArrangement: "Pacto tripartito de transparencia (ministerio + industria + sociedad civil).",
-    dependsOn: [], costRange: "0,2 – 0,8 M USD / año", relatedCases: "Monitoreo independiente Camerún; Tailandia",
-    warningSigns: "No contar con un protocolo de investigación antes de que llegue la primera denuncia en la UE."
+    id: "INT_T5_MON", name: "Publicar permisos abiertos, apoyar observadores y abrir mesa de denuncias", theme: "T5", topic: "Confianza y respuesta rápida",
+    marketFailure: "MF6", responseType: "Construir un bien público ausente", stage: "Build", actors: ["forestry_ag", "coordination", "private"], commodities: ["Wood", "Cocoa", "Coffee", "Oil Palm"],
+    govRole: "Publicar concesiones y permisos en línea, formalizar observadores independientes y crear una mesa de 14 días para investigar preocupaciones fundadas.",
+    privateRole: "Compartir mapas de abastecimiento y colaborar con comprobaciones independientes.",
+    jointArrangement: "Pacto tripartito de transparencia entre ministerio, sector y sociedad civil.",
+    dependsOn: [], costRange: "Coste anual de funcionamiento bajo–moderado", relatedCases: "Observación independiente Camerún; reforma pesquera Tailandia",
+    warningSigns: "Esperar a que llegue la primera denuncia de la UE para decidir quién la investiga."
   },
   {
-    id: "INT_T5_CERT", name: "Certificación grupal y diálogo de clasificación con la UE (art. 29/30)", theme: "T5", topic: "Certificación y estrategia comercial",
-    marketFailure: "MF3", responseType: "Subvencionar solución de mercado", stage: "Modernizar", actors: ["private", "forestry_ag", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm"],
-    govRole: "Cofinanciar certificación grupal para pymes/cooperativas y dialogar con la UE (art. 30) con datos verificados.",
-    privateRole: "Formar grupos certificados y mantener planes de ordenación aprobados.",
-    jointArrangement: "Ventanilla de subvenciones de contrapartida vinculada a compromisos de compra.",
-    dependsOn: ["INT_T1_BASE"], costRange: "2,0 USD/ha inicial; 2,6–4,2 USD/ha/año (FSC)", relatedCases: "2,4 M ha FSC en Gabón; cuenca del Congo",
-    warningSigns: "Presentar la certificación como sustituto de la geolocalización o prometer primas de precio."
+    id: "INT_T5_CERT", name: "Cofinanciar certificación grupal y compartir datos forestales con la UE", theme: "T5", topic: "Certificación y diálogo de riesgo UE",
+    marketFailure: "MF3", responseType: "Coinvertir en una herramienta de mercado", stage: "Upgrade", actors: ["private", "forestry_ag", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm"],
+    govRole: "Cofinanciar certificación grupal para pymes con sellos existentes y presentar datos forestales verificados a la UE para la clasificación de riesgo.",
+    privateRole: "Formar grupos de certificación y mantener planes de ordenación aprobados.",
+    jointArrangement: "Ventanilla de cofinanciación vinculada a compromisos de compra.",
+    dependsOn: ["INT_T1_BASE"], costRange: "Subvención escalonada de cofinanciación", relatedCases: "Gabón 2,4 M ha FSC; planes de gestión Cuenca del Congo",
+    warningSigns: "Presentar la certificación como sustituto del GPS o prometer primas de precio."
   },
   {
-    id: "INT_T6_FIN", name: "Subvenciones de contrapartida y garantías de crédito (con tasa operativa)", theme: "T6", topic: "Financiación y costes operativos",
-    marketFailure: "MF4", responseType: "Subvencionar solución de mercado", stage: "Conectar y sostener", actors: ["finance", "private", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
-    govRole: "Lanzar subvenciones escalonadas y garantías parciales vía banca comercial; afectar una tasa sectorial al mantenimiento.",
-    privateRole: "Las empresas aportan capital propio y crédito bancario; las asociaciones cogestionan mesas de apoyo.",
-    jointArrangement: "Fondo sectorial público-privado con gobernanza fiduciaria independiente.",
-    dependsOn: [], costRange: "5 – 25 M USD (línea de crédito / garantía según tamaño)", relatedCases: "Ghana Tree Crop; Chile FOGAPE; Túnez FAMEX",
-    warningSigns: "Financiar plataformas informáticas puntuales sin presupuesto de personal ni mantenimiento (lección ACTO)."
+    id: "INT_T6_FIN", name: "Lanzar subvenciones escalonadas, garantías de crédito y tasa de mantenimiento", theme: "T6", topic: "Financiación asequible y presupuesto estable",
+    marketFailure: "MF4", responseType: "Desbloquear el crédito privado", stage: "Connect and sustain", actors: ["finance", "private", "coordination"], commodities: ["Wood", "Cocoa", "Coffee", "Rubber", "Oil Palm", "Soya", "Cattle"],
+    govRole: "Ofrecer subvenciones escalonadas y garantías bancarias parciales para pymes; destinar una modesta contribución sectorial a costes de funcionamiento.",
+    privateRole: "Las empresas aportan capital propio más préstamos bancarios; las asociaciones cogestionan mesas de apoyo.",
+    jointArrangement: "Fondo sectorial público-privado con supervisión fiduciaria independiente.",
+    dependsOn: [], costRange: "Ajustado por país (modelos Ghana / Chile FOGAPE / Túnez FAMEX)", relatedCases: "Proyecto arbóreo Ghana; contribución Malasia",
+    warningSigns: "Financiar software puntual sin presupuesto para personal ni mantenimiento (lección OTCA)."
   }
 ];
 
-export const INTERVENTION_FINANCING_ES = {
-  INT_T1_BASE: { track: "immediate_12m", wbComponent: "Componente 1: Línea base forestal e infraestructura espacial", instrument: "Donación / AT (Equipo Europa, FAO, FMAM) o Componente 1 IPF Banco Mundial", budgetBand: "1,0 – 3,5 M USD (línea base y monitoreo)", opexRule: "Financiar el monitoreo satelital recurrente con presupuesto forestal nacional." },
-  INT_T1_REG: { track: "wb_investment", wbComponent: "Componente 1: Línea base forestal e infraestructura espacial", instrument: "Préstamo Banco Mundial (IPF / PforR) + cofinanciación cooperativa", budgetBand: "5 – 25 USD / parcela (cartografía sistemática)", opexRule: "Usar campañas sistemáticas por zonas (30× más baratas que la titulación esporádica)." },
-  INT_T2_LAW: { track: "immediate_12m", wbComponent: "Acción rápida inmediata (0–12 meses · Recursos internos / AT)", instrument: "Equipo jurídico nacional + Donación AT (FAO / ITC)", budgetBand: "0,10 – 0,25 M USD (mapeo legal y carga al repositorio)", opexRule: "Cero deuda necesaria; alto impacto inmediato frente a compradores." },
-  INT_T2_FORM: { track: "wb_investment", wbComponent: "Componente 4: Gobernanza legal y demanda interna", instrument: "Decreto de compra pública legal + indicador vinculado a desembolsos (PforR)", budgetBand: "0,5 – 2,0 M USD (registro digital y difusión)", opexRule: "Combinar cierre de vacíos en permisos menores con compra pública legal." },
-  INT_T3_TRAC: { track: "wb_investment", wbComponent: "Componente 2: Trazabilidad interoperable y sistemas fronterizos", instrument: "Préstamo Banco Mundial (IPF) para inversión + cánones retenidos para operación", budgetBand: "4,0 – 8,0 M USD (referencia Uruguay ~6 M USD)", opexRule: "NUNCA endeudarse para gastos operativos permanentes: afectar cánones desde el año 1." },
-  INT_T3_HUB: { track: "wb_investment", wbComponent: "Componente 3: Competitividad pyme forestal y plantas compartidas", instrument: "Préstamo Banco Mundial / financiación combinada (50 % Estado + 20 % local + 30 % pyme)", budgetBand: "3,0 – 5,0 M USD por complejo regional (ref. Corea)", opexRule: "Exigir contratos de suministro legal y reglas fiscales transparentes antes de construir." },
-  INT_T4_HUB: { track: "wb_investment", wbComponent: "Componente 2: Trazabilidad interoperable y sistemas fronterizos", instrument: "Componente de facilitación comercial BM + centros ePhyto / eCITES", budgetBand: "0,2 – 1,0 M USD (integración y ventanilla única)", opexRule: "Conectarse a centros globales antes de construir enlaces bilaterales a medida." },
-  INT_T4_BILAT: { track: "immediate_12m", wbComponent: "Componente 2: Trazabilidad interoperable y sistemas fronterizos", instrument: "Protocolo aduanero bilateral + AT regional (modelo SACU)", budgetBand: "0,2 – 0,6 M USD (piloto bilateral)", opexRule: "Empezar con un país vecino de tránsito; prever 12 meses hasta plena operación." },
-  INT_T5_MON: { track: "immediate_12m", wbComponent: "Acción rápida inmediata (0–12 meses · Recursos internos / AT)", instrument: "Mandato nacional + cofinanciación donante (Open Timber Portal / observadores)", budgetBand: "0,2 – 0,8 M USD / año", opexRule: "Instalar la mesa de respuesta en 14 días (art. 31) antes de la primera denuncia." },
-  INT_T5_CERT: { track: "wb_investment", wbComponent: "Componente 3: Competitividad pyme forestal y plantas compartidas", instrument: "Subvenciones de contrapartida (IPF) + incentivos fiscales diferenciales (Gabón)", budgetBand: "2,0 USD/ha inicial; 2,6–4,2 USD/ha/año (FSC)", opexRule: "Basar la estrategia en acceso al mercado y ordenación, sin prometer primas de precio." },
-  INT_T6_FIN: { track: "wb_investment", wbComponent: "Componente 3: Competitividad pyme forestal y plantas compartidas", instrument: "Garantía de crédito Banco Mundial + subvenciones escalonadas (Ghana / FOGAPE / FAMEX)", budgetBand: "5,0 – 25,0 M USD (línea de garantía ajustada al país)", opexRule: "Exigir cofinanciación bancaria comercial y capital propio de las empresas." }
-};
-
-export const UNIT_COSTS_BENCHMARKS_ES = [
-  { layer: "Cartografía de tierras y catastro", scope: "Registro rural sistemático (Ruanda / Uganda)", range: "5–10 USD (Ruanda) a 25 USD/parcela (Uganda CEDP)", drivers: "Imágenes sistemáticas por zonas frente a 842 USD/parcela caso por caso", financing: "IPF Banco Mundial / Proyecto tierras", source: "Banco Mundial e ICR Uganda CEDP (2024–2025)" },
-  { layer: "Geolocalización de pequeños productores", scope: "Polígonos parcelarios y perfilado (Indonesia)", range: "~12 € (~13 USD) / productor (5,50–13,50 USD/parcela)", drivers: "Agrupación cooperativa y captura GPS móvil", financing: "Donación / cofinanciación sectorial", source: "Universidad de Lund (2023) / CSIS–TREEO (2026)" },
-  { layer: "Registro digital de agricultores", scope: "Identificación móvil y vales electrónicos (Zambia / Global)", range: "22 USD / agricultor (frente a 225–300 USD en papel)", drivers: "Registros móviles frente a padrones aislados en papel", financing: "Banco Mundial / AT donantes", source: "Banco Mundial AgriBook / CGAP" },
-  { layer: "Monitoreo forestal nacional (NFMS / MRV)", scope: "Herramientas satelitales y MRV (Etiopía, RDC)", range: "1,54 M USD (Etiopía Oromia) – 2,49 M USD (RDC Maï-Ndombe)", drivers: "Validación en campo, enlace alertas-inspecciones; 100–200 k USD para planes", financing: "Banco Mundial BioCF / PAD / FAO", source: "Documentos de proyecto BM y FAO (2015–2025)" },
-  { layer: "Trazabilidad nacional", scope: "Plataforma pública de cadena de custodia (Uruguay / Ghana)", range: "~6 M USD inicial; hasta 3× más barata en plataforma compartida", drivers: "Cruces de bases; Ghana financia operación con el 50 % de cánones retenidos", financing: "Préstamo BM (capex) + cánones (opex)", source: "Banco Mundial / Chatham House / IDH" },
-  { layer: "Transformación compartida de madera", scope: "Complejo regional de secado y acabado (Corea)", range: "~5,0 mil M KRW (~3,7 M USD) en 3 años (~3,5 mil M públicos)", drivers: "50 % Estado + 20 % local + 30 % cooperativa; exige trozas legales aseguradas", financing: "Cofinanciación público–cooperativa", source: "Modelos de transformación compartida (2026)" },
-  { layer: "Certificación forestal (FSC)", scope: "Pre-certificación de concesión y auditoría anual", range: "2,01 USD/ha inicial; 2,64–4,16 USD/ha/año (~3,71 USD/m³)", drivers: "Tamaño de concesión, frecuencia de auditoría, segregación física", financing: "Incentivo fiscal / subvenciones", source: "WWF / SFM / The Borneo Initiative" },
-  { layer: "Sistema DDD (DDS) del operador UE", scope: "Configuración informática inicial (por firma importadora)", range: "5 000 € (pyme) – 90 000 € (gran empresa)", drivers: "Profundidad de cadena y verificación de polígonos", financing: "Coste privado del operador", source: "Comisión Europea SWD(2021) 326" }
-];
-
 export const REG_CROSSWALK_ES = [
-  { code: "1", topic: "Libre de deforestación (y de degradación en madera)", theme: "T1", articles: "Arts. 2(3–7), 2(13), 3(a)" },
-  { code: "2", topic: "Geolocalización", theme: "T1", articles: "Arts. 2(28), 9(1)(d)" },
-  { code: "3", topic: "Legalidad (ocho ámbitos)", theme: "T2", articles: "Arts. 2(40), 3(b)" },
+  { code: "1", topic: "Libre de deforestación (y de degradación para la madera)", theme: "T1", articles: "Arts. 2(3–7), 2(13), 3(a)" },
+  { code: "2", topic: "Geolocalización de parcelas", theme: "T1", articles: "Arts. 2(28), 9(1)(d)" },
+  { code: "3", topic: "Legalidad nacional (ocho ámbitos)", theme: "T2", articles: "Arts. 2(40), 3(b)" },
   { code: "4", topic: "Trazabilidad y segregación física", theme: "T3", articles: "Arts. 9, 10(2)(j)" },
-  { code: "5", topic: "Evaluación y reducción del riesgo", theme: "T5", articles: "Arts. 10, 11, 13" },
-  { code: "6", topic: "Datos y declaración de diligencia debida (DDD / DDS)", theme: "T4", articles: "Arts. 4, 9, 33" },
-  { code: "7", topic: "Evaluación comparativa de países", theme: "T5", articles: "Art. 29, Regl. Ej. 2025/1093" },
-  { code: "8", topic: "Preocupaciones fundadas (denuncias)", theme: "T5", articles: "Art. 31" },
-  { code: "A", topic: "Certificación (facilitador)", theme: "T5", articles: "Orientaciones C/2026/3896 cap. 10" },
-  { code: "B", topic: "Inclusión de pequeños productores y comunidades", theme: "T2", articles: "Art. 30" },
-  { code: "C", topic: "Financiación para modernización", theme: "T6", articles: "Art. 30 / Equipo Europa" },
-  { code: "D", topic: "Servicios e instalaciones compartidas de cumplimiento", theme: "T3", articles: "Art. 30" },
-  { code: "E", topic: "Coordinación institucional", theme: "T6", articles: "Art. 30" },
-  { code: "F", topic: "Estrategia comercial y de cadena de valor", theme: "T5", articles: "Arts. 29, 30" },
-  { code: "G", topic: "Armonización regional", theme: "T6", articles: "Art. 30" },
-  { code: "H", topic: "Cadena de custodia transfronteriza", theme: "T4", articles: "Arts. 9, 29" },
-  { code: "I", topic: "Integración regional de transformación", theme: "T3", articles: "Art. 30" },
-  { code: "J", topic: "Otros regímenes de acceso (CITES, FLEGT, Lacey, Reino Unido)", theme: "T4", articles: "Art. 3(b), considerandos" },
-  { code: "K", topic: "Formalización y competencia leal", theme: "T2", articles: "Art. 2(40)" }
+  { code: "5", topic: "Evaluación y mitigación del riesgo", theme: "T5", articles: "Arts. 10, 11, 13" },
+  { code: "6", topic: "Declaración electrónica — DDD (DDS)", theme: "T4", articles: "Arts. 4, 9, 33" },
+  { code: "7", topic: "Clasificación de riesgo por país", theme: "T5", articles: "Art. 29, Reg. de Ejec. 2025/1093" },
+  { code: "8", topic: "Denuncias formales (preocupaciones fundadas)", theme: "T5", articles: "Art. 31" },
+  { code: "A", topic: "Certificación independiente (habilitador)", theme: "T5", articles: "Orientaciones C/2026/3896 cap. 10" },
+  { code: "B", topic: "Inclusión de pequeños productores y comunidades (habilitador)", theme: "T2", articles: "Art. 30" },
+  { code: "C", topic: "Financiación para la mejora (habilitador)", theme: "T6", articles: "Art. 30 / Equipo Europa" },
+  { code: "D", topic: "Servicios y plantas compartidas (habilitador)", theme: "T3", articles: "Art. 30" },
+  { code: "E", topic: "Coordinación interministerial (habilitador)", theme: "T6", articles: "Art. 30" },
+  { code: "F", topic: "Estrategia de mercado y competitividad (habilitador)", theme: "T5", articles: "Arts. 29, 30" },
+  { code: "G", topic: "Cooperación regional (habilitador)", theme: "T6", articles: "Art. 30" },
+  { code: "H", topic: "Cadena de custodia transfronteriza (habilitador)", theme: "T4", articles: "Arts. 9, 29" },
+  { code: "I", topic: "Integración regional de transformación (habilitador)", theme: "T3", articles: "Art. 30" },
+  { code: "J", topic: "Otras normas comerciales (CITES, FLEGT, Lacey, R. U.)", theme: "T4", articles: "Art. 3(b), Considerandos" },
+  { code: "K", topic: "Formalización y competencia leal interna (habilitador)", theme: "T2", articles: "Art. 2(40)" }
 ];
 
 export const NDORANA_CONFIG_ES = {
   intro: {
     country: "República de Ndorana",
     neighbour: "Haute-Kessa (sin litoral)",
-    context: "Ndorana es un país costero ficticio de África Central exportador de madera. Aproximadamente la mitad de su madera aserrada va a la UE. Su vecino sin litoral, Haute-Kessa, envía madera en rollo por el corredor portuario de Ndorana. Dispone de 3 rondas anuales con un presupuesto público fijo de 100 unidades por ronda (el saldo no se acumula). Elija con criterio: las medidas dependen entre sí, los pactos regionales tardan un año en surtir efecto y la industria debe coinvertir."
+    context: "Póngase en el Consejo de Ministros de Ndorana, un país costero ficticio de África central que exporta la mitad de su madera transformada a Europa, mientras su vecino sin litoral Haute-Kessa embarca trozas por su puerto. Dispone de 3 rondas presupuestarias anuales de 100 unidades (el saldo no gastado no se acumula). Elija con cuidado: las reformas dependen entre sí, los acuerdos fronterizos tardan un año en dar fruto y el sector privado debe coinvertir.",
+    weaknesses: [
+      "Sin mapa forestal oficial de 2020; límites de concesiones desactualizados",
+      "Brechas en pequeños permisos de tala",
+      "Sistema de trazabilidad financiado por donantes que falla sin conexión",
+      "Las pymes no pueden costear la certificación forestal",
+      "Alrededor de la mitad de la madera nacional se comercia en la informalidad",
+      "No se puede verificar el origen de las trozas llegadas de Haute-Kessa",
+      "Sin equipo preparado para responder a denuncias de ONG o compradores"
+    ]
   },
   cards: [
-    { id: "N_MAP", theme: "T1", title: "Publicar mapa forestal 2020 y validar linderos", cost: 25, gov: "Validar polígonos de concesiones y publicar línea base 2020.", priv: "Los aserraderos entregan polígonos de aprovisionamiento.", note: "Desbloquea el valor pleno de la trazabilidad y el diálogo con la UE." },
-    { id: "N_PERMIT", theme: "T2", title: "Cerrar vacíos de permisos menores", cost: 15, gov: "Auditar y restringir permisos menores de corta.", priv: "Los exportadores descartan trozas sin verificar.", note: "Precaución: perjudica a las pymes sin compra pública legal." },
-    { id: "N_PROC", theme: "T2", title: "Exigir madera legal en contratación pública", cost: 15, gov: "Exigir madera legal verificada en obras públicas.", priv: "Pequeños aserraderos se formalizan para licitar.", note: "Protege a los pequeños operadores al endurecer permisos." },
-    { id: "N_TRAC", theme: "T3", title: "Modernizar y cruzar la plataforma de trazabilidad", cost: 30, gov: "Conectar cosecha, transporte, aserradero y aduanas.", priv: "Las plantas registran lotes segregados digitalmente.", note: "Rinde más con mapa 2020; corre riesgo de caer en el año 3 sin opex interno." },
-    { id: "N_OPEX", theme: "T6", title: "Afectar el 10 % de cánones a gastos operativos", cost: 15, gov: "Dedicar parte de las tasas forestales a personal y conectividad.", priv: "El sector abona una tasa electrónica.", note: "Protege la trazabilidad cuando termina el apoyo donante en el año 3." },
-    { id: "N_HUB", theme: "T3", title: "Cofinanciar centro compartido de secado y acabado", cost: 30, gov: "Coinvertir el 50 % en una planta compartida para pymes.", priv: "Las pymes aportan 30 % de capital y contratos de trozas.", note: "Necesita trazabilidad (y ojalá pacto vecino) para mantenerse abastecida." },
-    { id: "N_BORDER", theme: "T4", title: "Conectar ventanilla única aduanera y eCITES", cost: 20, gov: "Enlazar permisos forestales con la ventanilla única portuaria.", priv: "Los exportadores envían datos DDD (DDS) antes de arribo.", note: "Agiliza la frontera una vez trazados los lotes." },
-    { id: "N_NEIGH", theme: "T4", title: "Firmar pacto bilateral de tránsito con Haute-Kessa", cost: 20, gov: "Verificar en frontera el origen de las trozas de Haute-Kessa.", priv: "Transportistas usan manifiestos precintados.", note: "Demora de 1 año: rinde frutos desde la ronda SIGUIENTE." },
-    { id: "N_COMP", theme: "T5", title: "Monitoreo independiente y protocolo de denuncias (art. 31)", cost: 15, gov: "Dar mandato a observadores y crear mesa de respuesta en 14 días.", priv: "Los exportadores divulgan orígenes y cooperan.", note: "Protege la credibilidad ante la denuncia de una ONG en el año 2." },
-    { id: "N_CERT", theme: "T5", title: "Subvenciones de contrapartida para certificación grupal", cost: 20, gov: "Cofinanciar el 50 % de auditorías FSC/PEFC grupales.", priv: "Las pymes forman grupos y pagan el 50 % restante.", note: "Eleva la confianza de compradores y la inclusión pyme." },
-    { id: "N_EU", theme: "T6", title: "Diálogo de clasificación con la UE (art. 30)", cost: 15, gov: "Presentar datos forestales verificados a la Comisión Europea.", priv: "Las asociaciones copresentan la hoja de ruta.", note: "Solo pesa si el mapa forestal 2020 ya está publicado." }
+    { id: "N_MAP", theme: "T1", title: "Publicar mapa forestal 2020 y validar lindes", cost: 25, gov: "Verificar concesiones en campo y publicar el mapa de 2020.", priv: "Los aserraderos envían contornos de parcelas proveedoras.", note: "Desbloquea todo el valor de la Trazabilidad y del Diálogo con la UE." },
+    { id: "N_PERMIT", theme: "T2", title: "Cerrar brechas en pequeños permisos", cost: 15, gov: "Auditar y endurecer los pequeños permisos de tala.", priv: "Los exportadores dejan de comprar trozas no verificadas.", note: "Cuidado: golpea a pequeños aserraderos si no se combina con Compra Pública Legal." },
+    { id: "N_PROC", theme: "T2", title: "Exigir madera legal en proyectos públicos", cost: 15, gov: "Exigir madera legal verificada en obras estatales.", priv: "Pequeños aserraderos se formalizan para licitar contratos públicos.", note: "Protege a las pymes al endurecer los pequeños permisos." },
+    { id: "N_TRAC", theme: "T3", title: "Modernizar y cruzar el sistema de trazabilidad", cost: 30, gov: "Conectar cosechas, transporte, entradas a fábrica y aduanas.", priv: "Las plantas registran lotes separados en línea.", note: "Funciona mejor con el Mapa 2020; decae en el Año 3 sin Fondos de Funcionamiento." },
+    { id: "N_OPEX", theme: "T6", title: "Destinar tasas forestales a costes de funcionamiento", cost: 15, gov: "Reservar el 10 % de las tasas para personal e internet en campo.", priv: "El sector abona una pequeña tasa de despacho digital.", note: "Mantiene viva la trazabilidad cuando expira la donación en el Año 3." },
+    { id: "N_HUB", theme: "T3", title: "Cofinanciar centro compartido de secado y acabado", cost: 30, gov: "Aportar el 50 % de capital público para un centro de pymes.", priv: "Las pymes invierten el 30 % y comprometen suministro legal.", note: "Necesita Trazabilidad (e idealmente el Pacto Vecinal) para mantenerse abastecido." },
+    { id: "N_BORDER", theme: "T4", title: "Conectar ventanilla única aduanera y eCITES", cost: 20, gov: "Enlazar los permisos forestales con la aduana portuaria.", priv: "Los exportadores envían expedientes antes del embarque.", note: "Agiliza el paso a Europa una vez rastreados los lotes." },
+    { id: "N_NEIGH", theme: "T4", title: "Firmar pacto de tránsito con Haute-Kessa", cost: 20, gov: "Verificar el origen de las trozas de Haute-Kessa en frontera.", priv: "Los transportistas usan manifiestos de origen sellados.", note: "Desfase de 1 año: rinde frutos a partir de la ronda SIGUIENTE a la firma." },
+    { id: "N_COMP", theme: "T5", title: "Apoyar observadores y mesa de denuncias", cost: 15, gov: "Dar mandato a observadores y abrir mesa de respuesta en 14 días.", priv: "Los exportadores comparten mapas y colaboran.", note: "Protege la reputación durante la denuncia de ONG del Año 2." },
+    { id: "N_CERT", theme: "T5", title: "Subvenciones para certificación grupal", cost: 20, gov: "Cubrir el 50 % de los costes de auditoría grupal FSC/PEFC.", priv: "Las pymes se agrupan y pagan el 50 % restante.", note: "Aumenta la confianza de compradores y la inclusión de pymes." },
+    { id: "N_EU", theme: "T6", title: "Compartir datos forestales verificados con la UE", cost: 15, gov: "Presentar datos forestales validados a la Comisión Europea.", priv: "Las asociaciones copresentan la hoja de ruta.", note: "Solo tiene peso real si el Mapa Forestal 2020 ya está publicado." }
   ],
   events: {
-    1: { title: "Choque año 1: compradores de la UE exigen polígonos", desc: "Importadores europeos advierten que suspenderán contratos de aserraderos sin polígonos (> 4 ha) ni cribado forestal 2020." },
-    2: { title: "Choque año 2: denuncia de una ONG sobre permisos menores", desc: "Una ONG internacional presenta una preocupación fundada alegando que madera ilegal de permisos menores entró en envíos a la UE." },
-    3: { title: "Choque año 3: concluye la financiación donante de trazabilidad", desc: "Hoy expira la donación trienal que costeaba los servidores de trazabilidad y los puestos de control en campo." }
+    1: { title: "Choque Año 1: los compradores europeos exigen contornos GPS", desc: "Grandes importadores europeos avisan de que suspenderán pedidos a aserraderos sin contornos >4 ha ni comprobación 2020." },
+    2: { title: "Choque Año 2: una ONG presenta una denuncia formal en la UE", desc: "Una ONG internacional presenta una preocupación fundada alegando que madera ilegal de pequeños permisos de Ndorana entró en envíos hacia Europa." },
+    3: { title: "Choque Año 3: expira la donación de trazabilidad", desc: "Hoy termina la subvención de 3 años que financiaba los servidores de trazabilidad y los puestos de campo de Ndorana." }
   }
 };
+
+export const INTERVENTION_FINANCING_ES = {
+  INT_T1_BASE: {
+    track: "immediate_12m",
+    wbComponent: "Componente 1: Mapa de referencia e infraestructura espacial",
+    instrument: "Donación / Asistencia técnica (Equipo Europa, FAO, FMAM) o préstamo IPF del Banco Mundial",
+    budgetBand: "1,0 MUSD – 3,5 MUSD (mapa 2020 + vigilancia forestal)",
+    opexRule: "Financiar la vigilancia satelital continua y el personal con el presupuesto forestal nacional."
+  },
+  INT_T1_REG: {
+    track: "wb_investment",
+    wbComponent: "Componente 1: Mapa de referencia e infraestructura espacial",
+    instrument: "Préstamo del Banco Mundial (IPF / PforR) + cofinanciación cooperativa",
+    budgetBand: "5 USD – 25 USD / parcela (mapeo por zonas)",
+    opexRule: "Mapear zonas completas sistemáticamente: hasta 30× más barato que la titulación individual aislada."
+  },
+  INT_T2_LAW: {
+    track: "immediate_12m",
+    wbComponent: "Logro rápido nacional / Asistencia técnica (0–12 meses)",
+    instrument: "Juristas ministeriales + donación de asistencia técnica (FAO / ITC)",
+    budgetBand: "0,1 MUSD – 0,25 MUSD (guías legales y carga en línea)",
+    opexRule: "Sin deuda; aporta claridad inmediata a los compradores europeos."
+  },
+  INT_T2_FORM: {
+    track: "wb_investment",
+    wbComponent: "Componente 4: Gobernanza legal y demanda interna",
+    instrument: "Norma nacional de compra pública legal + componente por resultados del Banco Mundial",
+    budgetBand: "0,5 MUSD – 2,0 MUSD (registro digital + difusión)",
+    opexRule: "Combinar el control de pequeños permisos con compra pública legal para evitar fugas a la informalidad."
+  },
+  INT_T3_TRAC: {
+    track: "wb_investment",
+    wbComponent: "Componente 2: Trazabilidad conectada y sistemas fronterizos",
+    instrument: "Préstamo del Banco Mundial (inversión inicial) + tasas forestales retenidas (funcionamiento)",
+    budgetBand: "4,0 MUSD – 8,0 MUSD (construcción inicial; referencia Uruguay ~6 MUSD)",
+    opexRule: "Nunca endeudarse para costes fijos permanentes: reservar tasas forestales desde el Año 1."
+  },
+  INT_T3_HUB: {
+    track: "wb_investment",
+    wbComponent: "Componente 3: Competitividad de pymes madereras y centros compartidos",
+    instrument: "Préstamo del Banco Mundial / financiación mixta (50 % Estado + 20 % local + 30 % capital pyme)",
+    budgetBand: "3,0 MUSD – 5,0 MUSD por centro regional (referencia Corea ~3,7 MUSD)",
+    opexRule: "Asegurar contratos de suministro legal y reglas fiscales transparentes antes de iniciar obras."
+  },
+  INT_T4_HUB: {
+    track: "wb_investment",
+    wbComponent: "Componente 2: Trazabilidad conectada y sistemas fronterizos",
+    instrument: "Componente de facilitación del comercio del Banco Mundial + hubs globales ePhyto / eCITES",
+    budgetBand: "0,2 MUSD – 1,0 MUSD (integración en hubs y ventanilla única)",
+    opexRule: "Conectarse a los hubs globales antes de construir enlaces bilaterales a medida."
+  },
+  INT_T4_BILAT: {
+    track: "immediate_12m",
+    wbComponent: "Componente 2: Trazabilidad conectada y sistemas fronterizos",
+    instrument: "Acuerdo aduanero bilateral + asistencia regional (modelo SACU)",
+    budgetBand: "0,2 MUSD – 0,6 MUSD (piloto bilateral)",
+    opexRule: "Empezar con un país vecino de tránsito y prever 12 meses o más para su pleno rendimiento."
+  },
+  INT_T5_MON: {
+    track: "immediate_12m",
+    wbComponent: "Logro rápido nacional / Asistencia técnica (0–12 meses)",
+    instrument: "Mandato nacional + cofinanciación con donaciones (Open Timber Portal / observadores independientes)",
+    budgetBand: "0,2 MUSD – 0,8 MUSD / año",
+    opexRule: "Instalar una mesa de respuesta de 14 días antes de recibir la primera alerta de la UE."
+  },
+  INT_T5_CERT: {
+    track: "wb_investment",
+    wbComponent: "Componente 3: Competitividad de pymes madereras y centros compartidos",
+    instrument: "Subvenciones de cofinanciación + impuestos forestales reducidos para concesiones certificadas (modelo Gabón)",
+    budgetBand: "2,0 USD/ha preparación; 2,6–4,2 USD/ha/año mantenimiento (FSC)",
+    opexRule: "Enfocar en mantener el acceso a Europa y mejorar la gestión, sin prometer primas de precio."
+  },
+  INT_T6_FIN: {
+    track: "wb_investment",
+    wbComponent: "Componente 3: Competitividad de pymes madereras y centros compartidos",
+    instrument: "Garantía de crédito del Banco Mundial + subvenciones escalonadas (Ghana / FOGAPE / FAMEX)",
+    budgetBand: "5,0 MUSD – 25,0 MUSD (línea de crédito / garantía según tamaño del país)",
+    opexRule: "Exigir cofinanciación bancaria y capital propio de las empresas para evitar dependencia de subvenciones."
+  }
+};
+
+export const UNIT_COSTS_BENCHMARKS_ES = [
+  { layer: "Cartografía de tierras", scope: "Mapeo rural por zonas (Ruanda / Uganda)", range: "5–10 USD (Ruanda) a 25 USD/parcela (Uganda)", drivers: "Imagen aérea por zonas frente a 842 USD/parcela de forma aislada", financing: "Préstamo BM / Proyecto de tierras", source: "Banco Mundial y Uganda CEDP ICR (2024–2025)" },
+  { layer: "GPS pequeños agricultores", scope: "Contornos de parcela y perfilado (Indonesia)", range: "~12 € (~13 USD) / agricultor (5,50–13,50 USD/parcela)", drivers: "Agrupación cooperativa y captura GPS móvil", financing: "Donación / Cofinanciación sectorial", source: "Universidad de Lund (2023) / CSIS–TREEO (2026)" },
+  { layer: "Registro de agricultores", scope: "Identificación digital de productores (Zambia / Global)", range: "22 USD / agricultor (frente a 225–300 USD en papel)", drivers: "Registros móviles frente a formularios en papel", financing: "Banco Mundial / Asistencia técnica", source: "Banco Mundial AgriBook / CGAP" },
+  { layer: "Vigilancia forestal", scope: "Herramientas nacionales/regionales de seguimiento (Etiopía, RDC)", range: "1,54 MUSD (Etiopía) – 2,49 MUSD (RDC)", drivers: "Verificación en campo y enlace alerta–inspección; 100–200 kUSD por plan", financing: "Banco Mundial BioCF / FAO", source: "Documentos Banco Mundial y FAO (2015–2025)" },
+  { layer: "Trazabilidad nacional", scope: "Plataforma pública de cadena de custodia (Uruguay / Ghana)", range: "~6 MUSD inversión inicial; hasta 3× más barata que sistemas separados", drivers: "Cruces automáticos y conexión de campo; Ghana cubre el funcionamiento con 50 % de tasas retenidas", financing: "Préstamo BM (inversión) + Tasas (funcionamiento)", source: "Banco Mundial / Chatham House / IDH" },
+  { layer: "Transformación compartida", scope: "Centro regional cofinanciado de secado y acabado (Corea)", range: "~3,7 MUSD total (~70 % aporte público en 3 años)", drivers: "50 % Estado + 20 % local + 30 % cooperativas; exige trozas legales aseguradas", financing: "Cofinanciación mixta público-cooperativa", source: "Modelos de plantas compartidas (2026)" },
+  { layer: "Certificación forestal (FSC)", scope: "Preparación de concesión y auditorías anuales", range: "2,01 USD/ha preparación; 2,64–4,16 USD/ha/año (~3,71 USD/m³)", drivers: "Tamaño de concesión, planes de gestión y auditoría grupal", financing: "Incentivos fiscales / Subvenciones escalonadas", source: "WWF / SFM / The Borneo Initiative" },
+  { layer: "Sistema DDD importador UE", scope: "Implantación informática única (por importador UE)", range: "5 000 € (pyme) – 90 000 € (gran empresa)", drivers: "Complejidad de la cadena y verificación GPS", financing: "Coste privado del importador", source: "Comisión Europea SWD(2021) 326" }
+];
