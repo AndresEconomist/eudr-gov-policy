@@ -144,22 +144,6 @@ export function renderPart2(mount, themeParam = "T1") {
 
         ${journeySvg}
 
-        <div class="theme-pills" role="tablist" aria-label="Six EUDR Readiness Themes">
-          ${THEMES.map((t) => {
-            const isAct = t.id === th.id;
-            return `
-              <button
-                class="theme-pill-btn ${isAct ? "active" : ""}"
-                style="${isAct ? `background:${t.color};` : `border-top:3px solid ${t.color};`}"
-                data-theme="${t.id}"
-              >
-                <span class="tp-num">${esc(L.thWord)} ${t.num}</span>
-                <span class="tp-name">${esc(t.name)}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-
         <div class="control-bar">
           <div class="control-group">
             <label for="actor-filter">${esc(L.actorLbl)}</label>
@@ -232,8 +216,8 @@ export function renderPart2(mount, themeParam = "T1") {
             <span class="badge badge-teal">${themeDossiers.length}</span>
           </summary>
           <div class="sec-body">
-            <div class="grid-2" style="gap:14px;">
-              ${themeDossiers.map((c, idx) => renderCaseDossierCard(c, lang, idx === 0)).join("")}
+            <div class="dossier-grid">
+              ${themeDossiers.map((c) => renderCaseDossierCard(c, lang, false)).join("")}
             </div>
           </div>
         </details>
@@ -298,7 +282,9 @@ export function renderPart2(mount, themeParam = "T1") {
                 ${matchingInts.map((it) => {
                   const fin = INTERVENTION_FINANCING[it.id] || {};
                   const inProp = proposalIds.has(it.id);
-                  const trackLbl = fin.track === "immediate_12m" ? "Start Right Away (0–12m)" : "World Bank / External Investment";
+                  const trackLbl = fin.track === "immediate_12m"
+                    ? (lang === "fr" ? "Démarrer tout de suite (0–12 m)" : lang === "es" ? "Empezar de inmediato (0–12 m)" : "Start Right Away (0–12m)")
+                    : (lang === "fr" ? "Composante de projet potentielle" : lang === "es" ? "Componente de proyecto potencial" : "Potential Project Component");
                   return `
                   <div style="border:1px solid ${inProp ? "var(--accent)" : "var(--border)"}; border-radius:10px; padding:14px 16px; background:${inProp ? "var(--accent-soft)" : "var(--bg-canvas)"};">
                     <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">

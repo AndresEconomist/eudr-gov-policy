@@ -643,14 +643,14 @@ export const INTERVENTION_FINANCING = {
   INT_T1_BASE: {
     track: "immediate_12m",
     wbComponent: "Component 1: Forest Baseline & Spatial Infrastructure",
-    instrument: "Grant / Technical Assistance (Team Europe, FAO, GEF) or WB IPF Component 1",
+    instrument: "Grant / Technical Assistance (Team Europe, FAO, GEF) or Project Component 1",
     budgetBand: "US$1.0M – US$3.5M (baseline + monitoring setup)",
     opexRule: "Pay for ongoing satellite monitoring and staff from the domestic forestry budget."
   },
   INT_T1_REG: {
     track: "wb_investment",
     wbComponent: "Component 1: Forest Baseline & Spatial Infrastructure",
-    instrument: "World Bank Loan (IPF / PforR) + Cooperative Co-Financing",
+    instrument: "Concessional Project Loan + Cooperative Co-Financing",
     budgetBand: "US$5 – US$25 / plot (whole-area mapping)",
     opexRule: "Map whole areas systematically—up to 30× cheaper than one-off individual titling."
   },
@@ -664,7 +664,7 @@ export const INTERVENTION_FINANCING = {
   INT_T2_FORM: {
     track: "wb_investment",
     wbComponent: "Component 4: Legal Governance & Domestic Demand",
-    instrument: "Domestic Public-Purchasing Rule + World Bank Results-Based Component",
+    instrument: "Domestic Public-Purchasing Rule + Results-Based Project Component",
     budgetBand: "US$0.5M – US$2.0M (digital registry + outreach)",
     opexRule: "Pair tighter small-permit checks with legal public purchasing so small firms do not go informal."
   },
@@ -678,14 +678,14 @@ export const INTERVENTION_FINANCING = {
   INT_T3_HUB: {
     track: "wb_investment",
     wbComponent: "Component 3: Forestry SME Competitiveness & Shared Hubs",
-    instrument: "World Bank Loan / Blended Finance (50% National + 20% Local + 30% Firm Equity)",
+    instrument: "Concessional Project / Blended Finance (50% National + 20% Local + 30% Firm Equity)",
     budgetBand: "US$3.0M – US$5.0M per regional hub (Korea ~US$3.7M benchmark)",
     opexRule: "Lock in legal raw-material contracts and transparent tax rules before building."
   },
   INT_T4_HUB: {
     track: "wb_investment",
     wbComponent: "Component 2: Connected Tracking & Border Systems",
-    instrument: "World Bank Trade Facilitation Component + Global ePhyto / eCITES Hubs",
+    instrument: "Trade Facilitation Project Component + Global ePhyto / eCITES Hubs",
     budgetBand: "US$0.2M – US$1.0M (hub connection & customs link)",
     opexRule: "Plug into global hubs before building custom one-to-one country links."
   },
@@ -706,14 +706,14 @@ export const INTERVENTION_FINANCING = {
   INT_T5_CERT: {
     track: "wb_investment",
     wbComponent: "Component 3: Forestry SME Competitiveness & Shared Hubs",
-    instrument: "Matching Grants (WB IPF) + Lower Forest Taxes for Certified Concessions (Gabon model)",
+    instrument: "Matching Grants + Lower Forest Taxes for Certified Concessions (Gabon model)",
     budgetBand: "US$2.0/ha setup; US$2.6–4.2/ha/yr upkeep (FSC)",
     opexRule: "Pitch around keeping EU market access and better management—not higher export prices."
   },
   INT_T6_FIN: {
     track: "wb_investment",
     wbComponent: "Component 3: Forestry SME Competitiveness & Shared Hubs",
-    instrument: "World Bank Credit Guarantee + Tiered Matching Grants (Ghana / FOGAPE / FAMEX)",
+    instrument: "Partial Credit Guarantee + Tiered Matching Grants (Ghana / FOGAPE / FAMEX)",
     budgetBand: "US$5.0M – US$25.0M credit line / guarantee (scaled by country)",
     opexRule: "Require commercial bank co-lending and firm equity to prevent grant dependency."
   }

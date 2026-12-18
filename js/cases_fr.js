@@ -13,7 +13,7 @@ export const CASE_DOSSIERS_FR = [
     privateDid: "Les exportateurs et réseaux de vulgarisation ont calé leurs vérifications parcellaires sur ces références nationales, avec l’appui technique du JRC, de l’EFI, de la FAO, de la GIZ et du Royaume-Uni.",
     results: "Le JRC a validé de façon indépendante la carte 2020 de Côte d’Ivoire (Copernicus4GEOGLAM). Dans 13 districts du programme FIP au Ghana, le couvert forestier vérifié a progressé de +1,2 % (de 689 116 ha à 697 585 ha) avec 3,5 MtCO2e évitées.",
     financing: "Le coût isolé des cartes 2020 n’est pas ventilé ; appui de la GIZ, du Royaume-Uni (DESNZ) et d’Équipe Europe. Le programme FIP du Ghana a décaissé 41,89 MUSD en dons SCF.",
-    warning: "La couverture nuageuse persistante en zone humide ouest-africaine a faussé les capteurs optiques jusqu’aux audits terrain ; la rotation des équipes projet a aussi ralenti le suivi.",
+    warning: "La couverture nuageuse persistante en zone humide ouest-africaine a faussé les capteurs optiques jusqu’aux audits terrain.",
     sources: [
       { label: "Banque mondiale (2024), ICR Projet Ghana FIP", url: "https://documents1.worldbank.org/curated/en/099122324124519549/pdf/BOSIB1fea7bdc401b1a55d1591d91f5b0a9.pdf" },
       { label: "Thünen Institute / EFI / FAO (2025), Benchmarking des cartes cacao et forêts Ghana–Côte d’Ivoire", url: "https://literatur.thuenen.de/digbib_extern/dn071126.pdf" },

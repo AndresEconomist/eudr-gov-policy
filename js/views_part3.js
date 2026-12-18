@@ -11,19 +11,19 @@ export async function renderPart3(mount, subRoute = "planner", countryParam = "C
   const tab = subRoute === "ndorana" ? "ndorana" : "planner";
   const P3 = lang === "fr" ? {
     kicker: "Partie 3 · Passer à l’action",
-    h1: "Planificateur ministériel et simulation de Ndorana",
-    sub: "Élaborez un programme indicatif en 3 volets (actions immédiates 0–12 mois · investissements Banque mondiale · pacte privé), ou testez vos arbitrages en République de Ndorana.",
-    t1: "1. Planificateur ministériel et Banque mondiale (7 étapes)", t2: "2. Simulation République de Ndorana"
+    h1: "Planificateur national et simulation de Ndorana",
+    sub: "Élaborez un programme indicatif en 3 volets (actions immédiates 0–12 mois · composantes de projet potentielles · pacte privé), ou testez vos arbitrages en République de Ndorana.",
+    t1: "1. Planificateur national de préparation (7 étapes)", t2: "2. Simulation République de Ndorana"
   } : lang === "es" ? {
     kicker: "Parte 3 · Qué hacer",
-    h1: "Planificador ministerial y simulación de Ndorana",
-    sub: "Elabore una propuesta indicativa en 3 vías (acciones inmediatas 0–12 meses · inversiones Banco Mundial · pacto privado), o ponga a prueba su estrategia en Ndorana.",
-    t1: "1. Planificador ministerial y Banco Mundial (7 pasos)", t2: "2. Simulación República de Ndorana"
+    h1: "Planificador nacional y simulación de Ndorana",
+    sub: "Elabore una propuesta indicativa en 3 vías (acciones inmediatas 0–12 meses · componentes de proyecto potenciales · pacto privado), o ponga a prueba su estrategia en Ndorana.",
+    t1: "1. Planificador nacional de preparación (7 pasos)", t2: "2. Simulación República de Ndorana"
   } : {
     kicker: "Part 3 · What to do",
-    h1: "Ministerial Proposal & World Bank Project Builder",
-    sub: "Assemble a 3-track indicative proposal (Start Right Away 0–12m · World Bank / External Investment Components · Private-Sector Compact), or test trade-offs in the Republic of Ndorana simulation.",
-    t1: "1. Ministerial & WB Readiness Planner (7 Steps)", t2: "2. Republic of Ndorana Simulation"
+    h1: "National Readiness Plan & Project Builder",
+    sub: "Assemble a 3-track indicative proposal (Start Right Away 0–12m · Potential Project Components · Private-Sector Compact), or test trade-offs in the Republic of Ndorana simulation.",
+    t1: "1. National Readiness Planner (7 Steps)", t2: "2. Republic of Ndorana Simulation"
   };
 
   mount.innerHTML = `
@@ -74,8 +74,8 @@ async function renderPlanner(body, initialIso, initialComm = null) {
     readinessByTheme: { T1: "Missing", T2: "Partial", T3: "Missing", T4: "Partial", T5: "Missing", T6: "Partial" },
     selectedFailures: ["MF1", "MF3", "MF5"],
     rolesByFailure: { MF1: "gov", MF3: "joint", MF5: "joint" },
-    timeframe: "Balanced (0–12m quick wins + WB 1–4y)",
-    budgetConstraint: "Balanced: Domestic Fees + World Bank IPF/PforR Loan",
+    timeframe: "Balanced (0–12m quick wins + 1–4y project components)",
+    budgetConstraint: "Balanced: Domestic Fees + External / Project Financing",
     weights: { gap: 3, stakes: 3, publicRole: 3, feasibility: 3, urgency: 3 },
     selectedInterventions: ["INT_T1_BASE", "INT_T2_LAW", "INT_T1_REG", "INT_T3_TRAC", "INT_T5_MON", "INT_T6_FIN"],
     horizons: {}
@@ -243,10 +243,10 @@ async function renderPlanner(body, initialIso, initialComm = null) {
       `;
     } else if (state.step === 5) {
       stepHtml = `
-        <h2 style="margin:0 0 10px;">Step 5: Financing Strategy, World Bank Loan Fit &amp; Priority Weights</h2>
+        <h2 style="margin:0 0 10px;">Step 5: Financing Strategy &amp; Priority Weights</h2>
         <p class="prose">Match each type of activity to the right financing instrument so the Ministry of Economy protects fiscal sustainability.</p>
         <div class="callout callout-warn" style="margin:12px 0 16px;">
-          <strong>Golden Fiscal Rule for Ministers of Economy:</strong> Use concessional external loans (e.g., <strong>World Bank IPF / PforR</strong>) for capital systems, systematic mapping campaigns, credit guarantees, and co-financed shared facilities—<strong>never borrow to fund permanent recurring operating costs</strong>. Ring-fence retained stumpage fees or a modest per-tonne levy from Year 1 for staff and maintenance.
+          <strong>Golden Fiscal Rule for Ministers of Economy:</strong> Use concessional external or project financing for capital systems, systematic mapping campaigns, credit guarantees, and co-financed shared facilities—<strong>never borrow to fund permanent recurring operating costs</strong>. Ring-fence retained stumpage fees or a modest per-tonne levy from Year 1 for staff and maintenance.
         </div>
         <div class="grid-2">
           <div class="card">
@@ -256,19 +256,19 @@ async function renderPlanner(body, initialIso, initialComm = null) {
               <select id="pl-budget" style="width:100%;">
                 ${[
                   "Tight (Domestic Budget + Grants/TA only — no new debt)",
-                  "Balanced: Domestic Fees + World Bank IPF/PforR Loan",
-                  "Full Competitiveness Package: WB Loan + SME Credit Guarantee"
+                  "Balanced: Domestic Fees + External / Project Financing",
+                  "Full Competitiveness Package: Concessional Loan + SME Credit Guarantee"
                 ].map((b) => `<option ${b === state.budgetConstraint ? "selected" : ""}>${b}</option>`).join("")}
               </select>
             </div>
             <div>
               <label style="display:block; font-weight:600; margin-bottom:6px;">Timeframe Emphasis</label>
               <select id="pl-time" style="width:100%;">
-                ${["Immediate 0–12m quick wins first", "Balanced (0–12m quick wins + WB 1–4y)", "Long-term structural competitiveness"].map((t) => `<option ${t === state.timeframe ? "selected" : ""}>${t}</option>`).join("")}
+                ${["Immediate 0–12m quick wins first", "Balanced (0–12m quick wins + 1–4y project components)", "Long-term structural competitiveness"].map((t) => `<option ${t === state.timeframe ? "selected" : ""}>${t}</option>`).join("")}
               </select>
             </div>
             <div style="margin-top:14px; font-size:0.82rem; color:var(--ink-muted); background:var(--bg-subtle); padding:10px 12px; border-radius:8px;">
-              <strong>Instrument Guide:</strong> Legal mapping &amp; portals → <em>Domestic / Grant TA</em> · Systematic mapping, traceability capex, single window, credit guarantees → <em>World Bank IPF / PforR</em> · Running costs → <em>Retained stumpage fees / sector levy</em>.
+              <strong>Instrument Guide:</strong> Legal mapping &amp; portals → <em>Domestic / Grant TA</em> · Systematic mapping, traceability build, single window, credit guarantees → <em>Concessional Project Financing</em> · Running costs → <em>Retained stumpage fees / sector levy</em>.
             </div>
           </div>
           <div class="card">
@@ -348,7 +348,7 @@ async function renderPlanner(body, initialIso, initialComm = null) {
 
       stepHtml = `
         <div class="callout callout-warn" style="margin-bottom:16px;">
-          <strong>Indicative Ministerial Proposal &amp; World Bank Project Concept — For Discussion Only:</strong>
+          <strong>Indicative National Readiness Plan &amp; Project Concept — For Discussion Only:</strong>
           Structured for joint review by the Ministers of Forestry/Agriculture and Economy/Finance. Cost ranges are documented international benchmarks, not formal project estimates.
         </div>
 
@@ -390,11 +390,11 @@ async function renderPlanner(body, initialIso, initialComm = null) {
         </div>
 
         <div class="card" style="border-top:4px solid var(--accent); margin-bottom:16px;">
-          <h3 style="margin:0 0 6px; color:var(--accent); font-size:1.08rem;">Track B — External / World Bank Loan-Financed Investment Package (1–4 Years)</h3>
-          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--ink-muted);">Capital systems, mapping campaigns, and competitiveness facilities structured by World Bank project component, paired with opex safeguards.</p>
+          <h3 style="margin:0 0 6px; color:var(--accent); font-size:1.08rem;">Track B — Potential Project Components (1–4 Years)</h3>
+          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--ink-muted);">Capital systems, mapping campaigns, and competitiveness facilities structured as potential project components, paired with running-cost safeguards.</p>
           ${wbList.length ? `
             <table class="data-table">
-              <thead><tr><th>World Bank Component &amp; Action</th><th>Recommended Financing Instrument &amp; Range</th><th>Fiscal &amp; Opex Safeguard</th></tr></thead>
+              <thead><tr><th>Potential Project Component &amp; Action</th><th>Recommended Financing Instrument &amp; Range</th><th>Fiscal &amp; Running-Cost Safeguard</th></tr></thead>
               <tbody>
                 ${wbList.map((it) => {
                   const fin = INTERVENTION_FINANCING[it.id] || {};
@@ -516,14 +516,14 @@ async function renderPlanner(body, initialIso, initialComm = null) {
         th{background:#EDF4F5;}
         .note{background:#FDF1EC;border-left:4px solid #B84A27;padding:8px 12px;font-size:9.5pt;}
       </style></head><body>
-        <h1>Indicative Ministerial Proposal &amp; World Bank Concept Note — ${esc(ov.name)} (${esc(state.commodity)})</h1>
+        <h1>Indicative National Readiness Plan &amp; Project Concept — ${esc(ov.name)} (${esc(state.commodity)})</h1>
         <p class="note"><strong>Indicative — For Discussion Only.</strong> Prepared using From Plot to Port (Eurostat Comext DS-045409, 2016–2025; Impl. Reg. (EU) 2025/1093).</p>
         <p><strong>10-Year EUDR Exposure (EU-27):</strong> ${fmtEur(ov.eudr_10yr_eur)} (${ov.eudr_10yr_share_pct}% of EU exports) | <strong>2025:</strong> ${fmtEur(ov.eudr_2025_eur)} | <strong>EU Tier:</strong> ${esc(ov.eu_risk_tier.toUpperCase())} Risk</p>
         <h2>Track A — Start Right Away (0–12 Months: Domestic / TA Quick Wins)</h2>
         <table><tr><th>Action</th><th>Government Deliverable</th><th>Financing &amp; Range</th></tr>
           ${imm.map((it) => `<tr><td><b>${esc(it.name)}</b></td><td>${esc(it.govRole)}</td><td>${esc(INTERVENTION_FINANCING[it.id]?.budgetBand || it.costRange)} (${esc(INTERVENTION_FINANCING[it.id]?.instrument || "")})</td></tr>`).join("")}
         </table>
-        <h2>Track B — World Bank / External Investment Package (1–4 Years)</h2>
+        <h2>Track B — Potential Project Components (1–4 Years)</h2>
         <table><tr><th>Component &amp; Action</th><th>Financing &amp; Range</th><th>Fiscal / Opex Safeguard</th></tr>
           ${wb.map((it) => `<tr><td><b>${esc(INTERVENTION_FINANCING[it.id]?.wbComponent || "")}</b>: ${esc(it.name)}</td><td>${esc(INTERVENTION_FINANCING[it.id]?.budgetBand || it.costRange)} (${esc(INTERVENTION_FINANCING[it.id]?.instrument || "")})</td><td>${esc(INTERVENTION_FINANCING[it.id]?.opexRule || "")}</td></tr>`).join("")}
         </table>
@@ -539,13 +539,13 @@ async function renderPlanner(body, initialIso, initialComm = null) {
       const imm = chosen.filter((it) => (INTERVENTION_FINANCING[it.id]?.track || "wb_investment") === "immediate_12m");
       const wb = chosen.filter((it) => (INTERVENTION_FINANCING[it.id]?.track || "wb_investment") !== "immediate_12m");
       const lines = [
-        `# Indicative Ministerial Proposal & World Bank Concept — ${ov.name} (${state.commodity})`,
+        `# Indicative National Readiness Plan & Project Concept — ${ov.name} (${state.commodity})`,
         `> **For Discussion Only.** 10-Year EUDR Exports: ${fmtEur(ov.eudr_10yr_eur)} (${ov.eudr_10yr_share_pct}% of EU exports) | EU Tier: ${ov.eu_risk_tier.toUpperCase()} Risk`,
         "",
         "## Track A — Start Right Away (0–12 Months)",
         ...imm.map((it) => `- **${it.name}** (${INTERVENTION_FINANCING[it.id]?.budgetBand || it.costRange}): ${it.govRole}`),
         "",
-        "## Track B — World Bank / External Investment Components (1–4 Years)",
+        "## Track B — Potential Project Components (1–4 Years)",
         ...wb.map((it) => `- **${INTERVENTION_FINANCING[it.id]?.wbComponent} — ${it.name}** (${INTERVENTION_FINANCING[it.id]?.budgetBand || it.costRange}; ${INTERVENTION_FINANCING[it.id]?.instrument}): ${it.govRole} *Safeguard:* ${INTERVENTION_FINANCING[it.id]?.opexRule}`),
         "",
         "## Track C — Private-Sector Commitments",

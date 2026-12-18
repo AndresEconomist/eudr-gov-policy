@@ -20,7 +20,7 @@ export const CASE_DOSSIERS_EN = [
     privateDid: "Exporters and farmer extension networks aligned plot screening with national datasets, while international partners (JRC, EFI, FAO, GIZ, UK DESNZ) supplied validation protocols.",
     results: "The EU JRC independently validated Côte d'Ivoire's 2020 national map under Copernicus4GEOGLAM protocols; across 13 Ghana FIP districts, independently verified forest cover rose by +1.2% (689,116 ha to 697,585 ha) with 3.5 MtCO2e net emissions avoided.",
     financing: "Standalone 2020 map costs are not broken out in evaluations; donor support came from GIZ, UK DESNZ, and Team Europe. Ghana's broader FIP landscape programme disbursed US$41.89M in SCF grants.",
-    warning: "Persistent cloud cover in West Africa's humid zone caused large optical satellite errors until field audits intervened; frequent World Bank task-team turnover also slowed continuity.",
+    warning: "Persistent cloud cover in West Africa's humid zone caused large optical satellite errors until field audits intervened.",
     sources: [
       { label: "World Bank (2024), Ghana FIP Implementation Completion Report (ICR)", url: "https://documents1.worldbank.org/curated/en/099122324124519549/pdf/BOSIB1fea7bdc401b1a55d1591d91f5b0a9.pdf" },
       { label: "Thünen Institute / EFI / FAO (2025), Benchmarking Cocoa & Forest Maps in Ghana and Côte d'Ivoire", url: "https://literatur.thuenen.de/digbib_extern/dn071126.pdf" },

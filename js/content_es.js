@@ -642,14 +642,14 @@ export const INTERVENTION_FINANCING_ES = {
   INT_T1_BASE: {
     track: "immediate_12m",
     wbComponent: "Componente 1: Mapa de referencia e infraestructura espacial",
-    instrument: "Donación / Asistencia técnica (Equipo Europa, FAO, FMAM) o préstamo IPF del Banco Mundial",
+    instrument: "Donación / Asistencia técnica (Equipo Europa, FAO, FMAM) o Componente 1 de proyecto",
     budgetBand: "1,0 MUSD – 3,5 MUSD (mapa 2020 + vigilancia forestal)",
     opexRule: "Financiar la vigilancia satelital continua y el personal con el presupuesto forestal nacional."
   },
   INT_T1_REG: {
     track: "wb_investment",
     wbComponent: "Componente 1: Mapa de referencia e infraestructura espacial",
-    instrument: "Préstamo del Banco Mundial (IPF / PforR) + cofinanciación cooperativa",
+    instrument: "Préstamo concesional de proyecto + cofinanciación cooperativa",
     budgetBand: "5 USD – 25 USD / parcela (mapeo por zonas)",
     opexRule: "Mapear zonas completas sistemáticamente: hasta 30× más barato que la titulación individual aislada."
   },
@@ -663,28 +663,28 @@ export const INTERVENTION_FINANCING_ES = {
   INT_T2_FORM: {
     track: "wb_investment",
     wbComponent: "Componente 4: Gobernanza legal y demanda interna",
-    instrument: "Norma nacional de compra pública legal + componente por resultados del Banco Mundial",
+    instrument: "Norma nacional de compra pública legal + componente de proyecto por resultados",
     budgetBand: "0,5 MUSD – 2,0 MUSD (registro digital + difusión)",
     opexRule: "Combinar el control de pequeños permisos con compra pública legal para evitar fugas a la informalidad."
   },
   INT_T3_TRAC: {
     track: "wb_investment",
     wbComponent: "Componente 2: Trazabilidad conectada y sistemas fronterizos",
-    instrument: "Préstamo del Banco Mundial (inversión inicial) + tasas forestales retenidas (funcionamiento)",
+    instrument: "Préstamo concesional de proyecto (inversión inicial) + tasas forestales retenidas (funcionamiento)",
     budgetBand: "4,0 MUSD – 8,0 MUSD (construcción inicial; referencia Uruguay ~6 MUSD)",
     opexRule: "Nunca endeudarse para costes fijos permanentes: reservar tasas forestales desde el Año 1."
   },
   INT_T3_HUB: {
     track: "wb_investment",
     wbComponent: "Componente 3: Competitividad de pymes madereras y centros compartidos",
-    instrument: "Préstamo del Banco Mundial / financiación mixta (50 % Estado + 20 % local + 30 % capital pyme)",
+    instrument: "Financiación mixta de proyecto (50 % Estado + 20 % local + 30 % capital pyme)",
     budgetBand: "3,0 MUSD – 5,0 MUSD por centro regional (referencia Corea ~3,7 MUSD)",
     opexRule: "Asegurar contratos de suministro legal y reglas fiscales transparentes antes de iniciar obras."
   },
   INT_T4_HUB: {
     track: "wb_investment",
     wbComponent: "Componente 2: Trazabilidad conectada y sistemas fronterizos",
-    instrument: "Componente de facilitación del comercio del Banco Mundial + hubs globales ePhyto / eCITES",
+    instrument: "Componente de facilitación del comercio + hubs globales ePhyto / eCITES",
     budgetBand: "0,2 MUSD – 1,0 MUSD (integración en hubs y ventanilla única)",
     opexRule: "Conectarse a los hubs globales antes de construir enlaces bilaterales a medida."
   },
@@ -712,7 +712,7 @@ export const INTERVENTION_FINANCING_ES = {
   INT_T6_FIN: {
     track: "wb_investment",
     wbComponent: "Componente 3: Competitividad de pymes madereras y centros compartidos",
-    instrument: "Garantía de crédito del Banco Mundial + subvenciones escalonadas (Ghana / FOGAPE / FAMEX)",
+    instrument: "Garantía parcial de crédito + subvenciones escalonadas (Ghana / FOGAPE / FAMEX)",
     budgetBand: "5,0 MUSD – 25,0 MUSD (línea de crédito / garantía según tamaño del país)",
     opexRule: "Exigir cofinanciación bancaria y capital propio de las empresas para evitar dependencia de subvenciones."
   }

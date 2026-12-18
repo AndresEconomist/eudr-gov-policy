@@ -13,7 +13,7 @@ export const CASE_DOSSIERS_ES = [
     privateDid: "Exportadores y redes de extensión ajustaron sus comprobaciones a los mapas nacionales con respaldo técnico del JRC, EFI, FAO, GIZ y Reino Unido.",
     results: "El JRC validó de forma independiente el mapa de 2020 de Costa de Marfil (Copernicus4GEOGLAM). En 13 distritos FIP de Ghana, la cobertura forestal verificada creció +1,2 % (689 116 ha a 697 585 ha) evitando 3,5 MtCO2e.",
     financing: "El coste aislado de los mapas de 2020 no figura desglosado; apoyo de GIZ, Reino Unido (DESNZ) y Equipo Europa. El programa FIP de Ghana desembolsó 41,89 MUSD en donaciones SCF.",
-    warning: "La nubosidad persistente en la zona húmeda de África occidental generó errores satelitales hasta las auditorías de campo; la rotación de equipos también afectó la continuidad.",
+    warning: "La nubosidad persistente en la zona húmeda de África occidental generó errores satelitales hasta las auditorías de campo.",
     sources: [
       { label: "Banco Mundial (2024), ICR Proyecto Ghana FIP", url: "https://documents1.worldbank.org/curated/en/099122324124519549/pdf/BOSIB1fea7bdc401b1a55d1591d91f5b0a9.pdf" },
       { label: "Thünen Institute / EFI / FAO (2025), Evaluación comparativa de mapas de cacao y bosques Ghana–Costa de Marfil", url: "https://literatur.thuenen.de/digbib_extern/dn071126.pdf" },

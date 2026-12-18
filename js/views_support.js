@@ -199,7 +199,7 @@ export async function renderCasesAndSources(mount) {
           </div>
         </div>
 
-        <div class="grid-2" style="gap:14px;">
+        <div class="dossier-grid">
           ${filtered.map((c) => renderCaseDossierCard(c, lang, false)).join("")}
         </div>
       </div>
