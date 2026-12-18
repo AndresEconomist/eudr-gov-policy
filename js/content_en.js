@@ -149,19 +149,26 @@ export const THEMES = [
     ],
     workingTogether: "Joint government–industry mapping drives using one shared national 2020 map, with cooperative agreements that protect farmer privacy while giving buyers verified plot outlines.",
     casesWorked: [
-      { title: "Côte d'Ivoire's 2020 national land-cover map", detail: "Built with field checks across multiple agencies, published openly, and compared side-by-side with EU Joint Research Centre (JRC) maps.", source: "Handover Note §6.4, 2026" },
-      { title: "Rwanda & Ethiopia mass farm mapping", detail: "Mapping whole areas systematically using aerial imagery cost only about US$5–6 per plot (up to US$10 in one review) and boosted land investment, including by women-headed households.", source: "World Bank / Land Registration Comparative Analysis, 2024" },
-      { title: "Uganda area-by-area land registration", detail: "Switching from one-off individual titles to whole-area mapping slashed rural registration costs from ~US$842 to ~US$25 per plot.", source: "World Bank Completion Report" },
-      { title: "Peru community forest patrols & Brazil's early alert system", detail: "Community patrols guided by satellite alerts cut first-year forest loss in half; Brazil's alerts backed by field inspections and credit blocks sharply reduced deforestation in the 2000s.", source: "Forest Monitoring Impact Review, 2024" }
+      { title: "Côte d'Ivoire & Ghana 2020 forest–cocoa maps", detail: "Built with field checks across agencies, published openly, and independently validated by the EU Joint Research Centre (JRC).", source: "Thünen Institute / EFI / FAO (2025); EC JRC (2025)" },
+      { title: "Rwanda & Ethiopia mass farm mapping", detail: "Mapping whole areas systematically using aerial imagery cost ~US$5–6 per plot and boosted soil conservation investment, especially by women-headed households.", source: "Ali, Deininger & Goldstein (2014, JDE); Deininger et al. (2008, World Dev.)" },
+      { title: "Uganda area-by-area land registration", detail: "Switching from one-off individual titles to whole-area mapping slashed rural registration costs from ~US$842 to ~US$25 per plot.", source: "World Bank Uganda CEDP Completion Report" },
+      { title: "Peru community forest patrols & Brazil's early alert system", detail: "Paid community patrols guided by satellite alerts cut Year-1 forest loss by 52% across 76 Indigenous communities; Brazil's alerts backed by credit blocks cut deforestation sharply in the 2000s.", source: "Slough, Kopas & Urpelainen (2021, PNAS); Assunção et al. (2015)" }
     ],
     casesStruggled: [
-      { title: "Brazil's self-declared rural registry (CAR)", mechanism: "Because farmers drew their own boundaries and only a tiny fraction were checked in the field, the registry filled with overlapping claims.", warning: "Sign-ups climbing fast while field verification stays near zero." },
-      { title: "Guyana & post-2019 Brazil", mechanism: "Deforestation bounced back as soon as external payments stopped or field enforcement weakened.", warning: "Relying purely on short-term donor grants to pay for forest monitoring." }
+      { title: "Brazil's self-declared rural registry (CAR)", mechanism: "Because farmers drew their own boundaries and only ~3.3% were validated by late 2024, the registry filled with overlapping claims.", warning: "Sign-ups climbing fast while field verification stays near zero." },
+      { title: "Guyana & post-2019 Brazil", mechanism: "Deforestation doubled in Guyana in 2016–2017 as soon as conditional Norway payments paused.", warning: "Relying purely on short-term donor grants to pay for forest monitoring." }
     ],
     costs: [
-      { item: "National forest monitoring system (annual running cost)", range: "€1.0M – €3.5M / year", source: "Forest Monitoring Impact Review (verify exact country scope)" },
-      { item: "Systematic rural plot mapping", range: "US$5 – US$25 / plot", source: "Rwanda / Ethiopia / Uganda World Bank reports" }
+      { item: "National forest monitoring system (annual running cost)", range: "€1.0M – €3.5M / year", source: "World Bank Ghana FIP ICR (2024) & FAO MRV Benchmarks" },
+      { item: "Systematic rural plot mapping", range: "US$5 – US$25 / plot", source: "Ali et al. (2014); Deininger et al. (2008); World Bank Uganda CEDP ICR" }
     ],
+    quickCheck: {
+      prompt: "Cabinet Decision Check: Your Ministry of Agriculture proposes launching a free web portal where farmers self-draw their own plot boundaries—with no field verification budget—to hit 1 million registrations in 6 months. Should you approve it?",
+      options: [
+        { label: "Approve — hitting 1 million self-declared plots quickly satisfies EU buyers.", correct: false, feedback: "Consequence: Brazil's CAR reached 7.65M self-declared plots, but with only ~3.3% validated, overlapping claims over protected lands left 18–22% of EU-bound soy potentially exposed to illegal clearing (Rajão et al., 2020, Science). EU buyers reject unverified self-declarations." },
+        { label: "Require automated overlap blocks and a funded validation plan before launch.", correct: true, feedback: "Correct. Registration without validation creates a false sense of security. Pair whole-area aerial mapping (US$5–25/plot) with overlap checks and field validation." }
+      ]
+    },
     questionsMinistry: [
       "Do we have an official, field-checked 2020 forest map—and a clear way to resolve disagreements with EU satellite maps?",
       "Are our farm and concession maps actually checked for overlaps, rather than just self-declared?"
@@ -195,20 +202,27 @@ export const THEMES = [
     ],
     workingTogether: "Industry groups help design practical legality checklists while ministries publish the official legal references in the EU/ITC Legislation Repository.",
     casesWorked: [
-      { title: "Indonesia's national timber legality system (SVLK)", detail: "Made legality checks mandatory across timber operations with a formal role for independent monitors, unlocking EU FLEGT licensing.", source: "Global Legality Reforms Review" },
-      { title: "Mexico & Guatemala community forestry", detail: "Local communities with secure group land rights managed forests under approved plans with steady public technical support.", source: "World Bank Completion Report (Mexico)" },
-      { title: "FAO–EU legal drafting grants", detail: "Targeted grants helped complete implementing rules for Côte d'Ivoire's 2019 Forest Code and Peru's legal public-purchasing rules.", source: "Global Legality Reforms Review" }
+      { title: "Indonesia's national timber legality system (SVLK)", detail: "Made legality checks mandatory across timber exports (98.7%–99% of concessions by 2019) with formal civil-society oversight (JPIK), unlocking the world's first EU FLEGT licences.", source: "Prasada, Nugroho & Lakner (2022, Forest Policy & Econ.); FAO (2021)" },
+      { title: "Mexico & Guatemala community forestry", detail: "Secure collective tenure plus CONAFOR technical support enabled ~992 Mexican community forest enterprises (29 of 30 surveyed profitable in forest management).", source: "USDA Forest Service & CONAFOR (2015); World Bank PROCYMAF ICR (2004)" },
+      { title: "FAO–EU legal drafting grants", detail: "Targeted grants helped complete implementing rules for Côte d'Ivoire's 2019 Forest Code and Peru's legal public-purchasing rules.", source: "FAO–EU FLEGT Phase III Evaluation (2021)" }
     ],
     casesStruggled: [
-      { title: "Small-permit loopholes (Liberia & Cameroon)", mechanism: "Small private or salvage logging permits were abused to clear large areas outside standard forestry checks.", warning: "A sudden jump in timber moving under small or salvage permits." },
+      { title: "Small-permit loopholes (Liberia & Cameroon)", mechanism: "63 Private Use Permits covered 23% of Liberia's land area in two years because implementing rules were missing and checklists did not verify deed authenticity.", warning: "A sudden jump in timber moving under small or salvage permits." },
       { title: "Ghana's separate tree registration", mechanism: "Asking farmers to register trees in a separate paper system saw low uptake; linking tree rights to land registration works much better.", warning: "Extra standalone paper forms that farmers avoid." },
-      { title: "Pushing small firms into informal markets", mechanism: "Tightening export rules without rewarding legal supply at home pushes small operators into the informal domestic market.", warning: "Formal export volumes falling while informal local timber trade keeps booming." }
+      { title: "Pushing small firms into informal markets", mechanism: "Pure user-pays audit fees in Indonesia excluded many micro wood firms, while tightening export rules without legal domestic demand pushes small operators informal.", warning: "Formal export volumes falling while informal local timber trade keeps booming." }
     ],
     costs: [
-      { item: "Matching national laws to the 8 EU legality areas", range: "US$100K – US$250K (technical assistance)", source: "FAO-EU FLEGT / UN-REDD benchmarks" },
+      { item: "Matching national laws to the 8 EU legality areas", range: "US$100K – US$250K (technical assistance)", source: "FAO–EU FLEGT Phase III Evaluation (2021)" },
       { item: "Digital farmer registration & ID", range: "US$22 / farmer (down from US$225–300 on paper)", source: "World Bank AgriBook / CGAP (2014–2018)" },
       { item: "Village-level legal & compliance outreach", range: "~€300 (~US$325) / village", source: "Lund University peer-reviewed study (2023)" }
     ],
+    quickCheck: {
+      prompt: "Cabinet Decision Check: Your Forestry Ministry tightens audits on large industrial concessions, but leaves small 'salvage' and private land-clearing permits lightly checked so rural voters are not inconvenienced. What is the biggest risk?",
+      options: [
+        { label: "Low risk — EU buyers only audit large industrial timber concessions.", correct: false, feedback: "Consequence: In Liberia, 63 unregulated Private Use Permits rapidly covered 23% of the entire country (~30% of forests) until a presidential moratorium halted them (SIIB, 2012). Unregulated small permits become a laundering channel that taints the entire national timber sector." },
+        { label: "High risk — logging volume shifts into unregulated small permits, undermining national export credibility.", correct: true, feedback: "Correct. Close small-permit loopholes at the same time—and protect honest small sawmills by creating a simple formalisation route plus legal public procurement." }
+      ]
+    },
     questionsMinistry: [
       "Have we uploaded our laws across all eight legal areas to the EU/ITC Legislation Repository?",
       "Are small or salvage permits creating a loophole that undermines export credibility?"
@@ -242,20 +256,27 @@ export const THEMES = [
     ],
     workingTogether: "Public–private co-investment in shared processing hubs (cooperative equity plus public funding) paired with automatic cross-checks between mill logs and state transport permits.",
     casesWorked: [
-      { title: "Uruguay's national cattle tracking", detail: "Started with a ~US$6M World Bank loan and has tracked every cow for ~20 years using domestic funding—protecting high-value export markets.", source: "Traceability Systems Review / WB" },
-      { title: "Ghana's wood tracking system", detail: "Pays for ongoing running costs using retained forestry fees rather than waiting for donor renewals.", source: "Traceability Systems Review" },
-      { title: "Japan's shared sawmills & Korea's wood complexes", detail: "Small sawmills do basic cutting while shared plants handle drying and finishing; Korea co-funded regional hubs roughly 50% national, 20% local, and 30% cooperative (~US$3.7M total).", source: "Shared Wood Processing Facility Models, 2026" }
+      { title: "Uruguay's national cattle tracking (SNIG)", detail: "Layered onto the 1973 DICOSE property registry with World Bank support (~US$6M component) and now tracks 10.4M cattle across 50,000 farms using domestic funds.", source: "World Bank ICR1535 (2011); IDB-WP-501 (2014)" },
+      { title: "Ghana's wood tracking system (GWTS)", detail: "Embedded inside the Forestry Commission (26.8% of FC income from internal forestry fees) and reached Africa's first FLEGT licences in 2025.", source: "World Bank Ghana Country Forest Note (2023); European Parliament (2026)" },
+      { title: "Korea's co-financed regional wood complexes", detail: "Co-financed ~50% national, 20% local, and 30%+ cooperative equity (~KRW 5.0B / US$3.76M over 3 yrs) so member cooperatives run daily operations.", source: "Korea Forest Service Evaluations (2024–2025)" }
     ],
     casesStruggled: [
       { title: "Brazil's fake digital timber credits", mechanism: "When digital tracking did not cross-check real harvest data, fraud simply moved online—mills sold fake digital credits without cutting real legal trees.", warning: "Mills reporting more finished output than verified harvests can explain." },
-      { title: "Cameroon SIGIF 2 & Gabon's Nkok zone", mechanism: "Offline checkpoints hurt buyer trust in Cameroon; Gabon's Nkok zone boosted exports, but generous tax breaks outweighed sector taxes and its TraCer verification system was suspended in 2023.", warning: "Offline field posts, oversized tax breaks, or suspended verification controls." },
+      { title: "Cameroon SIGIF 2 & Gabon's Nkok zone", mechanism: "Offline checkpoints hurt buyer trust in Cameroon; Gabon's Nkok zone boosted exports, but 10-year tax breaks outweighed sector taxes and TraCer was suspended in 2023.", warning: "Offline field posts, oversized tax breaks, or suspended verification controls." },
       { title: "Empty subsidised mills (Japan & Korea)", mechanism: "Some subsidised plants missed output targets because they could not secure steady raw timber.", warning: "Building factories before locking in legal raw-material supply." }
     ],
     costs: [
-      { item: "National tracking backbone", range: "~US$6M initial build (Uruguay) + dedicated domestic running budget", source: "World Bank / Traceability Review" },
+      { item: "National tracking backbone", range: "~US$6M initial build (Uruguay) + dedicated domestic running budget", source: "World Bank ICR1535 (2011); World Bank P181430 (2024)" },
       { item: "Shared national platform vs. separate firm systems", range: "Up to 3× cheaper per company on a shared national platform", source: "IDH Sector Analysis (2025–2026)" },
-      { item: "Shared regional wood-processing hub", range: "~US$3.7M total (~70% public share) over 3 years (Korea model)", source: "Shared Wood Processing Facility Models (2026)" }
+      { item: "Shared regional wood-processing hub", range: "~US$3.76M total (~70% public share) over 3 years (Korea model)", source: "Korea Forest Service (2024–2025)" }
     ],
+    quickCheck: {
+      prompt: "Cabinet Decision Check: A donor offers a US$5M grant to build a brand-new digital timber tracking platform, but your Finance Ministry allocates zero domestic budget for staff, field internet, or maintenance after Year 3. What happens next?",
+      options: [
+        { label: "Proceed anyway — once software is built, running costs are negligible.", correct: false, feedback: "Consequence: Field checkpoints go offline (as seen in Cameroon's SIGIF 2 and post-grant regional platforms), eroding European buyer trust and wasting the upfront US$5M build." },
+        { label: "Ring-fence a domestic forestry fee or export levy from Year 1 to fund staff and upkeep permanently.", correct: true, feedback: "Correct. Uruguay (SNIG) and Ghana (Forestry Commission fees) sustained tracking because domestic running costs were built into the budget from the start." }
+      ]
+    },
     questionsMinistry: [
       "Do our harvest, transport, mill, and export databases automatically cross-check each other?",
       "Is there a permanent domestic funding source (like retained fees) to keep the system running?"
@@ -289,18 +310,25 @@ export const THEMES = [
     ],
     workingTogether: "Joint customs–exporter test runs checking that data flows smoothly from company systems through national customs to EU buyer filings.",
     casesWorked: [
-      { title: "The Global ePhyto Hub", detail: "One shared global switchboard for electronic plant-health certificates—much cheaper than building separate links with every trading partner.", source: "Forest Legality and Customs Systems, 2026" },
-      { title: "Southern African (SACU) customs links", detail: "Connected countries two at a time before expanding regionally, enabling mutual recognition of trusted traders.", source: "Forest Legality and Customs Systems, 2026" },
-      { title: "Ethiopia's coffee lookup portal", detail: "Lets international buyers look up coffee batches online and download plot outlines directly.", source: "Producer Country Export Compliance Cases" }
+      { title: "The Global IPPC ePhyto Hub & GeNS", detail: "One shared UN-hosted switchboard (built for US$1.73M total) connected 127 countries by 2023 and routed 168,169 certificates/month—far cheaper than custom bilateral IT links.", source: "STDF Independent Evaluation STDF/PG/504 (2023)" },
+      { title: "Southern African (SACU) customs links", detail: "Connected countries two at a time using a shared Unique Consignment Reference (€1.4M Sida support), enabling live data exchange and AEO mutual recognition.", source: "WTO Trade Policy Review WT/TPR/S/447 (2023); SACU (2025)" },
+      { title: "Sri Lanka & Mozambique eCITES@ASYCUDA", detail: "Open-standard eCITES platform (~US$113K setup, US$40K/yr upkeep) cut CITES permit waiting times by 67.5% (from 5 days to 39 hours).", source: "UNCTAD ASYCUDA (2022–2024); CITES/UNCTAD (2020)" }
     ],
     casesStruggled: [
-      { title: "Viet Nam FLEGT licensing delays", mechanism: "Verifying the origin of imported raw timber processed for export delayed licensing for years.", warning: "Large volumes of transited or re-exported timber without origin agreements." },
-      { title: "Digital links without complete records (SACU)", mechanism: "Electronic customs connections did not speed up clearance where underlying trader documents were still missing.", warning: "Expecting software links to fix missing upstream paperwork." }
+      { title: "Viet Nam VNTLAS imported-timber delays", mechanism: "Policing imported raw timber entering domestic factories kept Viet Nam at only ~40% of VPA–VNTLAS gaps closed after five years.", warning: "Large volumes of transited or re-exported timber without origin agreements." },
+      { title: "Digital links without complete records (SACU)", mechanism: "Electronic customs connections did not speed up clearance where underlying trader documents or forestry permits were still offline.", warning: "Expecting software links to fix missing upstream paperwork." }
     ],
     costs: [
-      { item: "Connecting to global hubs (ePhyto / eCITES)", range: "US$100K – US$500K (far cheaper than custom bilateral links)", source: "Forest Legality and Customs Systems (2026)" },
+      { item: "Connecting to global hubs (ePhyto GeNS / eCITES@ASYCUDA)", range: "US$113K setup + US$40K/yr (eCITES) — far cheaper than custom bilateral links", source: "CITES/UNCTAD (2020); STDF/PG/504 (2023)" },
       { item: "One-off EU buyer compliance IT setup", range: "€5,000 (small firm) – €90,000 (large firm)", source: "European Commission SWD(2021) 326" }
     ],
+    quickCheck: {
+      prompt: "Cabinet Decision Check: A vendor proposes building a custom US$2.5M bilateral IT bridge just to send electronic plant-health and CITES certificates to two EU ports. What is the smarter public investment?",
+      options: [
+        { label: "Build the custom US$2.5M bilateral bridge for those two ports.", correct: false, feedback: "Consequence: STDF's 2023 evaluation found countries building custom interfaces often spent more than the entire US$1.73M global ePhyto Hub budget—while locking themselves out of other trading partners." },
+        { label: "Connect to the existing global IPPC ePhyto Hub (GeNS) and open-standard eCITES@ASYCUDA.", correct: true, feedback: "Correct. Open global hubs connect directly to EU TRACES and cut eCITES permit wait times by 67.5% at a fraction of the cost (~US$113K setup for eCITES)." }
+      ]
+    },
     questionsMinistry: [
       "Can our customs single window exchange permit numbers with forestry and agriculture ministries?",
       "Do we have a bilateral origin-check agreement with neighbours whose timber or cocoa passes through our ports?"
@@ -334,13 +362,13 @@ export const THEMES = [
     ],
     workingTogether: "Joint transparency agreements uniting government, industry, and civil-society monitors, backed by a rapid-response desk to investigate complaints before they escalate.",
     casesWorked: [
-      { title: "Gabon's certification incentives & Congo Basin management plans", detail: "Approved forest management plans strongly reduced deforestation; Gabon reached ~2.4M hectares of FSC-certified forest (Dec 2024) using tax incentives, also improving worker safety.", source: "Certification Review / Handover §9, 2024" },
-      { title: "Independent monitoring in Cameroon", detail: "Giving independent forest monitors a formal role sharply increased the ministry's response rate to field violations.", source: "Global Legality Reforms Review" },
-      { title: "Thailand's fisheries 'yellow card' turnaround", detail: "The closest real-world parallel to an EU market warning: sweeping legal, vessel-tracking, and enforcement reforms lifted the EU yellow card and restored market access.", source: "Producer Country Export Compliance Cases" }
+      { title: "Gabon's differential area tax & FSC incentives", detail: "Discounting area tax on certified concessions (300 vs. 1,000 FCFA/ha proposed) helped lift FSC area to ~2.4M ha by Dec 2024 with worker-safety gains.", source: "World Bank Gabon Economic Update (2024); Forest Trends (2024)" },
+      { title: "Independent monitoring in Cameroon (SNOIE)", detail: "Certifying civil-society forest monitoring (FODER/SNOIE) to ISO 9001:2015 removed pretexts to dismiss reports and raised ministry follow-up.", source: "Chatham House (2020/2021); WRI (2022)" },
+      { title: "Thailand's fisheries 'yellow card' turnaround", detail: "Cabinet-level coordination (CCCIF), vessel tracking, and legal overhaul lifted the EU yellow card in 2019—avoiding an 83% red-card export collapse.", source: "Global Structural Gravity Study (2024); IUU Watch (2018)" }
     ],
     casesStruggled: [
       { title: "Expecting certification to replace law or raise prices", mechanism: "Studies show certification adds little extra forest protection where management plans already exist—and rarely earns a reliable price premium.", warning: "Treating a certificate as a shortcut around GPS mapping or state enforcement." },
-      { title: "Cameroon FLEGT VPA termination (2025)", mechanism: "As timber exports shifted toward Asian markets with lower legality checks, reform momentum faded and the EU agreement ended in November 2025.", warning: "Losing political momentum when EU market share drops." },
+      { title: "Guyana's post-payment deforestation rebound", mechanism: "Tree cover loss fell 35% during 2010–2015 under Norway's conditional payments, then doubled in 2016–2017 when payments paused.", warning: "Relying on external payments without lasting domestic enforcement." },
       { title: "Answering formal EU complaints (Art. 31)", mechanism: "No producer government has yet built a proven track record of quickly rebutting a formal EU substantiated concern.", warning: "Waiting for the first complaint to arrive before deciding who investigates it." }
     ],
     subPages: {
@@ -356,8 +384,15 @@ export const THEMES = [
     costs: [
       { item: "FSC forest certification setup", range: "~US$2.01 / hectare (initial assessment)", source: "WWF / SFM Benchmark (2015–2019)" },
       { item: "FSC annual audits & upkeep", range: "US$2.64 – US$4.16 / ha / yr (~US$3.71 / m³)", source: "WWF / The Borneo Initiative" },
-      { item: "Smallholder group certification", range: "US$240 – US$290 / farmer (group benchmark)", source: "Journal of Oil Palm Research (2021)" }
+      { item: "Smallholder group certification", range: "US$240 – US$290 / farmer (group benchmark)", source: "Senawi et al. / MPOB, Journal of Oil Palm Research (2020–2021)" }
     ],
+    quickCheck: {
+      prompt: "Cabinet Decision Check: Exporters ask the Ministry to lobby Brussels so that FSC or Rainforest Alliance certificates automatically exempt national shipments from plot GPS mapping. How should you respond?",
+      options: [
+        { label: "Agree — third-party certification acts as a legal 'green lane' under the EUDR.", correct: false, feedback: "Consequence: Under EC Guidance C(2026) 3896 (ch. 10), third-party certification NEVER replaces plot geolocation, legality records, or the operator's Due Diligence Statement—it only supports risk assessment and mitigation." },
+        { label: "Clarify that certification helps prove low risk, but GPS mapping and legal proof remain mandatory.", correct: true, feedback: "Correct. Co-fund group certification to help SMEs pass buyer risk checks, while still building the national 2020 forest map and plot geolocation systems." }
+      ]
+    },
     questionsMinistry: [
       "Who is in charge of investigating and publicly answering an EU complaint within days?",
       "Are we gathering field-checked forest data to engage the European Commission on our risk rating?"
@@ -391,19 +426,26 @@ export const THEMES = [
     ],
     workingTogether: "Blended public–private funds (matching grants plus partial credit guarantees) and joint government–industry boards managing sector levies.",
     casesWorked: [
-      { title: "Ghana's Tree Crop Diversification Project", detail: "Offered tiered matching grants by company size requiring firms to bring their own equity and a bank loan, backed by a credit guarantee.", source: "Public Support for Export Compliance" },
-      { title: "Chile's FOGAPE & Tunisia's FAMEX", detail: "Long-running credit guarantees (FOGAPE) and export matching grants (FAMEX) that unlocked commercial bank lending for small businesses.", source: "Public Support for Export Compliance" },
-      { title: "Malaysia's sector levy", detail: "A modest per-tonne industry fee permanently pays for research, farmer support, and compliance services.", source: "Public Support for Export Compliance" }
+      { title: "Malaysia's mandatory MSPO & permanent sector cess", detail: "A statutory MYR 16/tonne palm-oil cess permanently funds MPOB and 1,000–2,000-farmer smallholder clusters, bringing 87.4%–94.4% of planted area into compliance.", source: "World Economic Forum (2026); ISIS Malaysia (2024)" },
+      { title: "Chile's FOGAPE partial credit guarantees", detail: "Auctioning guarantees to banks willing to retain 20%–30% risk generated US$0.65 in net new SME credit per guaranteed dollar without default spikes.", source: "Cowan, Drexler & Yañez (2015, J. Banking & Finance); World Bank (2017)" },
+      { title: "Tunisia's FAMEX II export matching grants", detail: "50/50 matching grants (up to ~US$71K/firm) boosted SME market diversification and quality certification when firms put in half the capital upfront.", source: "Cadot et al. (2011, World Bank); World Bank IEG (2014)" }
     ],
     casesStruggled: [
-      { title: "Amazon regional monitoring rooms (ACTO)", detail: "Shared monitoring rooms were built with donor funds, but few planned staff were hired and systems drifted apart once external funding ended.", warning: "Building donor-funded offices with zero domestic budget to pay staff." },
+      { title: "Amazon regional monitoring rooms (ACTO)", detail: "US$11.85M in Amazon Fund grants built 7 Observation Rooms and 7 Research Rooms, but national staffing lagged and methods diverged once donor funding ended.", warning: "Building donor-funded offices with zero domestic budget to pay staff." },
       { title: "Region-wide paper standards (ASEAN & ECOWAS)", detail: "Countries agreed on standards on paper, but mutual recognition stalled for years due to uneven national capacity.", warning: "Waiting for a 15-country treaty before fixing a two-country border." }
     ],
     costs: [
       { item: "National forest monitoring component (World Bank)", range: "US$1.54M (Ethiopia) – US$2.49M (DRC)", source: "World Bank Project Documents (2015–2025)" },
-      { item: "Small-firm matching grants & credit guarantees", range: "Tiered by firm size (50%–70% grant + bank loan & guarantee)", source: "Ghana / Chile FOGAPE / Tunisia FAMEX" },
-      { item: "Permanent domestic running budget", range: "50% retained forestry fees (Ghana) or per-tonne levy (Malaysia)", source: "Chatham House / FAO / Public Support Review" }
+      { item: "Small-firm matching grants & credit guarantees", range: "50/50 matching grants (up to US$71K) + 65% avg. bank credit guarantee", source: "Cadot et al. (2011); Cowan et al. (2015)" },
+      { item: "Permanent domestic running budget", range: "Retained forestry fees (Ghana FC) or MYR 16/tonne cess (Malaysia MPOB)", source: "World Bank Ghana Forest Note (2023); WEF (2026)" }
     ],
+    quickCheck: {
+      prompt: "Cabinet Decision Check: A regional economic community proposes waiting 4 years to negotiate a 15-country harmonized traceability treaty before fixing border origin checks with your single main transit neighbour. What does the evidence recommend?",
+      options: [
+        { label: "Wait for the 15-country treaty so every border uses identical software from Day 1.", correct: false, feedback: "Consequence: ASEAN's 2020 timber standard still lacked mutual recognition years later, and ACTO's 8-country monitoring rooms diverged after grants ended (BNDES, 2024). Waiting misses the Dec 2026 EUDR deadline." },
+        { label: "Launch a practical bilateral origin-verification pilot with your main transit neighbour first, using open global hubs.", correct: true, feedback: "Correct. SACU succeeded by linking customs two countries at a time (starting with South Africa–Eswatini) before scaling regionally." }
+      ]
+    },
     questionsMinistry: [
       "Are Finance and Customs sitting at the table alongside Forestry and Agriculture?",
       "If donor funding stopped tomorrow, which parts of our compliance system would still run?"
@@ -678,12 +720,13 @@ export const INTERVENTION_FINANCING = {
 };
 
 export const UNIT_COSTS_BENCHMARKS = [
-  { layer: "Land & Farm Mapping", scope: "Whole-area rural plot mapping (Rwanda / Uganda)", range: "US$5–10 (Rwanda) to US$25/plot (Uganda)", drivers: "Whole-area aerial imagery vs. US$842/plot one-off titling", financing: "WB Loan / Land Project", source: "World Bank Policy Research & Uganda CEDP ICR (2024–2025)" },
+  { layer: "Land & Farm Mapping", scope: "Whole-area rural plot mapping (Rwanda / Ethiopia / Uganda)", range: "US$5–6 (Rwanda/Ethiopia) to US$25/plot (Uganda)", drivers: "Whole-area aerial imagery vs. US$842/plot one-off titling", financing: "WB Loan / Land Project", source: "Ali, Deininger & Goldstein (2014, JDE); World Bank Uganda CEDP ICR" },
   { layer: "Smallholder GPS Mapping", scope: "Plot outlines & farmer profiling (Indonesia)", range: "~€12 (~US$13) / farmer (US$5.50–13.50/plot)", drivers: "Cooperative grouping & mobile GPS apps", financing: "Grant / Industry Co-Finance", source: "Lund University (2023) / CSIS–TREEO (2026)" },
-  { layer: "Farmer Registration", scope: "Digital farmer ID & onboarding (Zambia / Global)", range: "US$22 / farmer (down from US$225–300 on paper)", drivers: "Mobile registries vs. standalone paper forms", financing: "WB / Donor TA", source: "World Bank AgriBook / CGAP" },
+  { layer: "Farmer Registration", scope: "Digital farmer ID & onboarding (Zambia / Global)", range: "US$22 / farmer (down from US$225–300 on paper)", drivers: "Mobile registries vs. standalone paper forms", financing: "WB / Donor TA", source: "World Bank AgriBook / CGAP (2014–2018)" },
   { layer: "Forest Monitoring", scope: "National / regional forest watch tools (Ethiopia, DRC)", range: "US$1.54M (Ethiopia) – US$2.49M (DRC)", drivers: "Field checks & alert-to-inspection links; US$100K–200K for plans", financing: "WB BioCF / PAD / FAO", source: "World Bank Project Documents & FAO (2015–2025)" },
-  { layer: "National Tracking", scope: "Public chain-of-custody backbone (Uruguay / Ghana)", range: "~US$6M upfront build; up to 3× cheaper than separate firm tools", drivers: "Cross-database checks & field internet; Ghana funds upkeep via 50% retained forestry fees", financing: "WB Loan (Build) + Forestry Fees (Upkeep)", source: "World Bank / Chatham House / IDH" },
-  { layer: "Shared Wood Processing", scope: "Co-funded regional drying & finishing hub (Korea)", range: "~US$3.7M total (~70% public share, 3 yrs)", drivers: "50% national + 20% local + 30% cooperative equity; requires steady legal logs", financing: "Blended Public–Cooperative Co-Finance", source: "Shared Wood Processing Facility Models (2026)" },
+  { layer: "National Tracking", scope: "Public chain-of-custody backbone (Uruguay / Ghana)", range: "~US$6M upfront build; up to 3× cheaper than separate firm tools", drivers: "Cross-database checks & field internet; Ghana funds upkeep via internal forestry fees", financing: "WB Loan (Build) + Forestry Fees (Upkeep)", source: "World Bank ICR1535 (2011); World Bank Ghana Forest Note (2023); IDH" },
+  { layer: "Digital Border Hubs", scope: "Open-standard eCITES@ASYCUDA & IPPC ePhyto Hub", range: "US$113K setup + US$40K/yr (eCITES); US$1.73M global ePhyto build", drivers: "Open cloud hubs vs. costly bespoke bilateral IT bridges", financing: "STDF / WB Trade Facilitation", source: "CITES/UNCTAD (2020); STDF/PG/504 Independent Evaluation (2023)" },
+  { layer: "Shared Wood Processing", scope: "Co-funded regional drying & finishing hub (Korea)", range: "~US$3.76M total (~70% public share, 3 yrs)", drivers: "50% national + 20% local + 30%+ cooperative equity; requires steady legal logs", financing: "Blended Public–Cooperative Co-Finance", source: "Korea Forest Service Evaluations (2024–2025)" },
   { layer: "Forest Certification (FSC)", scope: "Concession setup & annual audit upkeep", range: "US$2.01/ha setup; US$2.64–4.16/ha/yr (~US$3.71/m³)", drivers: "Concession size, existing management plans, group audits", financing: "Tax Incentives / Matching Grants", source: "WWF / SFM / The Borneo Initiative" },
   { layer: "EU Importer IT Setup", scope: "One-off compliance software & setup (per importing firm)", range: "€5,000 (small firm) – €90,000 (large firm)", drivers: "Supply-chain complexity & GPS checking tools", financing: "Private Importer Cost", source: "European Commission SWD(2021) 326" }
 ];

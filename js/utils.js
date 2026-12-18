@@ -87,3 +87,100 @@ export function buildSpacedRetrievalICS(countryName = "your country") {
     "END:VCALENDAR"
   ].join("\r\n");
 }
+
+export function renderCaseDossierCard(c, lang = "en", openByDefault = false) {
+  const L = lang === "fr" ? {
+    worked: "Ce qui a fonctionné",
+    cautionary: "Leçon de prudence",
+    openHint: "Ouvrir le dossier complet et les sources primaires ▾",
+    challenge: "Le défi initial",
+    gov: "Ce que l’État a fait",
+    priv: "Secteur privé et communautés",
+    results: "Résultats mesurés",
+    financing: "Financement et coûts",
+    warning: "Point de vigilance / limite",
+    sources: "Sources primaires"
+  } : lang === "es" ? {
+    worked: "Qué funcionó",
+    cautionary: "Lección de cautela",
+    openHint: "Abrir expediente completo y fuentes primarias ▾",
+    challenge: "El reto inicial",
+    gov: "Qué hizo el Gobierno",
+    priv: "Sector privado y comunidades",
+    results: "Resultados medidos",
+    financing: "Financiación y costes",
+    warning: "Señal de alerta / límite",
+    sources: "Fuentes primarias"
+  } : {
+    worked: "What worked",
+    cautionary: "Cautionary / Mixed",
+    openHint: "Open full dossier & primary sources ▾",
+    challenge: "The Challenge",
+    gov: "What Government Did",
+    priv: "Private Firms & Communities",
+    results: "Measured Results",
+    financing: "Financing & Costs",
+    warning: "Watch-Out / Failure Risk",
+    sources: "Primary Sources"
+  };
+
+  const isWorked = c.outcome === "worked";
+  const evBadgeClass = c.evidenceLevel === "Level A" ? "badge-low" : c.evidenceLevel === "Level B" ? "badge-teal" : "badge-muted";
+  const evTip = c.evidenceLevel === "Level A"
+    ? "Level A: Impact evaluation, RCT, or peer-reviewed econometric study"
+    : c.evidenceLevel === "Level B"
+    ? "Level B: World Bank ICR, FAO/WTO/EU evaluation, or multilateral review"
+    : c.evidenceLevel === "Level C"
+    ? "Level C: Official government or agency report"
+    : "Level D: Civil-society, NGO, or industry assessment";
+
+  return `
+    <details class="case-dossier ${isWorked ? "dossier-worked" : "dossier-cautionary"}" ${openByDefault ? "open" : ""}>
+      <summary class="dossier-summary">
+        <div class="dossier-top">
+          <span class="dossier-country">${esc(c.country)}</span>
+          <div class="dossier-badges">
+            <span class="badge ${isWorked ? "badge-low" : "badge-standard"}">${esc(isWorked ? L.worked : L.cautionary)}</span>
+            <span class="badge ${evBadgeClass}" title="${esc(evTip)}">${esc(c.evidenceLevel)}</span>
+          </div>
+        </div>
+        <div class="dossier-title">${esc(c.title)}</div>
+        <div class="dossier-meta">${esc(c.sectorYears)}</div>
+        <p class="dossier-takeaway">${esc(c.takeaway)}</p>
+        <div class="dossier-toggle-hint">${esc(L.openHint)}</div>
+      </summary>
+      <div class="dossier-body">
+        <div class="dossier-block">
+          <strong>${esc(L.challenge)}:</strong> ${esc(c.challenge)}
+        </div>
+        <div class="dossier-split">
+          <div class="dossier-subbox">
+            <div class="dossier-subhead">${esc(L.gov)}</div>
+            <p>${esc(c.govDid)}</p>
+          </div>
+          <div class="dossier-subbox">
+            <div class="dossier-subhead">${esc(L.priv)}</div>
+            <p>${esc(c.privateDid)}</p>
+          </div>
+        </div>
+        <div class="dossier-block">
+          <strong>${esc(L.results)}:</strong> ${esc(c.results)}
+        </div>
+        <div class="dossier-block">
+          <strong>${esc(L.financing)}:</strong> ${esc(c.financing)}
+        </div>
+        <div class="dossier-warning">
+          <strong>${esc(L.warning)}:</strong> ${esc(c.warning)}
+        </div>
+        <div class="dossier-sources">
+          <div class="dossier-subhead">${esc(L.sources)}</div>
+          <ul>
+            ${(c.sources || []).map((s) => `
+              <li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>` : esc(s.label)}</li>
+            `).join("")}
+          </ul>
+        </div>
+      </div>
+    </details>
+  `;
+}

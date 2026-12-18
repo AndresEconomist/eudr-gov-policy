@@ -1,6 +1,9 @@
 import * as EN from "./content_en.js";
 import * as FR from "./content_fr.js";
 import * as ES from "./content_es.js";
+import { CASE_DOSSIERS_EN } from "./cases_en.js";
+import { CASE_DOSSIERS_FR } from "./cases_fr.js";
+import { CASE_DOSSIERS_ES } from "./cases_es.js";
 
 const LANG_KEY = "plot_to_port_lang_v1";
 const VALID = new Set(["en", "fr", "es"]);
@@ -37,7 +40,8 @@ export function getContent(lang = getLang()) {
       INTERVENTION_FINANCING: FR.INTERVENTION_FINANCING_FR,
       UNIT_COSTS_BENCHMARKS: FR.UNIT_COSTS_BENCHMARKS_FR,
       REG_CROSSWALK: FR.REG_CROSSWALK_FR,
-      NDORANA_CONFIG: FR.NDORANA_CONFIG_FR
+      NDORANA_CONFIG: FR.NDORANA_CONFIG_FR,
+      CASE_DOSSIERS: CASE_DOSSIERS_FR
     };
   }
   if (lang === "es") {
@@ -55,10 +59,11 @@ export function getContent(lang = getLang()) {
       INTERVENTION_FINANCING: ES.INTERVENTION_FINANCING_ES,
       UNIT_COSTS_BENCHMARKS: ES.UNIT_COSTS_BENCHMARKS_ES,
       REG_CROSSWALK: ES.REG_CROSSWALK_ES,
-      NDORANA_CONFIG: ES.NDORANA_CONFIG_ES
+      NDORANA_CONFIG: ES.NDORANA_CONFIG_ES,
+      CASE_DOSSIERS: CASE_DOSSIERS_ES
     };
   }
-  return EN;
+  return { ...EN, CASE_DOSSIERS: CASE_DOSSIERS_EN };
 }
 
 const COMM_NAMES = {

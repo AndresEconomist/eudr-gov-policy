@@ -158,9 +158,16 @@ export const THEMES_FR = [
       { title: "Guyana et Brésil après 2019", mechanism: "La déforestation est repartie dès l’arrêt des paiements externes ou le relâchement des contrôles terrain.", warning: "Suivi forestier dépendant uniquement de financements extérieurs temporaires." }
     ],
     costs: [
-      { item: "Système national de suivi forestier (fonctionnement annuel)", range: "1,0 M€ – 3,5 M€ / an", source: "Revue suivi forestier (périmètre à adapter par pays)" },
-      { item: "Cartographie rurale systématique", range: "5 USD – 25 USD / parcelle", source: "Rapports Banque mondiale Rwanda / Éthiopie / Ouganda" }
+      { item: "Système national de suivi forestier (fonctionnement annuel)", range: "1,0 M€ – 3,5 M€ / an", source: "ICR Banque mondiale Ghana FIP (2024) et repères FAO" },
+      { item: "Cartographie rurale systématique", range: "5 USD – 25 USD / parcelle", source: "Ali et al. (2014) ; Deininger et al. (2008) ; ICR Banque mondiale Ouganda" }
     ],
+    quickCheck: {
+      prompt: "Mise en situation : votre ministère de l’Agriculture propose un portail gratuit où les planteurs tracent eux-mêmes leurs parcelles — sans budget de validation terrain — pour atteindre 1 million d’inscriptions en 6 mois. Approuvez-vous ?",
+      options: [
+        { label: "Approuver — 1 million de parcelles autodéclarées rassureront vite les acheteurs UE.", correct: false, feedback: "Conséquence : le CAR brésilien a atteint 7,65 M d’inscriptions mais, avec ~3,3 % validées, les chevauchements sur aires protégées ont laissé 18–22 % du soja vers l’UE exposé à la déforestation illégale (Rajão et al., 2020, Science). Les acheteurs UE rejettent l’autodéclaration non vérifiée." },
+        { label: "Exiger des blocages automatiques de chevauchement et un plan de validation financé avant le lancement.", correct: true, feedback: "Exact. Enregistrer sans valider crée un faux sentiment de sécurité. Associez cartographie aérienne par zone (5–25 USD/parcelle) et vérification terrain." }
+      ]
+    },
     questionsMinistry: [
       "Disposons-nous d’une carte forestière 2020 vérifiée sur le terrain et d’une procédure claire en cas d’écart avec les cartes satellites UE ?",
       "Nos registres de parcelles et concessions sont-ils contrôlés contre les chevauchements plutôt que simplement autodéclarés ?"
@@ -204,10 +211,17 @@ export const THEMES_FR = [
       { title: "Basculement vers le marché informel", mechanism: "Durcir les règles d’exportation sans demande publique légale intérieure pousse les petits opérateurs vers l’informel.", warning: "Recul des volumes formels alors que le marché local informel reste dynamique." }
     ],
     costs: [
-      { item: "Mise en correspondance des lois avec les 8 domaines UE", range: "100 kUSD – 250 kUSD (assistance technique)", source: "Références FAO-UE FLEGT / ONU-REDD" },
-      { item: "Enregistrement numérique des petits producteurs", range: "22 USD / producteur (contre 225–300 USD sur papier)", source: "Banque mondiale AgriBook / CGAP" },
+      { item: "Mise en correspondance des lois avec les 8 domaines UE", range: "100 kUSD – 250 kUSD (assistance technique)", source: "Évaluation FAO–UE FLEGT Phase III (2021)" },
+      { item: "Enregistrement numérique des petits producteurs", range: "22 USD / producteur (contre 225–300 USD sur papier)", source: "Banque mondiale AgriBook / CGAP (2014–2018)" },
       { item: "Sensibilisation juridique au niveau des villages", range: "~300 € (~325 USD) / village", source: "Étude Université de Lund (2023)" }
     ],
+    quickCheck: {
+      prompt: "Mise en situation : votre ministère des Forêts durcit les audits des grandes concessions, mais laisse les petits permis de coupe peu contrôlés pour ménager les opérateurs locaux. Quel est le risque principal ?",
+      options: [
+        { label: "Risque faible — les acheteurs UE n’auditent que les grandes concessions industrielles.", correct: false, feedback: "Conséquence : au Liberia, 63 permis privés (PUP) non encadrés ont couvert 23 % du territoire national (~30 % des forêts) en deux ans avant un moratoire présidentiel (SIIB, 2012). Les petits permis deviennent une filière de blanchiment qui entache tout le pays." },
+        { label: "Risque élevé — les volumes basculent vers ces petits permis, minant la crédibilité nationale.", correct: true, feedback: "Exact. Fermez les failles des petits permis en même temps — et protégez les petites scieries honnêtes via une formalisation simple et la commande publique légale." }
+      ]
+    },
     questionsMinistry: [
       "Avons-nous déposé nos lois couvrant les huit domaines juridiques dans le répertoire UE/ITC ?",
       "Les petits permis créent-ils une faille qui fragilise la crédibilité de nos exportations ?"
@@ -251,10 +265,17 @@ export const THEMES_FR = [
       { title: "Usines subventionnées sous-approvisionnées (Japon / Corée)", mechanism: "Des installations aidées n’ont pas atteint leurs objectifs faute de contrat d’approvisionnement en grumes.", warning: "Construire les machines avant de sécuriser l’approvisionnement légal." }
     ],
     costs: [
-      { item: "Plateforme nationale de traçabilité", range: "~6 MUSD d’investissement initial (Uruguay) + budget annuel dédié", source: "Banque mondiale / Revue traçabilité" },
+      { item: "Plateforme nationale de traçabilité", range: "~6 MUSD d’investissement initial (Uruguay) + budget annuel dédié", source: "Banque mondiale ICR1535 (2011) ; Banque mondiale P181430 (2024)" },
       { item: "Plateforme publique partagée vs outils isolés", range: "Jusqu’à 3× moins cher par entreprise sur une plateforme partagée", source: "Analyse sectorielle IDH (2025–2026)" },
-      { item: "Centre régional partagé de transformation du bois", range: "~3,7 MUSD au total (~70 % part publique sur 3 ans, modèle Corée)", source: "Modèles d’unités partagées (2026)" }
+      { item: "Centre régional partagé de transformation du bois", range: "~3,76 MUSD au total (~70 % part publique sur 3 ans, modèle Corée)", source: "Korea Forest Service (2024–2025)" }
     ],
+    quickCheck: {
+      prompt: "Mise en situation : un bailleur offre 5 MUSD pour bâtir une plateforme numérique de traçabilité bois, mais le ministère des Finances ne prévoit aucun budget national pour les équipes et la connexion terrain après l’An 3. Que se passe-t-il ?",
+      options: [
+        { label: "Lancer quand même — une fois le logiciel livré, les frais courants sont négligeables.", correct: false, feedback: "Conséquence : les postes terrain passent hors ligne (comme SIGIF 2 au Cameroun ou les salles régionales post-don), détruisant la confiance des acheteurs européens et gaspillant l’investissement initial." },
+        { label: "Affecter dès l’An 1 une redevance forestière ou contribution export dédiée aux équipes et à la maintenance.", correct: true, feedback: "Exact. L’Uruguay (SNIG) et le Ghana (redevances Forestry Commission) ont pérennisé leurs systèmes grâce à un financement domestique prévu dès le départ." }
+      ]
+    },
     questionsMinistry: [
       "Nos bases de récolte, transport, usine et exportation se croisent-elles automatiquement ?",
       "Avons-nous une recette domestique dédiée (redevances) pour financer durablement les équipes et la connexion terrain ?"
@@ -297,9 +318,16 @@ export const THEMES_FR = [
       { title: "Lien numérique sans dossiers complets (SACU)", mechanism: "L’interconnexion informatique n’a pas accéléré le dédouanement lorsque les documents des opérateurs restaient incomplets.", warning: "Croire que le logiciel résout l’absence de pièces justificatives en amont." }
     ],
     costs: [
-      { item: "Connexion aux hubs mondiaux (ePhyto / eCITES)", range: "100 kUSD – 500 kUSD (bien moins cher que des liens bilatéraux)", source: "Systèmes douaniers et légalité (2026)" },
+      { item: "Connexion aux hubs mondiaux (ePhyto GeNS / eCITES@ASYCUDA)", range: "113 kUSD déploiement + 40 kUSD/an (eCITES) — bien moins cher que des liens sur mesure", source: "CITES/CNUCED (2020) ; STDF/PG/504 (2023)" },
       { item: "Mise en place informatique DDR (par importateur UE)", range: "5 000 € (PME) – 90 000 € (grande entreprise)", source: "Commission européenne SWD(2021) 326" }
     ],
+    quickCheck: {
+      prompt: "Mise en situation : un prestataire propose de développer pour 2,5 MUSD une passerelle bilatérale sur mesure vers deux ports européens pour les certificats phytosanitaires et CITES. Quelle est la meilleure décision ?",
+      options: [
+        { label: "Construire la passerelle sur mesure de 2,5 MUSD vers ces deux ports.", correct: false, feedback: "Conséquence : l’évaluation STDF (2023) montre que les interfaces nationales sur mesure ont souvent coûté plus que tout le budget mondial du Hub ePhyto (1,73 MUSD), tout en isolant le pays des autres partenaires." },
+        { label: "Se brancher sur le Hub mondial IPPC ePhyto (GeNS) et le module ouvert eCITES@ASYCUDA.", correct: true, feedback: "Exact. Ces hubs ouverts se connectent à TRACES en UE et ont réduit de 67,5 % les délais CITES au Sri Lanka pour ~113 kUSD de déploiement." }
+      ]
+    },
     questionsMinistry: [
       "Notre guichet unique douanier échange-t-il déjà les numéros de permis avec les ministères des Forêts et de l’Agriculture ?",
       "Avons-nous un accord bilatéral de vérification d’origine avec le voisin dont le bois ou le cacao traverse nos ports ?"
@@ -355,8 +383,15 @@ export const THEMES_FR = [
     costs: [
       { item: "Préparation à la certification FSC", range: "~2,01 USD / hectare (audit initial)", source: "WWF / SFM (2015–2019)" },
       { item: "Audits annuels et maintien FSC", range: "2,64 – 4,16 USD / ha / an (~3,71 USD / m³)", source: "WWF / The Borneo Initiative" },
-      { item: "Certification de groupe petits producteurs", range: "240 – 290 USD / producteur (référence groupe)", source: "Journal of Oil Palm Research (2021)" }
+      { item: "Certification de groupe petits producteurs", range: "240 – 290 USD / producteur (référence groupe)", source: "Senawi et al. / MPOB, Journal of Oil Palm Research (2020–2021)" }
     ],
+    quickCheck: {
+      prompt: "Mise en situation : des exportateurs demandent au ministère de négocier avec Bruxelles afin que les certificats FSC ou Rainforest Alliance dispensent leurs envois de géolocalisation GPS. Que répondez-vous ?",
+      options: [
+        { label: "Accepter — une certification tierce sert de « voie verte » légale sous le RDUE.", correct: false, feedback: "Conséquence : selon les Orientations CE C(2026) 3896 (ch. 10), la certification ne remplace JAMAIS la géolocalisation des parcelles, la légalité ni la DDR de l’opérateur — elle appuie seulement l’évaluation et l’atténuation des risques." },
+        { label: "Préciser que la certification facilite la gestion du risque, mais que GPS et légalité restent obligatoires.", correct: true, feedback: "Exact. Co-financez la certification de groupe pour aider les PME face aux acheteurs tout en bâtissant la carte 2020 et la géolocalisation." }
+      ]
+    },
     questionsMinistry: [
       "Qui est chargé d’enquêter et de répondre publiquement sous quelques jours à une préoccupation étayée en UE ?",
       "Préparons-nous des données forestières vérifiées pour dialoguer avec la Commission sur notre niveau de risque ?"
@@ -400,9 +435,16 @@ export const THEMES_FR = [
     ],
     costs: [
       { item: "Composante nationale de suivi forestier (Banque mondiale)", range: "1,54 MUSD (Éthiopie) – 2,49 MUSD (RDC)", source: "Documents projets Banque mondiale (2015–2025)" },
-      { item: "Subventions à coûts partagés et garanties PME", range: "Modulées par taille (50 %–70 % don + prêt bancaire et garantie)", source: "Ghana / Chili FOGAPE / Tunisie FAMEX" },
-      { item: "Budget national permanent de fonctionnement", range: "50 % des redevances forestières (Ghana) ou contribution par tonne (Malaisie)", source: "Chatham House / FAO" }
+      { item: "Subventions à coûts partagés et garanties PME", range: "50/50 (jusqu’à 71 kUSD) + garantie bancaire moyenne de 65 %", source: "Cadot et al. (2011) ; Cowan et al. (2015)" },
+      { item: "Budget national permanent de fonctionnement", range: "Redevances forestières (Ghana FC) ou redevance 16 MYR/t (Malaisie MPOB)", source: "Note forestière Banque mondiale Ghana (2023) ; WEF (2026)" }
     ],
+    quickCheck: {
+      prompt: "Mise en situation : une organisation régionale propose d’attendre 4 ans pour négocier un traité de traçabilité harmonisé à 15 pays avant de régler les contrôles d’origine avec votre principal voisin de transit. Que montre l’expérience ?",
+      options: [
+        { label: "Attendre le traité à 15 pays afin que chaque frontière utilise le même logiciel dès le jour 1.", correct: false, feedback: "Conséquence : la norme régionale bois ASEAN de 2020 manquait encore de reconnaissance mutuelle des années plus tard et les salles OTCA ont divergé après la fin du don (BNDES, 2024). Attendre fait manquer l’échéance de décembre 2026." },
+        { label: "Lancer d’abord un pilote bilatéral concret avec votre voisin de transit, relié aux hubs mondiaux.", correct: true, feedback: "Exact. La SACU a réussi en connectant les douanes deux pays à la fois (d’abord Afrique du Sud–Eswatini) avant d’élargir à la région." }
+      ]
+    },
     questionsMinistry: [
       "Les Finances et les Douanes siègent-elles autour de la table avec les Forêts et l’Agriculture ?",
       "Si les financements extérieurs s’arrêtaient demain, quelles briques de notre dispositif continueraient de tourner ?"
@@ -677,12 +719,13 @@ export const INTERVENTION_FINANCING_FR = {
 };
 
 export const UNIT_COSTS_BENCHMARKS_FR = [
-  { layer: "Cartographie foncière", scope: "Cartographie rurale par zone (Rwanda / Ouganda)", range: "5–10 USD (Rwanda) à 25 USD/parcelle (Ouganda)", drivers: "Imagerie aérienne par zone contre 842 USD/parcelle au cas par cas", financing: "Prêt Banque mondiale / Projet foncier", source: "Banque mondiale & Ouganda CEDP ICR (2024–2025)" },
+  { layer: "Cartographie foncière", scope: "Cartographie rurale par zone (Rwanda / Éthiopie / Ouganda)", range: "5–6 USD (Rwanda/Éthiopie) à 25 USD/parcelle (Ouganda)", drivers: "Imagerie aérienne par zone contre 842 USD/parcelle au cas par cas", financing: "Prêt Banque mondiale / Projet foncier", source: "Ali, Deininger & Goldstein (2014, JDE) ; ICR Banque mondiale Ouganda" },
   { layer: "GPS petits producteurs", scope: "Contours de parcelles et profilage (Indonésie)", range: "~12 € (~13 USD) / producteur (5,50–13,50 USD/parcelle)", drivers: "Regroupement coopératif et collecte GPS mobile", financing: "Don / Co-financement filière", source: "Université de Lund (2023) / CSIS–TREEO (2026)" },
-  { layer: "Enregistrement producteurs", scope: "Identification numérique des planteurs (Zambie / Global)", range: "22 USD / producteur (contre 225–300 USD sur papier)", drivers: "Registres mobiles contre démarches papier isolées", financing: "Banque mondiale / Assistance technique", source: "Banque mondiale AgriBook / CGAP" },
+  { layer: "Enregistrement producteurs", scope: "Identification numérique des planteurs (Zambie / Global)", range: "22 USD / producteur (contre 225–300 USD sur papier)", drivers: "Registres mobiles contre démarches papier isolées", financing: "Banque mondiale / Assistance technique", source: "Banque mondiale AgriBook / CGAP (2014–2018)" },
   { layer: "Suivi forestier", scope: "Outils nationaux/régionaux de veille forestière (Éthiopie, RDC)", range: "1,54 MUSD (Éthiopie) – 2,49 MUSD (RDC)", drivers: "Contrôles terrain et lien alerte–inspection ; 100–200 kUSD par plan", financing: "Banque mondiale BioCF / FAO", source: "Documents projets Banque mondiale & FAO (2015–2025)" },
-  { layer: "Traçabilité nationale", scope: "Plateforme publique de chaîne de contrôle (Uruguay / Ghana)", range: "~6 MUSD investissement initial ; jusqu’à 3× moins cher que des outils séparés", drivers: "Croisements automatiques et connexion terrain ; fonctionnement financé par 50 % des redevances au Ghana", financing: "Prêt BM (investissement) + Redevances (fonctionnement)", source: "Banque mondiale / Chatham House / IDH" },
-  { layer: "Transformation bois partagée", scope: "Pôle régional co-financé de séchage et finition (Corée)", range: "~3,7 MUSD au total (~70 % part publique sur 3 ans)", drivers: "50 % État + 20 % local + 30 % coopératives ; exige des grumes légales garanties", financing: "Co-financement mixte public–coopératif", source: "Modèles d’unités partagées (2026)" },
+  { layer: "Traçabilité nationale", scope: "Plateforme publique de chaîne de contrôle (Uruguay / Ghana)", range: "~6 MUSD investissement initial ; jusqu’à 3× moins cher que des outils séparés", drivers: "Croisements automatiques et connexion terrain ; recettes internes Forestry Commission au Ghana", financing: "Prêt BM (investissement) + Redevances (fonctionnement)", source: "Banque mondiale ICR1535 (2011) ; Note forestière Ghana (2023) ; IDH" },
+  { layer: "Hubs frontaliers numériques", scope: "Modules ouverts eCITES@ASYCUDA et Hub IPPC ePhyto", range: "113 kUSD + 40 kUSD/an (eCITES) ; 1,73 MUSD (Hub ePhyto mondial)", drivers: "Hubs cloud ouverts contre passerelles bilatérales coûteuses", financing: "STDF / Facilitation des échanges BM", source: "CITES/CNUCED (2020) ; Évaluation STDF/PG/504 (2023)" },
+  { layer: "Transformation bois partagée", scope: "Pôle régional co-financé de séchage et finition (Corée)", range: "~3,76 MUSD au total (~70 % part publique sur 3 ans)", drivers: "50 % État + 20 % local + 30 %+ coopératives ; exige des grumes légales garanties", financing: "Co-financement mixte public–coopératif", source: "Korea Forest Service (2024–2025)" },
   { layer: "Certification forestière (FSC)", scope: "Préparation de concession et audits annuels", range: "2,01 USD/ha préparation ; 2,64–4,16 USD/ha/an (~3,71 USD/m³)", drivers: "Taille de concession, plans d’aménagement, audit de groupe", financing: "Incitations fiscales / Subventions modulées", source: "WWF / SFM / The Borneo Initiative" },
   { layer: "Système DDR importateur UE", scope: "Mise en place informatique unique (par importateur UE)", range: "5 000 € (PME) – 90 000 € (grande entreprise)", drivers: "Complexité de la chaîne et outils de vérification GPS", financing: "Coût privé de l’importateur", source: "Commission européenne SWD(2021) 326" }
 ];

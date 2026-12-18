@@ -1,4 +1,4 @@
-const CACHE_NAME = "plot-to-port-v14";
+const CACHE_NAME = "plot-to-port-v15";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,9 @@ const CORE_ASSETS = [
   "./js/content_en.js",
   "./js/content_fr.js",
   "./js/content_es.js",
+  "./js/cases_en.js",
+  "./js/cases_fr.js",
+  "./js/cases_es.js",
   "./js/views_part1.js",
   "./js/views_part2.js",
   "./js/views_part3.js",

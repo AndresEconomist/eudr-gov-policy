@@ -1,5 +1,5 @@
 import { commLabel, getContent, getLang } from "./i18n.js";
-import { esc } from "./utils.js";
+import { esc, renderCaseDossierCard } from "./utils.js";
 
 const PLAN_STORAGE_KEY = "eudr_plot_to_port_plan_v1";
 
@@ -28,10 +28,11 @@ function needsCountryReview(title) {
 
 export function renderPart2(mount, themeParam = "T1") {
   const lang = getLang();
-  const { ACTORS, COMMODITIES, EIGHT_LESSONS, INTERVENTION_FINANCING, INTERVENTIONS, THEMES } = getContent(lang);
+  const { ACTORS, CASE_DOSSIERS, COMMODITIES, EIGHT_LESSONS, INTERVENTION_FINANCING, INTERVENTIONS, THEMES } = getContent(lang);
   let activeThemeId = THEMES.some((t) => t.id === themeParam) ? themeParam : "T1";
   let actorFilter = "all";
   let commFilter = "All";
+  let answeredChecks = {};
 
   const L = lang === "fr" ? {
     kicker: "Partie 2 · De la parcelle au port",
@@ -94,6 +95,44 @@ export function renderPart2(mount, themeParam = "T1") {
     const relatedLessons = EIGHT_LESSONS.filter((l) => l.themes.includes(th.id));
     const proposalIds = getProposalIds();
     const activeActorLabel = (ACTORS.find((a) => a.id === actorFilter) || ACTORS[0]).label;
+    const themeDossiers = (CASE_DOSSIERS || []).filter((c) => c.theme === th.id);
+    const journeyLabel = lang === "fr" ? "Chaîne de valeur : de la parcelle au port" : lang === "es" ? "Cadena de valor: de la parcela al puerto" : "From Plot to Port: Six-Step Evidence Chain";
+    const journeySub = lang === "fr" ? "Cliquez sur une étape pour inspecter les preuves et dossiers pays." : lang === "es" ? "Pulse cualquier paso para ver pruebas y expedientes de países." : "Click any step to jump to what buyers must prove and how peer countries solved it.";
+    const checkHead = lang === "fr" ? "Mise en situation ministérielle" : lang === "es" ? "Decisión ministerial rápida" : "Apply It: Quick Cabinet Decision Check";
+    const dossiersTitle = lang === "fr" ? "Dossiers pays détaillés et sources primaires (cliquez pour développer)" : lang === "es" ? "Expedientes detallados de países y fuentes primarias (pulse para desplegar)" : "In-Depth Country Case Dossiers & Primary Sources (click any card to expand)";
+
+    const journeySvg = `
+      <div class="journey-svg-card">
+        <div class="journey-svg-head">
+          <span class="journey-svg-title">${esc(journeyLabel)}</span>
+          <span class="journey-svg-sub">${esc(journeySub)}</span>
+        </div>
+        <div class="journey-svg-wrap">
+          <svg viewBox="0 0 960 92" role="img" aria-label="${esc(journeyLabel)}">
+            ${THEMES.map((t, idx) => {
+              const x = 8 + idx * 158;
+              const isAct = t.id === th.id;
+              const fill = isAct ? t.color : "#FAF9F6";
+              const stroke = t.color;
+              const txtCol = isAct ? "#FFFFFF" : "#1C252C";
+              const subCol = isAct ? "rgba(255,255,255,0.88)" : "#4A5966";
+              const arrow = idx < THEMES.length - 1
+                ? `<line x1="${x + 144}" y1="44" x2="${x + 156}" y2="44" stroke="#94A3B8" stroke-width="2" /><polygon points="${x + 158},44 ${x + 152},40 ${x + 152},48" fill="#94A3B8" />`
+                : "";
+              const shortName = t.name.length > 18 ? t.name.slice(0, 17) + "…" : t.name;
+              return `
+                <g class="journey-node" data-theme="${t.id}">
+                  <rect x="${x}" y="12" width="142" height="64" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isAct ? 2.5 : 1.5}" />
+                  <text x="${x + 12}" y="33" font-size="11" font-weight="700" fill="${subCol}">${esc(L.thWord.toUpperCase())} ${t.num}</text>
+                  <text x="${x + 12}" y="55" font-size="13" font-weight="700" fill="${txtCol}">${esc(shortName)}</text>
+                </g>
+                ${arrow}
+              `;
+            }).join("")}
+          </svg>
+        </div>
+      </div>
+    `;
 
     mount.innerHTML = `
       <div class="container page-wrap">
@@ -102,6 +141,8 @@ export function renderPart2(mount, themeParam = "T1") {
           <h1>${esc(L.h1)}</h1>
           <p>${esc(L.sub)}</p>
         </div>
+
+        ${journeySvg}
 
         <div class="theme-pills" role="tablist" aria-label="Six EUDR Readiness Themes">
           ${THEMES.map((t) => {
@@ -187,42 +228,40 @@ export function renderPart2(mount, themeParam = "T1") {
 
         <details class="theme-sec" open>
           <summary>
-            <span>${esc(L.paired)}</span>
-            <span class="badge badge-teal">${th.casesWorked.length} · ${th.casesStruggled.length}</span>
+            <span>${esc(dossiersTitle)}</span>
+            <span class="badge badge-teal">${themeDossiers.length}</span>
           </summary>
-          <div class="sec-body grid-2">
-            <div>
-              <h4 style="margin:0 0 10px; color:var(--ok-pine);">${esc(L.worked)}</h4>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                ${th.casesWorked.map((c) => `
-                  <div style="border:1px solid var(--border); border-left:4px solid var(--ok-pine); border-radius:8px; padding:10px 12px;">
-                    <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
-                      <strong>${esc(c.title)}</strong>
-                      ${needsCountryReview(c.title) ? `<span class="badge badge-muted" style="font-size:0.68rem;">Subject to country-team review</span>` : ""}
-                    </div>
-                    <p style="margin:4px 0; font-size:0.89rem;">${esc(c.detail)}</p>
-                    <div style="font-size:0.77rem; color:var(--ink-muted);">Source: ${esc(c.source)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-            <div>
-              <h4 style="margin:0 0 10px; color:var(--warn-terra);">${esc(L.struggled)}</h4>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                ${th.casesStruggled.map((c) => `
-                  <div style="border:1px solid var(--border); border-left:4px solid var(--warn-terra); border-radius:8px; padding:10px 12px; background:#FFFCFA;">
-                    <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
-                      <strong>${esc(c.title)}</strong>
-                      ${needsCountryReview(c.title) ? `<span class="badge badge-muted" style="font-size:0.68rem;">Subject to country-team review</span>` : ""}
-                    </div>
-                    <p style="margin:4px 0; font-size:0.89rem;">${esc(c.mechanism)}</p>
-                    <div style="font-size:0.8rem; color:var(--warn-terra); font-weight:600;">Warning sign: ${esc(c.warning)}</div>
-                  </div>
-                `).join("")}
-              </div>
+          <div class="sec-body">
+            <div class="grid-2" style="gap:14px;">
+              ${themeDossiers.map((c, idx) => renderCaseDossierCard(c, lang, idx === 0)).join("")}
             </div>
           </div>
         </details>
+
+        ${th.quickCheck ? `
+          <div class="card" style="margin-bottom:18px; border-left:5px solid ${th.color};">
+            <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:${th.color}; margin-bottom:6px;">
+              ${esc(checkHead)}
+            </div>
+            <p style="margin:0 0 12px; font-weight:600; font-size:0.96rem;">${esc(th.quickCheck.prompt)}</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${th.quickCheck.options.map((opt, idx) => {
+                const picked = answeredChecks[th.id] === idx;
+                const cls = answeredChecks[th.id] === undefined ? "" : (opt.correct ? "correct" : (picked ? "wrong" : ""));
+                return `
+                  <button type="button" class="check-opt ${cls}" data-tcheck="${idx}">
+                    ${esc(opt.label)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${answeredChecks[th.id] !== undefined ? `
+              <div class="callout ${th.quickCheck.options[answeredChecks[th.id]].correct ? "" : "callout-warn"}" style="margin-top:12px;">
+                ${esc(th.quickCheck.options[answeredChecks[th.id]].feedback)}
+              </div>
+            ` : ""}
+          </div>
+        ` : ""}
 
         <details class="theme-sec">
           <summary>
@@ -312,6 +351,12 @@ export function renderPart2(mount, themeParam = "T1") {
     mount.querySelectorAll(".prop-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
         toggleProposalId(btn.getAttribute("data-pid"));
+        draw();
+      });
+    });
+    mount.querySelectorAll("[data-tcheck]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        answeredChecks[th.id] = Number(btn.getAttribute("data-tcheck"));
         draw();
       });
     });

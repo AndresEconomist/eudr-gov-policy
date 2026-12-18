@@ -1,5 +1,5 @@
 import { getContent, getLang, t } from "./i18n.js";
-import { esc, fetchJSON } from "./utils.js";
+import { esc, fetchJSON, renderCaseDossierCard } from "./utils.js";
 
 // ---------------------------------------------------------------------------
 // THE EIGHT LESSONS
@@ -62,43 +62,48 @@ export function renderLessons(mount) {
 // ---------------------------------------------------------------------------
 export async function renderCasesAndSources(mount) {
   const lang = getLang();
-  const { THEMES, UNIT_COSTS_BENCHMARKS } = getContent(lang);
+  const { CASE_DOSSIERS, THEMES, UNIT_COSTS_BENCHMARKS } = getContent(lang);
   const links = await fetchJSON("data/official_links.json");
   let query = "";
   let themeFilter = "All";
+  let outcomeFilter = "All";
+  let levelFilter = "All";
 
   const C = lang === "fr" ? {
-    kicker: "Preuves et textes officiels", title: "Sources officielles du RDUE, bibliothèque de cas et coûts",
-    sub: "Liens directs vers les textes juridiques de l’UE, les orientations de la Commission, le système d’information et les répertoires CCI, associés aux cas documentés.",
-    s1: "1. Instruments juridiques officiels et portails de l’UE", s2: "2. Repères de coûts unitaires et financements", s3: "3. Bibliothèque de cas",
-    portalsH: "Portails officiels de la Commission européenne et du CCI", searchLbl: "Rechercher :", thLbl: "Thème :", allTh: "Les 6 thèmes"
+    kicker: "Preuves et textes officiels", title: "Sources officielles du RDUE, dossiers pays et coûts",
+    sub: "Liens directs vers les textes juridiques de l’UE, les orientations de la Commission et 24 dossiers pays documentés à partir des études primaires.",
+    s1: "1. Instruments juridiques officiels et portails de l’UE", s2: "2. Repères de coûts unitaires et financements", s3: "3. Bibliothèque de dossiers pays",
+    portalsH: "Portails officiels de la Commission européenne et du CCI", searchLbl: "Rechercher :", thLbl: "Thème :", allTh: "Les 6 thèmes",
+    outLbl: "Résultat :", allOut: "Tous", workedOut: "Ce qui a fonctionné", cautOut: "Prudence / Mixte",
+    lvlLbl: "Niveau de preuve :", allLvl: "Tous",
+    evLegend: "<strong>Échelle de preuve :</strong> <b>Level A</b> = évaluations d’impact / RCT / économétrie · <b>Level B</b> = rapports ICR Banque mondiale / FAO / OMC / UE · <b>Level C</b> = rapports officiels d’agences · <b>Level D</b> = analyses ONG / filières"
   } : lang === "es" ? {
-    kicker: "Evidencia y derecho primario", title: "Fuentes oficiales del EUDR, casos y costes documentados",
-    sub: "Enlaces directos a los textos legales vinculantes de la UE, orientaciones de la Comisión, Sistema de Información y repositorios ITC.",
-    s1: "1. Instrumentos jurídicos oficiales y portales de la UE", s2: "2. Referencias de costes unitarios y financiación", s3: "3. Biblioteca de casos",
-    portalsH: "Portales oficiales de la Comisión Europea y del ITC", searchLbl: "Buscar:", thLbl: "Tema:", allTh: "Los 6 temas"
+    kicker: "Evidencia y derecho primario", title: "Fuentes oficiales del EUDR, expedientes de países y costes",
+    sub: "Enlaces directos a los textos legales vinculantes de la UE, orientaciones de la Comisión y 24 expedientes de países respaldados por fuentes primarias.",
+    s1: "1. Instrumentos jurídicos oficiales y portales de la UE", s2: "2. Referencias de costes unitarios y financiación", s3: "3. Biblioteca de expedientes de países",
+    portalsH: "Portales oficiales de la Comisión Europea y del ITC", searchLbl: "Buscar:", thLbl: "Tema:", allTh: "Los 6 temas",
+    outLbl: "Resultado:", allOut: "Todos", workedOut: "Qué funcionó", cautOut: "Cautela / Mixto",
+    lvlLbl: "Nivel de evidencia:", allLvl: "Todos",
+    evLegend: "<strong>Escala de evidencia:</strong> <b>Level A</b> = evaluaciones de impacto / ECA / econometría · <b>Level B</b> = informes ICR Banco Mundial / FAO / OMC / UE · <b>Level C</b> = informes oficiales de agencias · <b>Level D</b> = análisis ONG / sector"
   } : {
-    kicker: "Evidence & Primary Law", title: "Official EUDR Sources, Case Library & Documented Costs",
-    sub: "Direct links to binding EU legal texts, Commission guidance, the EUDR Information System, and ITC repositories—paired with our vetted country case library.",
-    s1: "1. Official EU Legal Instruments & Portals", s2: "2. Documented Unit Costs & Financing Benchmarks", s3: "3. Searchable Case Library",
-    portalsH: "Official Commission & ITC Implementation Portals", searchLbl: "Search:", thLbl: "Theme:", allTh: "All 6 themes"
+    kicker: "Evidence & Primary Law", title: "Official EUDR Sources, Country Case Dossiers & Documented Costs",
+    sub: "Direct links to binding EU legal texts, Commission guidance, and 24 in-depth country case dossiers backed by primary studies, World Bank ICRs, and official evaluations.",
+    s1: "1. Official EU Legal Instruments & Portals", s2: "2. Documented Unit Costs & Financing Benchmarks", s3: "3. Searchable Country Case Dossiers",
+    portalsH: "Official Commission & ITC Implementation Portals", searchLbl: "Search:", thLbl: "Theme:", allTh: "All 6 themes",
+    outLbl: "Outcome:", allOut: "All outcomes", workedOut: "What worked", cautOut: "Cautionary / Mixed",
+    lvlLbl: "Evidence tier:", allLvl: "All levels",
+    evLegend: "<strong>Evidence Scale:</strong> <b>Level A</b> = impact evaluations, RCTs &amp; peer-reviewed econometrics · <b>Level B</b> = World Bank ICRs, FAO/WTO/EU evaluations · <b>Level C</b> = official government/agency reports · <b>Level D</b> = civil-society / industry assessments"
   };
 
-  const allCases = [];
-  for (const th of THEMES) {
-    for (const cw of th.casesWorked) {
-      allCases.push({ themeId: th.id, themeName: th.name, color: th.color, type: "Worked", title: cw.title, body: cw.detail, note: `Source: ${cw.source}` });
-    }
-    for (const cs of th.casesStruggled) {
-      allCases.push({ themeId: th.id, themeName: th.name, color: th.color, type: "Struggled", title: cs.title, body: cs.mechanism, note: `Warning sign: ${cs.warning}` });
-    }
-  }
+  const dossiers = CASE_DOSSIERS || [];
 
   function draw() {
-    const filtered = allCases.filter((c) => {
-      const thOk = themeFilter === "All" || c.themeId === themeFilter;
-      const qOk = !query || `${c.title} ${c.body} ${c.note}`.toLowerCase().includes(query.toLowerCase());
-      return thOk && qOk;
+    const filtered = dossiers.filter((c) => {
+      const thOk = themeFilter === "All" || c.theme === themeFilter;
+      const outOk = outcomeFilter === "All" || c.outcome === outcomeFilter;
+      const lvlOk = levelFilter === "All" || c.evidenceLevel === levelFilter;
+      const qOk = !query || `${c.country} ${c.title} ${c.takeaway} ${c.challenge} ${c.results} ${c.warning}`.toLowerCase().includes(query.toLowerCase());
+      return thOk && outOk && lvlOk && qOk;
     });
 
     mount.innerHTML = `
@@ -160,9 +165,10 @@ export async function renderCasesAndSources(mount) {
           </div>
         </div>
 
-        <h2 style="margin:0 0 12px; font-size:1.25rem;">${esc(C.s3)} (${filtered.length})</h2>
+        <h2 style="margin:0 0 12px; font-size:1.25rem;">${esc(C.s3)} (${filtered.length} / ${dossiers.length})</h2>
+        <div class="evidence-legend">${C.evLegend}</div>
         <div class="control-bar">
-          <div class="control-group" style="flex:1; min-width:220px;">
+          <div class="control-group" style="flex:1; min-width:200px;">
             <label for="case-search">${esc(C.searchLbl)}</label>
             <input type="search" id="case-search" value="${esc(query)}" placeholder="Uruguay, Gabon, Ghana, Rwanda, ePhyto..." style="width:100%;" />
           </div>
@@ -173,26 +179,36 @@ export async function renderCasesAndSources(mount) {
               ${THEMES.map((t) => `<option value="${t.id}" ${themeFilter === t.id ? "selected" : ""}>${t.num}. ${esc(t.name)}</option>`).join("")}
             </select>
           </div>
+          <div class="control-group">
+            <label for="case-outcome">${esc(C.outLbl)}</label>
+            <select id="case-outcome">
+              <option value="All" ${outcomeFilter === "All" ? "selected" : ""}>${esc(C.allOut)}</option>
+              <option value="worked" ${outcomeFilter === "worked" ? "selected" : ""}>${esc(C.workedOut)}</option>
+              <option value="cautionary" ${outcomeFilter === "cautionary" ? "selected" : ""}>${esc(C.cautOut)}</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="case-level">${esc(C.lvlLbl)}</label>
+            <select id="case-level">
+              <option value="All" ${levelFilter === "All" ? "selected" : ""}>${esc(C.allLvl)}</option>
+              <option value="Level A" ${levelFilter === "Level A" ? "selected" : ""}>Level A</option>
+              <option value="Level B" ${levelFilter === "Level B" ? "selected" : ""}>Level B</option>
+              <option value="Level C" ${levelFilter === "Level C" ? "selected" : ""}>Level C</option>
+              <option value="Level D" ${levelFilter === "Level D" ? "selected" : ""}>Level D</option>
+            </select>
+          </div>
         </div>
 
-        <div class="grid-2">
-          ${filtered.map((c) => `
-            <div class="card" style="border-left:4px solid ${c.type === "Worked" ? "var(--ok-pine)" : "var(--warn-terra)"}; padding:16px;">
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;">
-                <span style="font-size:0.78rem; font-weight:700; color:${c.color};">Theme: ${esc(c.themeName)}</span>
-                <span class="badge ${c.type === "Worked" ? "badge-low" : "badge-standard"}">${c.type}</span>
-              </div>
-              <strong style="font-size:0.98rem;">${esc(c.title)}</strong>
-              <p style="margin:6px 0; font-size:0.88rem;">${esc(c.body)}</p>
-              <div style="font-size:0.8rem; color:var(--ink-muted);">${esc(c.note)}</div>
-            </div>
-          `).join("")}
+        <div class="grid-2" style="gap:14px;">
+          ${filtered.map((c) => renderCaseDossierCard(c, lang, false)).join("")}
         </div>
       </div>
     `;
 
     mount.querySelector("#case-search").addEventListener("input", (e) => { query = e.target.value; draw(); });
     mount.querySelector("#case-theme").addEventListener("change", (e) => { themeFilter = e.target.value; draw(); });
+    mount.querySelector("#case-outcome").addEventListener("change", (e) => { outcomeFilter = e.target.value; draw(); });
+    mount.querySelector("#case-level").addEventListener("change", (e) => { levelFilter = e.target.value; draw(); });
   }
 
   draw();

@@ -1133,6 +1133,169 @@ details.theme-sec[open] summary { border-bottom: 1px solid var(--border); }
   border-top: 1px solid var(--border);
 }
 
+/* ==========================================================================
+   Expandable Country Case Dossiers & Part 2 Journey SVG (E-Learning Upgrade)
+   ========================================================================== */
+.journey-svg-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px 12px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+.journey-svg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.journey-svg-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.journey-svg-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.journey-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.journey-node { cursor: pointer; transition: opacity 0.14s; }
+.journey-node:hover { opacity: 0.88; }
+
+.case-dossier {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.case-dossier.dossier-worked { border-left-color: var(--ok-pine); }
+.case-dossier.dossier-cautionary { border-left-color: var(--warn-terra); background: #FFFDFA; }
+.case-dossier[open] { box-shadow: 0 10px 24px rgba(28, 37, 44, 0.07); }
+
+.dossier-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+}
+.dossier-summary::-webkit-details-marker { display: none; }
+.dossier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.dossier-country {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+.dossier-badges { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.dossier-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.dossier-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin: 2px 0 8px;
+}
+.dossier-takeaway {
+  margin: 0 0 8px;
+  font-size: 0.89rem;
+  color: var(--ink);
+  line-height: 1.48;
+}
+.dossier-toggle-hint {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.case-dossier[open] .dossier-toggle-hint { opacity: 0.65; }
+
+.dossier-body {
+  border-top: 1px solid var(--border);
+  padding: 14px 16px 16px;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 0.88rem;
+  line-height: 1.52;
+}
+.dossier-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dossier-subbox {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.dossier-subbox p { margin: 4px 0 0; font-size: 0.85rem; }
+.dossier-subhead {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.dossier-warning {
+  background: var(--warn-soft);
+  border: 1px solid rgba(184, 74, 39, 0.22);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: #6B2A14;
+}
+.dossier-sources {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.dossier-sources ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.81rem;
+}
+.evidence-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+@media (max-width: 720px) {
+  .dossier-split { grid-template-columns: 1fr; }
+}
+
 /* Meet the Team Page */
 .team-funding-banner {
   background: var(--accent-soft);

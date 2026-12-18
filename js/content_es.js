@@ -158,9 +158,16 @@ export const THEMES_ES = [
       { title: "Guyana y Brasil tras 2019", mechanism: "La deforestación repuntó en cuanto terminaron los pagos externos o se debilitó el control sobre el terreno.", warning: "Depender únicamente de subvenciones temporales externas para costear la vigilancia." }
     ],
     costs: [
-      { item: "Sistema nacional de vigilancia forestal (coste anual)", range: "1,0 M€ – 3,5 M€ / año", source: "Revisión de vigilancia forestal (ajustar por país)" },
-      { item: "Mapeo rural sistemático por zonas", range: "5 USD – 25 USD / parcela", source: "Informes Banco Mundial Ruanda / Etiopía / Uganda" }
+      { item: "Sistema nacional de vigilancia forestal (coste anual)", range: "1,0 M€ – 3,5 M€ / año", source: "ICR Banco Mundial Ghana FIP (2024) y referencias FAO" },
+      { item: "Mapeo rural sistemático por zonas", range: "5 USD – 25 USD / parcela", source: "Ali et al. (2014); Deininger et al. (2008); ICR Banco Mundial Uganda" }
     ],
+    quickCheck: {
+      prompt: "Decisión ministerial: su Ministerio de Agricultura propone lanzar un portal gratuito donde los agricultores dibujen sus propias parcelas —sin presupuesto de verificación en campo— para alcanzar 1 millón de registros en 6 meses. ¿Lo aprueba?",
+      options: [
+        { label: "Aprobar — llegar rápido a 1 millón de parcelas autodeclaradas tranquilizará a los compradores de la UE.", correct: false, feedback: "Consecuencia: el CAR de Brasil alcanzó 7,65 M de parcelas pero, con solo ~3,3 % validadas, los solapamientos sobre áreas protegidas dejaron al 18–22 % de la soja hacia la UE expuesta a tala ilegal (Rajão et al., 2020, Science). Los compradores europeos rechazan autodeclaraciones sin validar." },
+        { label: "Exigir bloqueos automáticos de solapamientos y un plan de validación financiado antes del lanzamiento.", correct: true, feedback: "Correcto. Registrar sin validar genera una falsa sensación de seguridad. Combine mapeo aéreo por zonas (5–25 USD/parcela) con control de solapamientos y validación en campo." }
+      ]
+    },
     questionsMinistry: [
       "¿Contamos con un mapa forestal oficial de 2020 verificado en campo y un mecanismo para resolver discrepancias con mapas de la UE?",
       "¿Se comprueban nuestros registros de parcelas y concesiones contra solapamientos en lugar de ser solo autodeclarados?"
@@ -204,10 +211,17 @@ export const THEMES_ES = [
       { title: "Desplazamiento hacia el mercado informal", mechanism: "Endurecer la exportación sin premiar la oferta legal en el mercado interno empuja a las pymes a la informalidad.", warning: "Caída del volumen formal mientras el mercado local informal sigue creciendo." }
     ],
     costs: [
-      { item: "Mapeo de leyes nacionales frente a los 8 ámbitos UE", range: "100 kUSD – 250 kUSD (asistencia técnica)", source: "Referencias FAO-UE FLEGT / ONU-REDD" },
-      { item: "Registro digital de pequeños agricultores", range: "22 USD / agricultor (frente a 225–300 USD en papel)", source: "Banco Mundial AgriBook / CGAP" },
+      { item: "Mapeo de leyes nacionales frente a los 8 ámbitos UE", range: "100 kUSD – 250 kUSD (asistencia técnica)", source: "Evaluación FAO–UE FLEGT Fase III (2021)" },
+      { item: "Registro digital de pequeños agricultores", range: "22 USD / agricultor (frente a 225–300 USD en papel)", source: "Banco Mundial AgriBook / CGAP (2014–2018)" },
       { item: "Difusión legal y de cumplimiento en aldeas", range: "~300 € (~325 USD) / aldea", source: "Estudio Universidad de Lund (2023)" }
     ],
+    quickCheck: {
+      prompt: "Decisión ministerial: su Ministerio de Bosques endurece auditorías en grandes concesiones pero deja los pequeños permisos de tala poco controlados para evitar fricciones locales. ¿Cuál es el mayor riesgo?",
+      options: [
+        { label: "Riesgo bajo — los compradores europeos solo auditan grandes concesiones industriales.", correct: false, feedback: "Consecuencia: en Liberia, 63 permisos privados (PUP) sin reglamento cubrieron el 23 % del país (~30 % de los bosques) en dos años hasta que una moratoria presidencial los frenó (SIIB, 2012). Los permisos menores se convierten en vía de blanqueo que daña a todo el sector." },
+        { label: "Riesgo alto — el volumen se desplaza hacia permisos menores sin control y daña la credibilidad nacional.", correct: true, feedback: "Correcto. Cierre las brechas de pequeños permisos al mismo tiempo y apoye a los pequeños aserraderos formales con registro sencillo y compra pública legal." }
+      ]
+    },
     questionsMinistry: [
       "¿Hemos subido nuestras leyes de los ocho ámbitos jurídicos al Repositorio EUDR de la UE/ITC?",
       "¿Crean los pequeños permisos una brecha que debilite la credibilidad de nuestras exportaciones?"
@@ -251,10 +265,17 @@ export const THEMES_ES = [
       { title: "Plantas subvencionadas sin suministro (Japón y Corea)", mechanism: "Instalaciones subvencionadas incumplieron metas al no asegurar suministro continuo de trozas.", warning: "Construir maquinaria antes de asegurar contratos de materia prima legal." }
     ],
     costs: [
-      { item: "Plataforma nacional de trazabilidad", range: "~6 MUSD de inversión inicial (Uruguay) + presupuesto anual propio", source: "Banco Mundial / Revisión de trazabilidad" },
+      { item: "Plataforma nacional de trazabilidad", range: "~6 MUSD de inversión inicial (Uruguay) + presupuesto anual propio", source: "Banco Mundial ICR1535 (2011); Banco Mundial P181430 (2024)" },
       { item: "Plataforma pública compartida frente a sistemas aislados", range: "Hasta 3× más barata por empresa en una plataforma nacional", source: "Análisis sectorial IDH (2025–2026)" },
-      { item: "Centro regional compartido de transformación de madera", range: "~3,7 MUSD total (~70 % aporte público en 3 años, Corea)", source: "Modelos de plantas compartidas (2026)" }
+      { item: "Centro regional compartido de transformación de madera", range: "~3,76 MUSD total (~70 % aporte público en 3 años, Corea)", source: "Korea Forest Service (2024–2025)" }
     ],
+    quickCheck: {
+      prompt: "Decisión ministerial: un donante ofrece 5 MUSD para construir una plataforma digital de trazabilidad maderera, pero Hacienda no asigna ningún presupuesto nacional para personal ni internet de campo a partir del Año 3. ¿Qué ocurrirá?",
+      options: [
+        { label: "Seguir adelante — una vez creado el software, el coste de mantenerlo es mínimo.", correct: false, feedback: "Consecuencia: los puestos de campo quedan desconectados (como SIGIF 2 en Camerún o plataformas regionales tras las donaciones), erosionando la confianza europea y desperdiciando la inversión inicial." },
+        { label: "Reservar desde el Año 1 tasas forestales o una contribución exportadora para financiar personal y mantenimiento.", correct: true, feedback: "Correcto. Uruguay (SNIG) y Ghana (tasas de la Forestry Commission) sostuvieron sus sistemas porque aseguraron financiación nacional desde el principio." }
+      ]
+    },
     questionsMinistry: [
       "¿Se cruzan automáticamente nuestras bases de cosecha, transporte, planta y exportación?",
       "¿Existe una fuente estable de ingresos nacionales (como tasas retenidas) para mantener operativo el sistema?"
@@ -297,9 +318,16 @@ export const THEMES_ES = [
       { title: "Conexión digital sin documentos completos (SACU)", mechanism: "Los enlaces electrónicos no agilizaron el despacho cuando seguían faltando documentos de los operadores.", warning: "Esperar que el software resuelva documentación incompleta en origen." }
     ],
     costs: [
-      { item: "Conexión a hubs globales (ePhyto / eCITES)", range: "100 kUSD – 500 kUSD (muy inferior a enlaces bilaterales a medida)", source: "Sistemas aduaneros y legalidad (2026)" },
+      { item: "Conexión a hubs globales (ePhyto GeNS / eCITES@ASYCUDA)", range: "113 kUSD despliegue + 40 kUSD/año (eCITES) — muy inferior a enlaces a medida", source: "CITES/UNCTAD (2020); STDF/PG/504 (2023)" },
       { item: "Implantación informática inicial DDD (por importador UE)", range: "5 000 € (pyme) – 90 000 € (gran empresa)", source: "Comisión Europea SWD(2021) 326" }
     ],
+    quickCheck: {
+      prompt: "Decisión ministerial: un proveedor propone construir por 2,5 MUSD un enlace informático bilateral a medida solo para enviar certificados fitosanitarios y CITES a dos puertos europeos. ¿Cuál es la mejor inversión?",
+      options: [
+        { label: "Construir el enlace bilateral a medida de 2,5 MUSD para esos dos puertos.", correct: false, feedback: "Consecuencia: la evaluación de STDF (2023) comprobó que los países que crearon interfaces propias gastaron a menudo más que todo el presupuesto global del Hub ePhyto (1,73 MUSD), quedando desconectados de otros socios." },
+        { label: "Conectarse al Hub global IPPC ePhyto (GeNS) y al módulo abierto eCITES@ASYCUDA.", correct: true, feedback: "Correcto. Los hubs abiertos enlazan con TRACES en la UE y redujeron un 67,5 % los plazos CITES en Sri Lanka por ~113 kUSD de despliegue." }
+      ]
+    },
     questionsMinistry: [
       "¿Intercambia ya nuestra ventanilla única aduanera números de permiso con los ministerios de Bosques y Agricultura?",
       "¿Tenemos un acuerdo bilateral de verificación de origen con el vecino cuya madera o cacao pasa por nuestros puertos?"
@@ -355,8 +383,15 @@ export const THEMES_ES = [
     costs: [
       { item: "Preparación de certificación forestal FSC", range: "~2,01 USD / hectárea (evaluación inicial)", source: "WWF / SFM (2015–2019)" },
       { item: "Auditorías anuales y mantenimiento FSC", range: "2,64 – 4,16 USD / ha / año (~3,71 USD / m³)", source: "WWF / The Borneo Initiative" },
-      { item: "Certificación grupal de pequeños productores", range: "240 – 290 USD / agricultor (referencia grupal)", source: "Journal of Oil Palm Research (2021)" }
+      { item: "Certificación grupal de pequeños productores", range: "240 – 290 USD / agricultor (referencia grupal)", source: "Senawi et al. / MPOB, Journal of Oil Palm Research (2020–2021)" }
     ],
+    quickCheck: {
+      prompt: "Decisión ministerial: los exportadores piden al Ministerio presionar en Bruselas para que los certificados FSC o Rainforest Alliance eximan automáticamente a los envíos del mapeo GPS. ¿Cómo debe responder?",
+      options: [
+        { label: "Aceptar — la certificación independiente actúa como «vía verde» legal bajo el EUDR.", correct: false, feedback: "Consecuencia: según las Orientaciones CE C(2026) 3896 (cap. 10), la certificación NUNCA sustituye la geolocalización de parcelas, la legalidad ni la DDD del operador; solo respalda la evaluación y mitigación del riesgo." },
+        { label: "Aclarar que la certificación ayuda a demostrar bajo riesgo, pero el GPS y la legalidad siguen siendo obligatorios.", correct: true, feedback: "Correcto. Cofinancie la certificación grupal para ayudar a las pymes ante los compradores, mientras construye el mapa 2020 y la geolocalización." }
+      ]
+    },
     questionsMinistry: [
       "¿Quién se encarga de investigar y responder públicamente en pocos días a una preocupación fundada en la UE?",
       "¿Estamos reuniendo datos forestales verificados para dialogar con la Comisión sobre nuestro nivel de riesgo?"
@@ -400,9 +435,16 @@ export const THEMES_ES = [
     ],
     costs: [
       { item: "Componente nacional de vigilancia forestal (Banco Mundial)", range: "1,54 MUSD (Etiopía) – 2,49 MUSD (RDC)", source: "Documentos de proyectos Banco Mundial (2015–2025)" },
-      { item: "Subvenciones escalonadas y garantías de crédito para pymes", range: "Según tamaño (50 %–70 % ayuda + préstamo bancario y garantía)", source: "Ghana / Chile FOGAPE / Túnez FAMEX" },
-      { item: "Presupuesto nacional permanente de funcionamiento", range: "50 % de tasas forestales (Ghana) o contribución por tonelada (Malasia)", source: "Chatham House / FAO" }
+      { item: "Subvenciones escalonadas y garantías de crédito para pymes", range: "50/50 (hasta 71 kUSD) + garantía bancaria media del 65 %", source: "Cadot et al. (2011); Cowan et al. (2015)" },
+      { item: "Presupuesto nacional permanente de funcionamiento", range: "Tasas forestales (Ghana FC) o tasa de 16 MYR/t (Malasia MPOB)", source: "Nota Forestal Banco Mundial Ghana (2023); WEF (2026)" }
     ],
+    quickCheck: {
+      prompt: "Decisión ministerial: una comunidad económica regional propone esperar 4 años para negociar un tratado armonizado de trazabilidad entre 15 países antes de arreglar los controles de origen con su principal vecino de tránsito. ¿Qué aconseja la evidencia?",
+      options: [
+        { label: "Esperar el tratado de 15 países para que todas las fronteras usen el mismo software desde el primer día.", correct: false, feedback: "Consecuencia: la norma regional de madera ASEAN de 2020 seguía sin reconocimiento mutuo años después y las salas de la OTCA divergieron al terminar las donaciones (BNDES, 2024). Esperar hace perder el plazo de diciembre de 2026." },
+        { label: "Lanzar primero un piloto bilateral práctico con su vecino de tránsito, conectado a hubs globales.", correct: true, feedback: "Correcto. La SACU triunfó conectando aduanas de dos en dos (empezando por Sudáfrica–Esuatini) antes de escalar a toda la región." }
+      ]
+    },
     questionsMinistry: [
       "¿Se sientan Hacienda y Aduanas a la misma mesa que Bosques y Agricultura?",
       "Si la financiación externa se detuviera mañana, ¿qué partes de nuestro sistema seguirían operando?"
@@ -677,12 +719,13 @@ export const INTERVENTION_FINANCING_ES = {
 };
 
 export const UNIT_COSTS_BENCHMARKS_ES = [
-  { layer: "Cartografía de tierras", scope: "Mapeo rural por zonas (Ruanda / Uganda)", range: "5–10 USD (Ruanda) a 25 USD/parcela (Uganda)", drivers: "Imagen aérea por zonas frente a 842 USD/parcela de forma aislada", financing: "Préstamo BM / Proyecto de tierras", source: "Banco Mundial y Uganda CEDP ICR (2024–2025)" },
+  { layer: "Cartografía de tierras", scope: "Mapeo rural por zonas (Ruanda / Etiopía / Uganda)", range: "5–6 USD (Ruanda/Etiopía) a 25 USD/parcela (Uganda)", drivers: "Imagen aérea por zonas frente a 842 USD/parcela de forma aislada", financing: "Préstamo BM / Proyecto de tierras", source: "Ali, Deininger & Goldstein (2014, JDE); ICR Banco Mundial Uganda" },
   { layer: "GPS pequeños agricultores", scope: "Contornos de parcela y perfilado (Indonesia)", range: "~12 € (~13 USD) / agricultor (5,50–13,50 USD/parcela)", drivers: "Agrupación cooperativa y captura GPS móvil", financing: "Donación / Cofinanciación sectorial", source: "Universidad de Lund (2023) / CSIS–TREEO (2026)" },
-  { layer: "Registro de agricultores", scope: "Identificación digital de productores (Zambia / Global)", range: "22 USD / agricultor (frente a 225–300 USD en papel)", drivers: "Registros móviles frente a formularios en papel", financing: "Banco Mundial / Asistencia técnica", source: "Banco Mundial AgriBook / CGAP" },
+  { layer: "Registro de agricultores", scope: "Identificación digital de productores (Zambia / Global)", range: "22 USD / agricultor (frente a 225–300 USD en papel)", drivers: "Registros móviles frente a formularios en papel", financing: "Banco Mundial / Asistencia técnica", source: "Banco Mundial AgriBook / CGAP (2014–2018)" },
   { layer: "Vigilancia forestal", scope: "Herramientas nacionales/regionales de seguimiento (Etiopía, RDC)", range: "1,54 MUSD (Etiopía) – 2,49 MUSD (RDC)", drivers: "Verificación en campo y enlace alerta–inspección; 100–200 kUSD por plan", financing: "Banco Mundial BioCF / FAO", source: "Documentos Banco Mundial y FAO (2015–2025)" },
-  { layer: "Trazabilidad nacional", scope: "Plataforma pública de cadena de custodia (Uruguay / Ghana)", range: "~6 MUSD inversión inicial; hasta 3× más barata que sistemas separados", drivers: "Cruces automáticos y conexión de campo; Ghana cubre el funcionamiento con 50 % de tasas retenidas", financing: "Préstamo BM (inversión) + Tasas (funcionamiento)", source: "Banco Mundial / Chatham House / IDH" },
-  { layer: "Transformación compartida", scope: "Centro regional cofinanciado de secado y acabado (Corea)", range: "~3,7 MUSD total (~70 % aporte público en 3 años)", drivers: "50 % Estado + 20 % local + 30 % cooperativas; exige trozas legales aseguradas", financing: "Cofinanciación mixta público-cooperativa", source: "Modelos de plantas compartidas (2026)" },
+  { layer: "Trazabilidad nacional", scope: "Plataforma pública de cadena de custodia (Uruguay / Ghana)", range: "~6 MUSD inversión inicial; hasta 3× más barata que sistemas separados", drivers: "Cruces automáticos y conexión de campo; ingresos propios Forestry Commission en Ghana", financing: "Préstamo BM (inversión) + Tasas (funcionamiento)", source: "Banco Mundial ICR1535 (2011); Nota Forestal Ghana (2023); IDH" },
+  { layer: "Hubs fronterizos digitales", scope: "Módulos abiertos eCITES@ASYCUDA y Hub IPPC ePhyto", range: "113 kUSD + 40 kUSD/año (eCITES); 1,73 MUSD (Hub ePhyto global)", drivers: "Hubs abiertos en la nube frente a enlaces bilaterales costosos", financing: "STDF / Facilitación Comercial BM", source: "CITES/UNCTAD (2020); Evaluación STDF/PG/504 (2023)" },
+  { layer: "Transformación compartida", scope: "Centro regional cofinanciado de secado y acabado (Corea)", range: "~3,76 MUSD total (~70 % aporte público en 3 años)", drivers: "50 % Estado + 20 % local + 30 %+ cooperativas; exige trozas legales aseguradas", financing: "Cofinanciación mixta público-cooperativa", source: "Korea Forest Service (2024–2025)" },
   { layer: "Certificación forestal (FSC)", scope: "Preparación de concesión y auditorías anuales", range: "2,01 USD/ha preparación; 2,64–4,16 USD/ha/año (~3,71 USD/m³)", drivers: "Tamaño de concesión, planes de gestión y auditoría grupal", financing: "Incentivos fiscales / Subvenciones escalonadas", source: "WWF / SFM / The Borneo Initiative" },
   { layer: "Sistema DDD importador UE", scope: "Implantación informática única (por importador UE)", range: "5 000 € (pyme) – 90 000 € (gran empresa)", drivers: "Complejidad de la cadena y verificación GPS", financing: "Coste privado del importador", source: "Comisión Europea SWD(2021) 326" }
 ];
