@@ -464,6 +464,8 @@ async function renderBriefingTab(body) {
 }
 
 async function renderDashboardTab(body, initialIso, initialComm = "All") {
+  const lang = getLang();
+  const { THEMES } = getContent(lang);
   const overview = await fetchJSON("data/africa_overview.json");
   const sortedCountries = [...overview.countries].sort((a, b) => a.name.localeCompare(b.name));
   let currentIso = sortedCountries.some((c) => c.iso3 === initialIso) ? initialIso : "CIV";
