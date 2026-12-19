@@ -39,6 +39,30 @@ export async function renderHome(mount) {
       </div>
     </section>
 
+    <section class="home-context-band" aria-labelledby="context-heading">
+      <div class="container home-context-inner">
+        <div class="home-context-lead">
+          <span class="kicker" style="margin-bottom:6px;">${esc(t("ctxKicker", lang))}</span>
+          <h2 id="context-heading">${esc(t("ctxTitle", lang))}</h2>
+          <p>${esc(t("ctxBody", lang))}</p>
+        </div>
+        <div class="home-context-chips">
+          <div class="home-context-chip">
+            <strong>${esc(t("ctx1Title", lang))}</strong>
+            <span>${esc(t("ctx1Desc", lang))}</span>
+          </div>
+          <div class="home-context-chip">
+            <strong>${esc(t("ctx2Title", lang))}</strong>
+            <span>${esc(t("ctx2Desc", lang))}</span>
+          </div>
+          <div class="home-context-chip">
+            <strong>${esc(t("ctx3Title", lang))}</strong>
+            <span>${esc(t("ctx3Desc", lang))}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="pathways-section" aria-labelledby="pathways-heading">
       <div class="container">
         <div class="pathways-header">
@@ -52,8 +76,9 @@ export async function renderHome(mount) {
                 <span class="pathway-num">01</span>
                 <span class="pathway-meta">${esc(t("p1Meta", lang))}</span>
               </div>
-              <h3>${esc(t("navWhy", lang))}</h3>
+              <h3>${esc(t("p1Title", lang))}</h3>
               <p>${esc(t("p1Desc", lang))}</p>
+              <div class="pathway-outcome">${t("p1Outcome", lang)}</div>
             </div>
             <span class="pathway-link">${esc(t("p1Link", lang))}</span>
           </a>
@@ -64,8 +89,9 @@ export async function renderHome(mount) {
                 <span class="pathway-num">02</span>
                 <span class="pathway-meta">${esc(t("p2Meta", lang))}</span>
               </div>
-              <h3>${esc(t("navPlot", lang))}</h3>
+              <h3>${esc(t("p2Title", lang))}</h3>
               <p>${esc(t("p2Desc", lang))}</p>
+              <div class="pathway-outcome">${t("p2Outcome", lang)}</div>
             </div>
             <span class="pathway-link">${esc(t("p2Link", lang))}</span>
           </a>
@@ -76,10 +102,30 @@ export async function renderHome(mount) {
                 <span class="pathway-num">03</span>
                 <span class="pathway-meta">${esc(t("p3Meta", lang))}</span>
               </div>
-              <h3>${esc(t("navDo", lang))}</h3>
+              <h3>${esc(t("p3Title", lang))}</h3>
               <p>${esc(t("p3Desc", lang))}</p>
+              <div class="pathway-outcome">${t("p3Outcome", lang)}</div>
             </div>
             <span class="pathway-link">${esc(t("p3Link", lang))}</span>
+          </a>
+        </div>
+
+        <div class="ref-desk-strip" aria-label="Quick reference pages">
+          <a href="#lessons" class="ref-desk-card">
+            <div>
+              <div class="ref-desk-kicker">${esc(t("refKicker", lang))}</div>
+              <strong>${esc(t("ref1Title", lang))}</strong>
+              <span class="ref-desk-desc">${esc(t("ref1Desc", lang))}</span>
+            </div>
+            <span class="ref-desk-arrow">${esc(t("ref1Link", lang))}</span>
+          </a>
+          <a href="#cases" class="ref-desk-card">
+            <div>
+              <div class="ref-desk-kicker">${esc(t("refKicker", lang))}</div>
+              <strong>${esc(t("ref2Title", lang))}</strong>
+              <span class="ref-desk-desc">${esc(t("ref2Desc", lang))}</span>
+            </div>
+            <span class="ref-desk-arrow">${esc(t("ref2Link", lang))}</span>
           </a>
         </div>
 
@@ -322,12 +368,22 @@ export async function renderPart1(mount, subRoute = "briefing", selectedIso = "C
   const t2 = lang === "fr" ? "2. Tableau d’exposition par pays" : lang === "es" ? "2. Panel de exposición por país" : "2. Country Exposure Dashboard";
   const t3 = lang === "fr" ? "3. Carte globale de l’Afrique" : lang === "es" ? "3. Mapa general de África" : "3. Africa Overview Map";
 
+  const p1GoalHead = lang === "fr" ? "Votre objectif" : lang === "es" ? "Su objetivo" : "Your goal";
+  const p1GoalBody = lang === "fr" ? "Comprendre les 3 règles du RDUE et chiffrer l’exposition de vos exportations vers l’UE (2016–2025)." : lang === "es" ? "Comprender las 3 reglas del EUDR y medir la exposición de sus exportaciones a la UE (2016–2025)." : "Understand the 3 core EUDR rules and pull your country’s 2016–2025 EU export exposure.";
+  const p1NavHead = lang === "fr" ? "Quel onglet choisir ?" : lang === "es" ? "¿Qué pestaña elegir?" : "Which tab should you pick?";
+  const p1NavBody = lang === "fr" ? "Nouveau sur le sujet ? Commencez par <strong>l’onglet 1</strong> (~8 min). Besoin de chiffres pour une note ? Allez directement à <strong>l’onglet 2</strong>." : lang === "es" ? "¿Nuevo en el tema? Empiece por la <strong>pestaña 1</strong> (~8 min). ¿Necesita datos para una nota? Vaya directo a la <strong>pestaña 2</strong>." : "New to the EUDR? Start with <strong>Tab 1</strong> (~8 min). Need numbers for a memo? Jump straight to <strong>Tab 2</strong>.";
+
   mount.innerHTML = `
     <div class="container page-wrap">
       <div class="page-header">
         <span class="kicker">1 · ${esc(t("navWhy", lang))}</span>
         <h1>${p1Title}</h1>
         <p>${p1Sub}</p>
+      </div>
+
+      <div class="section-guide-bar">
+        <div><strong>${p1GoalHead}</strong>${p1GoalBody}</div>
+        <div><strong>${p1NavHead}</strong>${p1NavBody}</div>
       </div>
 
       <div class="sub-tabs" role="tablist" aria-label="Part 1 sections">
@@ -675,6 +731,16 @@ async function renderDashboardTab(body, initialIso, initialComm = "All") {
       <p style="font-size:0.8rem; color:var(--ink-muted);">
         <strong>Source:</strong> Eurostat Comext (DS-045409), EU-27 bilateral mirror imports (CIF, EUR), 2016–2025. Scope: Consolidated EUDR Annex I HS6. Removed 2025/2026 codes (${fmtEur(data.scope_context.removed_2025_2026_10yr_eur)}) and Dec 2027 additions (${fmtEur(data.scope_context.added_2026_eff_2027_10yr_eur)}) tracked separately.
       </p>
+
+      <div class="next-step-footer">
+        <div class="next-step-footer-text">
+          <strong>Next step:</strong> Follow your top commodity across the 6 compliance stages—or jump straight to building your country’s Action Plan.
+        </div>
+        <div class="next-step-footer-actions">
+          <a href="#plot-to-port" class="btn btn-primary btn-sm">Open 6-Stage Playbook →</a>
+          <a href="#what-to-do/planner/${currentIso}" class="btn btn-secondary btn-sm">Build Action Plan for ${esc(ov.name)} →</a>
+        </div>
+      </div>
     `;
 
     body.querySelector("#country-select").addEventListener("change", (e) => {
@@ -772,6 +838,16 @@ async function renderAfricaOverviewTab(body) {
               `).join("")}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="next-step-footer">
+        <div class="next-step-footer-text">
+          <strong>Next step:</strong> Ready to see what must be proven at each stage—and which public options cost less?
+        </div>
+        <div class="next-step-footer-actions">
+          <a href="#plot-to-port" class="btn btn-primary btn-sm">Open 6-Stage Playbook →</a>
+          <a href="#what-to-do" class="btn btn-secondary btn-sm">Build Action Plan →</a>
         </div>
       </div>
     `;

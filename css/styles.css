@@ -1304,6 +1304,204 @@ details.theme-sec[open] > summary { border-bottom: 1px solid var(--border); }
   .dossier-split, .dossier-grid { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   Wayfinding, Homepage Orientation & Section Goal Banners
+   ========================================================================== */
+.home-context-band {
+  padding: 26px 0 28px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+.home-context-inner {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.3fr);
+  gap: 28px;
+  align-items: center;
+}
+.home-context-lead h2 {
+  margin: 0 0 8px;
+  font-size: 1.24rem;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.home-context-lead p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+.home-context-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-context-chip {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 14px;
+}
+.home-context-chip strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.home-context-chip span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.42;
+}
+
+.pathway-outcome {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink);
+  line-height: 1.42;
+}
+.pathway-outcome strong {
+  color: var(--accent);
+}
+
+.ref-desk-strip {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ref-desk-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.ref-desk-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(14, 90, 104, 0.08);
+  transform: translateY(-1px);
+}
+.ref-desk-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.ref-desk-card strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.ref-desk-desc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.ref-desk-arrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.section-guide-bar {
+  background: var(--accent-soft);
+  border: 1px solid rgba(14, 90, 104, 0.18);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.section-guide-bar strong {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.section-guide-bar.single-col {
+  grid-template-columns: 1fr;
+}
+
+.p3-path-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.p3-path-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.p3-path-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.93rem;
+  margin-bottom: 3px;
+}
+
+.next-step-footer {
+  margin-top: 26px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.next-step-footer-text {
+  font-size: 0.9rem;
+  color: var(--ink);
+  max-width: 60ch;
+}
+.next-step-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .home-context-inner,
+  .home-context-chips,
+  .ref-desk-strip,
+  .section-guide-bar,
+  .p3-path-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Meet the Team Page */
 .team-funding-banner {
   background: var(--accent-soft);

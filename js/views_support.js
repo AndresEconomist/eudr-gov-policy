@@ -29,6 +29,13 @@ export function renderLessons(mount) {
         <p>${esc(H.sub)}</p>
       </div>
 
+      <div class="section-guide-bar single-col">
+        <div>
+          <strong>${lang === "fr" ? "Quand utiliser cette page" : lang === "es" ? "Cuándo usar esta página" : "When to use this page"}</strong>
+          ${lang === "fr" ? "Parcourez ces 8 leçons en 2 minutes avant une réunion interministérielle pour vérifier la solidité d’une proposition et repérer les signaux d’alerte." : lang === "es" ? "Revise estas 8 lecciones en 2 minutos antes de una reunión ministerial para poner a prueba cualquier propuesta y detectar señales de alerta." : "Scan these 8 lessons in 2 minutes before a Cabinet meeting to stress-test any proposal and spot common warning signs."}
+        </div>
+      </div>
+
       <div class="grid-2">
         ${EIGHT_LESSONS.map((l) => `
           <div class="card">
@@ -52,6 +59,18 @@ export function renderLessons(mount) {
         <ol style="margin:0; padding-left:20px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:8px 24px; font-size:0.92rem;">
           ${CORE_MESSAGES.map((m) => `<li>${esc(m)}</li>`).join("")}
         </ol>
+      </div>
+
+      <div class="next-step-footer">
+        <div class="next-step-footer-text">
+          <strong>${lang === "fr" ? "Poursuivre votre parcours :" : lang === "es" ? "Continúe su recorrido:" : "Continue your workflow:"}</strong>
+          ${lang === "fr" ? "Appliquez ces leçons aux données de votre pays ou bâtissez votre plan d’action." : lang === "es" ? "Aplique estas lecciones a los datos de su país o construya su plan de acción." : "Apply these lessons to your country’s data or start drafting your Action Plan."}
+        </div>
+        <div class="next-step-footer-actions">
+          <a href="#why-it-matters/dashboard" class="btn btn-secondary btn-sm">${esc(t("ctaExplore", lang))}</a>
+          <a href="#plot-to-port" class="btn btn-secondary btn-sm">${esc(t("navPlot", lang))} →</a>
+          <a href="#what-to-do" class="btn btn-primary btn-sm">${esc(t("navDo", lang))} →</a>
+        </div>
       </div>
     </div>
   `;
@@ -201,6 +220,17 @@ export async function renderCasesAndSources(mount) {
 
         <div class="dossier-grid">
           ${filtered.map((c) => renderCaseDossierCard(c, lang, false)).join("")}
+        </div>
+
+        <div class="next-step-footer">
+          <div class="next-step-footer-text">
+            <strong>${lang === "fr" ? "Poursuivre votre parcours :" : lang === "es" ? "Continúe su recorrido:" : "Continue your workflow:"}</strong>
+            ${lang === "fr" ? "Utilisez ces preuves et repères de coûts pour préparer votre plan national." : lang === "es" ? "Use esta evidencia y referencias de costes para preparar su plan nacional." : "Use these legal links, costs, and dossiers to strengthen your country’s Action Plan."}
+          </div>
+          <div class="next-step-footer-actions">
+            <a href="#plot-to-port" class="btn btn-secondary btn-sm">${esc(t("navPlot", lang))} →</a>
+            <a href="#what-to-do" class="btn btn-primary btn-sm">${esc(t("navDo", lang))} →</a>
+          </div>
         </div>
       </div>
     `;

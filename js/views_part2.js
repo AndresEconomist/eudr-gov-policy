@@ -35,11 +35,15 @@ export function renderPart2(mount, themeParam = "T1") {
   let answeredChecks = {};
 
   const L = lang === "fr" ? {
-    kicker: "Partie 2 · De la parcelle au port",
-    h1: "Six thèmes de préparation : ce qu’il faut prouver et qui agit",
-    sub: "Chaque thème suit la même trame — question de l’acheteur, exemples comparés, coûts documentés et mesures à ajouter à votre proposition.",
-    thWord: "Thème", actorLbl: "Filtrer par acteur :", commLbl: "Matière première :",
-    propBtn: "Ma proposition", buyerQ: "La question de l’acheteur",
+    kicker: "Étape 2 · Guide en 6 étapes",
+    h1: "Guide en 6 étapes : ce qu’il faut prouver et qui agit",
+    sub: "Suivez une cargaison du champ à la douane — avec 24 dossiers pays vérifiés, coûts réels et mesures prêtes pour votre plan d’action.",
+    goalHead: "Votre objectif",
+    goalBody: "Repérer les goulets d’étranglement de votre pays à chaque étape et choisir des actions publiques éprouvées.",
+    howHead: "Comment utiliser cette page",
+    howBody: "1) Cliquez sur une étape ci-dessous · 2) Filtrez par ministère · 3) Ouvrez un dossier pays pour les coûts et sources · 4) Cliquez sur <strong>« + Ajouter à ma proposition »</strong> pour remplir votre Plan d’action.",
+    thWord: "Étape", actorLbl: "Filtrer par ministère :", commLbl: "Matière première :",
+    propBtn: "Projet de plan", buyerQ: "La question de l’acheteur",
     mustProve: "Ce que l’acheteur doit prouver :", whyGov: "Pourquoi l’État a un rôle :",
     govDo: "Ce que l’État peut faire", privDo: "Ce que fait le secteur privé et action conjointe",
     joint: "Agir ensemble :", paired: "Expériences comparées : ce qui a fonctionné vs pourquoi c’est plus difficile qu’il n’y paraît",
@@ -50,11 +54,15 @@ export function renderPart2(mount, themeParam = "T1") {
     addProp: "+ Ajouter à ma proposition", addedProp: "Ajouté à la proposition ✓",
     nextStep: "Étape suivante :", nextTh: "Continuer vers le thème", goP3: "Aller à la Partie 3 : Planificateur et simulation →"
   } : lang === "es" ? {
-    kicker: "Parte 2 · De la parcela al puerto",
-    h1: "Seis temas de preparación: qué debe probarse y quién actúa",
-    sub: "Cada tema sigue la misma estructura: pregunta del comprador, casos comparados, costes documentados e intervenciones listas para su propuesta.",
-    thWord: "Tema", actorLbl: "Filtrar por actor:", commLbl: "Materia prima:",
-    propBtn: "Mi propuesta", buyerQ: "La pregunta del comprador",
+    kicker: "Paso 2 · Guía en 6 pasos",
+    h1: "Guía en 6 pasos: qué debe probarse y quién actúa",
+    sub: "Siga un envío del campo a la aduana, con 24 expedientes de países verificados, costes reales y medidas listas para su plan.",
+    goalHead: "Su objetivo",
+    goalBody: "Detectar los cuellos de botella de su país en cada etapa y elegir acciones públicas probadas.",
+    howHead: "Cómo usar esta página",
+    howBody: "1) Pulse cualquier etapa · 2) Filtre por ministerio · 3) Abra un expediente para ver costes y fuentes · 4) Pulse <strong>«+ Añadir a mi propuesta»</strong> para llevar la medida a su Plan de acción.",
+    thWord: "Paso", actorLbl: "Filtrar por ministerio:", commLbl: "Materia prima:",
+    propBtn: "Borrador de plan", buyerQ: "La pregunta del comprador",
     mustProve: "Qué debe probar el comprador:", whyGov: "Por qué interviene el Gobierno:",
     govDo: "Qué puede hacer el Gobierno", privDo: "Qué hace el sector privado y acción conjunta",
     joint: "Trabajar juntos:", paired: "Casos comparados: qué funcionó frente a por qué es más difícil de lo que parece",
@@ -65,11 +73,15 @@ export function renderPart2(mount, themeParam = "T1") {
     addProp: "+ Añadir a mi propuesta", addedProp: "Añadido a la propuesta ✓",
     nextStep: "Siguiente paso:", nextTh: "Continuar al tema", goP3: "Ir a la Parte 3: Planificador y simulación →"
   } : {
-    kicker: "Part 2 · From plot to port",
-    h1: "Six Readiness Themes: What Must Be Proven & Who Acts",
-    sub: "Every theme follows the same structure—opening with the EU buyer's question, pairing what worked with what struggled, and listing costed interventions you can add directly to your ministerial proposal.",
-    thWord: "Theme", actorLbl: "Filter by Actor (\"What is my part?\"):", commLbl: "Commodity:",
-    propBtn: "My Proposal", buyerQ: "The Buyer's Question",
+    kicker: "Step 2 · 6-Stage Playbook",
+    h1: "6-Stage Playbook: What Must Be Proven & Who Acts",
+    sub: "Follow an export shipment from 2020 forest maps to EU customs—with 24 primary-source country dossiers, real unit costs, and an action menu.",
+    goalHead: "Your goal",
+    goalBody: "Spot your country’s bottlenecks across the export chain and shortlist proven public actions.",
+    howHead: "How to use this page",
+    howBody: "1) Click any stage below · 2) Filter by your ministry role · 3) Open any country dossier for costs &amp; sources · 4) Click <strong>“+ Add to My Proposal”</strong> to send actions into your Action Plan.",
+    thWord: "Stage", actorLbl: "Filter by ministry (\"What is my part?\"):", commLbl: "Commodity:",
+    propBtn: "Draft Plan", buyerQ: "The Buyer's Question",
     mustProve: "What the buyer must prove:", whyGov: "Why government has a role:",
     govDo: "What Government Can Do", privDo: "What the Private Sector Does & Joint Action",
     joint: "Working together:", paired: "What Others Have Done vs. Why It Is Harder Than It Looks (Paired Evidence)",
@@ -140,6 +152,11 @@ export function renderPart2(mount, themeParam = "T1") {
           <span class="kicker">${esc(L.kicker)}</span>
           <h1>${esc(L.h1)}</h1>
           <p>${esc(L.sub)}</p>
+        </div>
+
+        <div class="section-guide-bar">
+          <div><strong>${esc(L.goalHead)}</strong>${esc(L.goalBody)}</div>
+          <div><strong>${esc(L.howHead)}</strong>${L.howBody}</div>
         </div>
 
         ${journeySvg}

@@ -10,20 +10,38 @@ export async function renderPart3(mount, subRoute = "planner", countryParam = "C
   const lang = getLang();
   const tab = subRoute === "ndorana" ? "ndorana" : "planner";
   const P3 = lang === "fr" ? {
-    kicker: "Partie 3 · Passer à l’action",
-    h1: "Planificateur national et simulation de Ndorana",
-    sub: "Élaborez un programme indicatif en 3 volets (actions immédiates 0–12 mois · composantes de projet potentielles · pacte privé), ou testez vos arbitrages en République de Ndorana.",
-    t1: "1. Planificateur national de préparation (7 étapes)", t2: "2. Simulation République de Ndorana"
+    kicker: "Étape 3 · Plan d’action",
+    h1: "Plan d’action national et simulation de Ndorana",
+    sub: "Transformez vos preuves en feuille de route concrète — ou testez vos arbitrages budgétaires sans risque avant d’engager des fonds publics.",
+    goalHead: "Votre objectif",
+    goalBody: "Produire un plan en 3 volets (gains rapides · composantes de projet potentielles · pacte privé) prêt pour discussion interministérielle.",
+    c1Title: "Option 1 · Planificateur en 7 étapes",
+    c1Desc: "Partez de votre pays pour générer une note Word (.doc) et Markdown téléchargeable.",
+    c2Title: "Option 2 · Simulation de Ndorana",
+    c2Desc: "Jeu budgétaire ministériel en 3 exercices avec chocs réalistes (cartes GPS, plainte ONG, fin de don).",
+    t1: "1. Planificateur national (7 étapes)", t2: "2. Simulation République de Ndorana"
   } : lang === "es" ? {
-    kicker: "Parte 3 · Qué hacer",
-    h1: "Planificador nacional y simulación de Ndorana",
-    sub: "Elabore una propuesta indicativa en 3 vías (acciones inmediatas 0–12 meses · componentes de proyecto potenciales · pacto privado), o ponga a prueba su estrategia en Ndorana.",
-    t1: "1. Planificador nacional de preparación (7 pasos)", t2: "2. Simulación República de Ndorana"
+    kicker: "Paso 3 · Plan de acción",
+    h1: "Plan de acción nacional y simulación de Ndorana",
+    sub: "Convierta su evidencia en una hoja de ruta concreta o pruebe sus decisiones presupuestarias sin riesgo antes de comprometer fondos públicos.",
+    goalHead: "Su objetivo",
+    goalBody: "Generar un plan en 3 vías (logros rápidos · componentes de proyecto potenciales · pacto privado) listo para revisión ministerial.",
+    c1Title: "Opción 1 · Planificador en 7 pasos",
+    c1Desc: "Parta de su país para exportar un informe Word (.doc) y Markdown descargable.",
+    c2Title: "Opción 2 · Simulación de Ndorana",
+    c2Desc: "Ejercicio presupuestario de 3 rondas con choques realistas (mapas GPS, denuncia ONG, fin de donación).",
+    t1: "1. Planificador nacional (7 pasos)", t2: "2. Simulación República de Ndorana"
   } : {
-    kicker: "Part 3 · What to do",
-    h1: "National Readiness Plan & Project Builder",
-    sub: "Assemble a 3-track indicative proposal (Start Right Away 0–12m · Potential Project Components · Private-Sector Compact), or test trade-offs in the Republic of Ndorana simulation.",
-    t1: "1. National Readiness Planner (7 Steps)", t2: "2. Republic of Ndorana Simulation"
+    kicker: "Step 3 · Action Plan",
+    h1: "Action Plan: Build Your Brief or Test Trade-Offs",
+    sub: "Turn your country’s evidence into a concrete roadmap—or rehearse budget trade-offs safely before committing public funds.",
+    goalHead: "Your goal",
+    goalBody: "Produce a 3-track readiness plan (0–12m quick wins · potential project components · private-sector compact) ready for ministerial review.",
+    c1Title: "Option 1 · 7-Step Plan Builder",
+    c1Desc: "Start from your country’s data to generate a downloadable Word (.doc) & Markdown brief.",
+    c2Title: "Option 2 · Ndorana Simulation",
+    c2Desc: "3-round Cabinet budget game testing real shocks (GPS demands, NGO complaint, donor exit).",
+    t1: "1. 7-Step Plan Builder", t2: "2. Republic of Ndorana Simulation"
   };
 
   mount.innerHTML = `
@@ -32,6 +50,21 @@ export async function renderPart3(mount, subRoute = "planner", countryParam = "C
         <span class="kicker">${esc(P3.kicker)}</span>
         <h1>${esc(P3.h1)}</h1>
         <p>${esc(P3.sub)}</p>
+      </div>
+
+      <div class="section-guide-bar single-col">
+        <div><strong>${esc(P3.goalHead)}</strong>${esc(P3.goalBody)}</div>
+      </div>
+
+      <div class="p3-path-cards">
+        <div class="p3-path-card">
+          <strong>${esc(P3.c1Title)}</strong>
+          <span>${esc(P3.c1Desc)}</span>
+        </div>
+        <div class="p3-path-card">
+          <strong>${esc(P3.c2Title)}</strong>
+          <span>${esc(P3.c2Desc)}</span>
+        </div>
       </div>
 
       <div class="sub-tabs" role="tablist">
