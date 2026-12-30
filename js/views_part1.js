@@ -158,15 +158,25 @@ export async function renderHome(mount) {
   const commSorted = Object.entries(commTotals).sort((a, b) => b[1] - a[1]);
   const maxBarVal = commSorted[0] ? commSorted[0][1] : 1;
 
-  // 5-tier botanical teal ramp for default total-exposure choropleth
+  // 5-tier botanical teal ramp for EU dependence share (%) — default lens
+  function dependenceShareFill(pct) {
+    if (!pct || pct < 5) return "#E6ECEB";
+    if (pct < 15) return "#CBE0DE";
+    if (pct < 35) return "#8FBEBC";
+    if (pct < 55) return "#3F8792";
+    return "#0E5A68";
+  }
+
+  // 5-tier botanical teal ramp for total 10-year EUDR export value (€)
   function defaultExposureFill(val) {
     if (!val || val < 1e6) return "#E6ECEB";
     if (val < 5e7) return "#CBE0DE";
     if (val < 5e8) return "#8FBEBC";
-    if (val < 3e9) return "#428E91";
+    if (val < 3e9) return "#3F8792";
     return "#0E5A68";
   }
 
+  let mapMode = "share"; // "share" (EU dependence %) default | "value" (10-yr €)
   let selectedComm = null; // Optional clickable commodity filter on Homepage legend
 
   function drawHeroMap() {
@@ -177,7 +187,13 @@ export async function renderHome(mount) {
 
     const scaleSwatches = selectedComm
       ? [0.22, 0.4, 0.6, 0.8, 1].map((op) => `<span style="background:${COMMODITY_COLORS[selectedComm]}; opacity:${op};"></span>`).join("")
-      : ["#E6ECEB", "#CBE0DE", "#8FBEBC", "#428E91", "#0E5A68"].map((hex) => `<span style="background:${hex};"></span>`).join("");
+      : ["#E6ECEB", "#CBE0DE", "#8FBEBC", "#3F8792", "#0E5A68"].map((hex) => `<span style="background:${hex};"></span>`).join("");
+
+    const scaleTitle = selectedComm
+      ? esc(commLabel(selectedComm, lang))
+      : esc(t(mapMode === "share" ? "scaleLabelShare" : "scaleLabelAll", lang));
+    const scaleLowLbl = selectedComm || mapMode === "value" ? esc(t("scaleLow", lang)) : "0%";
+    const scaleHighLbl = selectedComm || mapMode === "value" ? esc(t("scaleHigh", lang)) : "55%+";
 
     mapBox.innerHTML = `
       <div class="hero-legend-panel">
@@ -207,8 +223,12 @@ export async function renderHome(mount) {
         </div>
       </div>
       <div class="hero-svg-stage" id="hero-svg-stage">
+        <div class="hero-map-toggle" role="group" aria-label="Map shading metric">
+          <button type="button" class="hero-map-toggle-btn ${!selectedComm && mapMode === "share" ? "active" : ""}" data-hmode="share">${esc(t("mapModeShare", lang))}</button>
+          <button type="button" class="hero-map-toggle-btn ${!selectedComm && mapMode === "value" ? "active" : ""}" data-hmode="value">${esc(t("mapModeValue", lang))}</button>
+        </div>
         <svg viewBox="-4 -6 568 588" preserveAspectRatio="xMidYMid meet" role="img"
-             aria-label="Interactive map of Africa. Hover any country to inspect its 10-year EUDR export composition to the EU-27.">
+             aria-label="Interactive map of Africa shaded by EUDR share of EU-27 exports. Hover any country to inspect its 10-year EUDR export composition to the EU-27.">
           <g>
             ${Object.entries(mapData.paths).map(([iso, d]) => {
               if (iso === "ESH") return `<path d="${d}" class="hero-esh-region" data-iso="ESH" />`;
@@ -223,6 +243,9 @@ export async function renderHome(mount) {
                 } else {
                   styleAttr = `style="fill:#E6ECEB;"`;
                 }
+              } else if (mapMode === "share") {
+                const sh = (c && c.eudr_10yr_share_pct) || 0;
+                styleAttr = `style="fill:${dependenceShareFill(sh)};"`;
               } else {
                 const tot = (c && c.eudr_10yr_eur) || 0;
                 styleAttr = `style="fill:${defaultExposureFill(tot)};"`;
@@ -232,16 +255,24 @@ export async function renderHome(mount) {
           </g>
         </svg>
         <div class="hero-map-scale" aria-hidden="true">
-          <span class="hero-map-scale-label">${selectedComm ? esc(commLabel(selectedComm, lang)) : esc(t("scaleLabelAll", lang))}</span>
+          <span class="hero-map-scale-label">${scaleTitle}</span>
           <span class="hero-map-scale-ramp">
-            <span>${esc(t("scaleLow", lang))}</span>
+            <span>${scaleLowLbl}</span>
             <span class="hero-map-scale-swatches">${scaleSwatches}</span>
-            <span>${esc(t("scaleHigh", lang))}</span>
+            <span>${scaleHighLbl}</span>
           </span>
         </div>
         <div class="hero-map-tip" id="hero-map-tip"></div>
       </div>
     `;
+
+    mapBox.querySelectorAll("[data-hmode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mapMode = btn.getAttribute("data-hmode");
+        selectedComm = null;
+        drawHeroMap();
+      });
+    });
 
     const resetBtn = mapBox.querySelector("#hero-legend-reset");
     if (resetBtn) {
@@ -305,9 +336,9 @@ export async function renderHome(mount) {
       tip.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
           <strong style="font-size:0.9rem;">${esc(c.name)}</strong>
-          <span style="color:#7DD3FC; font-weight:700;">${fmtEur(tot)}</span>
+          <span style="color:#7DD3FC; font-weight:700;">${(c.eudr_10yr_share_pct || 0).toFixed(1)}%</span>
         </div>
-        <div style="font-size:0.71rem; color:#CBD5E1;">2016–2025 · EU-27</div>
+        <div style="font-size:0.71rem; color:#CBD5E1;">${esc(t("ofEuExports", lang))} · ${fmtEur(tot)} (2016–2025)</div>
         ${barHtml}
         ${rowsHtml}
         <a class="hero-tip-link" href="${targetHref}">${esc(t("openDash", lang))} ${esc(c.name)}${selectedComm ? ` (${esc(commLabel(selectedComm, lang))})` : ""} ${esc(t("dashboardWord", lang))}</a>
