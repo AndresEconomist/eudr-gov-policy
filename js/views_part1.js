@@ -176,7 +176,7 @@ export async function renderHome(mount) {
     return "#0E5A68";
   }
 
-  let mapMode = "share"; // "share" (EU dependence %) default | "value" (10-yr €)
+  let mapMode = "value"; // "value" (10-yr €) default | "share" (EUDR share of EU-27 exports %)
   let selectedComm = null; // Optional clickable commodity filter on Homepage legend
 
   function drawHeroMap() {
@@ -224,11 +224,11 @@ export async function renderHome(mount) {
       </div>
       <div class="hero-svg-stage" id="hero-svg-stage">
         <div class="hero-map-toggle" role="group" aria-label="Map shading metric">
-          <button type="button" class="hero-map-toggle-btn ${!selectedComm && mapMode === "share" ? "active" : ""}" data-hmode="share">${esc(t("mapModeShare", lang))}</button>
           <button type="button" class="hero-map-toggle-btn ${!selectedComm && mapMode === "value" ? "active" : ""}" data-hmode="value">${esc(t("mapModeValue", lang))}</button>
+          <button type="button" class="hero-map-toggle-btn ${!selectedComm && mapMode === "share" ? "active" : ""}" data-hmode="share">${esc(t("mapModeShare", lang))}</button>
         </div>
         <svg viewBox="-4 -6 568 588" preserveAspectRatio="xMidYMid meet" role="img"
-             aria-label="Interactive map of Africa shaded by EUDR share of EU-27 exports. Hover any country to inspect its 10-year EUDR export composition to the EU-27.">
+             aria-label="Interactive map of Africa shaded by 10-year EUDR export value to the EU-27. Hover any country to inspect its 10-year EUDR export composition to the EU-27.">
           <g>
             ${Object.entries(mapData.paths).map(([iso, d]) => {
               if (iso === "ESH") return `<path d="${d}" class="hero-esh-region" data-iso="ESH" />`;
