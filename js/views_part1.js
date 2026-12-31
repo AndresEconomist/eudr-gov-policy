@@ -158,12 +158,13 @@ export async function renderHome(mount) {
   const commSorted = Object.entries(commTotals).sort((a, b) => b[1] - a[1]);
   const maxBarVal = commSorted[0] ? commSorted[0][1] : 1;
 
-  // 5-tier botanical teal ramp for EU dependence share (%) — default lens
+  // 5-tier botanical teal ramp for EU share of global EUDR exports (%, WITS 2022-25)
   function dependenceShareFill(pct) {
-    if (!pct || pct < 5) return "#E6ECEB";
-    if (pct < 15) return "#CBE0DE";
-    if (pct < 35) return "#8FBEBC";
-    if (pct < 55) return "#3F8792";
+    if (pct === null || pct === undefined) return "#ECEAE4";
+    if (pct < 10) return "#E6ECEB";
+    if (pct < 25) return "#CBE0DE";
+    if (pct < 45) return "#8FBEBC";
+    if (pct < 60) return "#3F8792";
     return "#0E5A68";
   }
 
@@ -176,7 +177,7 @@ export async function renderHome(mount) {
     return "#0E5A68";
   }
 
-  let mapMode = "value"; // "value" (10-yr €) default | "share" (EUDR share of EU-27 exports %)
+  let mapMode = "value"; // "value" (10-yr €) default | "share" (WITS EU share of global EUDR exports %)
   let selectedComm = null; // Optional clickable commodity filter on Homepage legend
 
   function drawHeroMap() {
@@ -193,7 +194,7 @@ export async function renderHome(mount) {
       ? esc(commLabel(selectedComm, lang))
       : esc(t(mapMode === "share" ? "scaleLabelShare" : "scaleLabelAll", lang));
     const scaleLowLbl = selectedComm || mapMode === "value" ? esc(t("scaleLow", lang)) : "0%";
-    const scaleHighLbl = selectedComm || mapMode === "value" ? esc(t("scaleHigh", lang)) : "55%+";
+    const scaleHighLbl = selectedComm || mapMode === "value" ? esc(t("scaleHigh", lang)) : "60%+";
 
     mapBox.innerHTML = `
       <div class="hero-legend-panel">
@@ -244,7 +245,7 @@ export async function renderHome(mount) {
                   styleAttr = `style="fill:#E6ECEB;"`;
                 }
               } else if (mapMode === "share") {
-                const sh = (c && c.eudr_10yr_share_pct) || 0;
+                const sh = c ? c.wits_eudr_eu_share_pct : null;
                 styleAttr = `style="fill:${dependenceShareFill(sh)};"`;
               } else {
                 const tot = (c && c.eudr_10yr_eur) || 0;
@@ -333,12 +334,19 @@ export async function renderHome(mount) {
         ? `#why-it-matters/dashboard/${iso}/${encodeURIComponent(selectedComm)}`
         : `#why-it-matters/dashboard/${iso}`;
 
+      const hasWits = c.wits_eudr_eu_share_pct !== null && c.wits_eudr_eu_share_pct !== undefined;
+      const witsShareStr = hasWits ? `${Number(c.wits_eudr_eu_share_pct).toFixed(1)}%` : "—";
+      const headerMetric = mapMode === "share" ? witsShareStr : fmtEur(tot);
+      const subLine = hasWits
+        ? `${witsShareStr} ${esc(t("ofEuExports", lang))} (2022–25)${mapMode === "share" ? ` · ${fmtEur(tot)} (2016–25)` : ""}`
+        : `${fmtEur(tot)} (2016–2025)`;
+
       tip.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
           <strong style="font-size:0.9rem;">${esc(c.name)}</strong>
-          <span style="color:#7DD3FC; font-weight:700;">${(c.eudr_10yr_share_pct || 0).toFixed(1)}%</span>
+          <span style="color:#7DD3FC; font-weight:700;">${headerMetric}</span>
         </div>
-        <div style="font-size:0.71rem; color:#CBD5E1;">${esc(t("ofEuExports", lang))} · ${fmtEur(tot)} (2016–2025)</div>
+        <div style="font-size:0.71rem; color:#CBD5E1;">${subLine}</div>
         ${barHtml}
         ${rowsHtml}
         <a class="hero-tip-link" href="${targetHref}">${esc(t("openDash", lang))} ${esc(c.name)}${selectedComm ? ` (${esc(commLabel(selectedComm, lang))})` : ""} ${esc(t("dashboardWord", lang))}</a>
@@ -620,11 +628,18 @@ async function renderDashboardTab(body, initialIso, initialComm = "All") {
     const kpi2Sub = isFiltered
       ? `10-yr physical volume: ${fmtTonnes(cObj.total_10yr_tonnes)}`
       : `${ov.eudr_2025_share_pct}% of 2025 EU exports (${fmtTonnes(total10Tonnes)} 10-yr)`;
-    const kpi3Label = isFiltered ? `${currentComm} Value-Added Share` : "EU-Export Dependency (10-Yr)";
-    const kpi3Val = isFiltered ? `${cObj.processed_share_pct}%` : `${ov.eudr_10yr_share_pct}%`;
+    const hasWitsKpi = ov.wits_eudr_eu_share_pct !== null && ov.wits_eudr_eu_share_pct !== undefined;
+    const kpi3Label = isFiltered
+      ? `${currentComm} Value-Added Share`
+      : (hasWitsKpi ? "EU Share of Global EUDR Exports" : "EU-Export Dependency (10-Yr)");
+    const kpi3Val = isFiltered
+      ? `${cObj.processed_share_pct}%`
+      : (hasWitsKpi ? `${ov.wits_eudr_eu_share_pct}%` : `${ov.eudr_10yr_share_pct}%`);
     const kpi3Sub = isFiltered
       ? "Share of processed products vs. raw material (competitiveness)"
-      : `Share of total EU-27 exports (${fmtEur(ov.total_eu27_10yr_eur)})`;
+      : (hasWitsKpi
+        ? `2022–25 WITS mirror · ${ov.wits_eudr_eu_share_of_world_total_pct}% of all global exports`
+        : `Share of total EU-27 exports (${fmtEur(ov.total_eu27_10yr_eur)})`);
     const kpi4Label = isFiltered ? `Top ${currentComm} Stage & Gateway` : "Primary Commodity & Gateway";
     const kpi4Val = isFiltered ? (destinations[0]?.country || "—") : (ov.top_commodity || "None");
     const kpi4Sub = isFiltered
@@ -760,7 +775,7 @@ async function renderDashboardTab(body, initialIso, initialComm = "All") {
       </div>
 
       <p style="font-size:0.8rem; color:var(--ink-muted);">
-        <strong>Source:</strong> Eurostat Comext (DS-045409), EU-27 bilateral mirror imports (CIF, EUR), 2016–2025. Scope: Consolidated EUDR Annex I HS6. Removed 2025/2026 codes (${fmtEur(data.scope_context.removed_2025_2026_10yr_eur)}) and Dec 2027 additions (${fmtEur(data.scope_context.added_2026_eff_2027_10yr_eur)}) tracked separately.
+        <strong>Sources:</strong> Eurostat Comext (DS-045409), EU-27 bilateral mirror imports (CIF, EUR), 2016–2025; UN Comtrade via World Bank WITS (HS 2022 mirror imports, 2022–2025) for EU share of global EUDR exports. Scope: Consolidated EUDR Annex I HS6. Removed 2025/2026 codes (${fmtEur(data.scope_context.removed_2025_2026_10yr_eur)}) and Dec 2027 additions (${fmtEur(data.scope_context.added_2026_eff_2027_10yr_eur)}) tracked separately.
       </p>
 
       <div class="next-step-footer">
@@ -810,9 +825,10 @@ async function renderAfricaOverviewTab(body) {
       if (m >= 50) return "#A8DAD2";
       return "#E6F4F1";
     } else {
-      const s = c.eudr_10yr_share_pct;
-      if (s >= 75) return "#6A1624";
-      if (s >= 50) return "#A43426";
+      const s = c.wits_eudr_eu_share_pct;
+      if (s === null || s === undefined) return "#ECEAE4";
+      if (s >= 60) return "#6A1624";
+      if (s >= 45) return "#A43426";
       if (s >= 30) return "#CF6432";
       if (s >= 15) return "#E89A52";
       if (s >= 5) return "#F4CE93";
@@ -822,7 +838,8 @@ async function renderAfricaOverviewTab(body) {
 
   function draw() {
     const top12 = [...overview.countries]
-      .sort((a, b) => metric === "value" ? b.eudr_10yr_eur - a.eudr_10yr_eur : b.eudr_10yr_share_pct - a.eudr_10yr_share_pct)
+      .filter((c) => metric === "value" || (c.wits_eudr_eu_share_pct !== null && c.wits_eudr_eu_share_pct !== undefined && c.eudr_10yr_eur >= 1e7))
+      .sort((a, b) => metric === "value" ? b.eudr_10yr_eur - a.eudr_10yr_eur : (b.wits_eudr_eu_share_pct || 0) - (a.wits_eudr_eu_share_pct || 0))
       .slice(0, 12);
 
     body.innerHTML = `
@@ -830,7 +847,7 @@ async function renderAfricaOverviewTab(body) {
         <div class="control-group">
           <label>Map Lens:</label>
           <button class="tab-btn ${metric === "value" ? "active" : ""}" id="lens-val">Absolute EUDR Exposure (€)</button>
-          <button class="tab-btn ${metric === "share" ? "active" : ""}" id="lens-sh">Macro Dependency (% of EU Exports)</button>
+          <button class="tab-btn ${metric === "share" ? "active" : ""}" id="lens-sh">EU Dependence (% of Global EUDR)</button>
         </div>
         <span style="font-size:0.85rem; color:var(--ink-muted); margin-left:auto;">Click any country to open its detailed dashboard</span>
       </div>
@@ -849,21 +866,21 @@ async function renderAfricaOverviewTab(body) {
 
         <div class="card">
           <h3 style="margin:0 0 8px; font-size:1.1rem;">
-            ${metric === "value" ? "Top 12 African Exporters by 10-Year EUDR Value" : "Top 12 African Countries by EU-Export Dependency (%)"}
+            ${metric === "value" ? "Top 12 African Exporters by 10-Year EUDR Value" : "Top 12 African Exporters by EU Share of Global EUDR (2022–25)"}
           </h3>
           <p style="margin:0 0 12px; font-size:0.84rem; color:var(--ink-muted);">
             Total Africa to EU-27 (2016–2025): <strong>${fmtEur(overview.meta.total_10yr_eur)}</strong> (${fmtEur(overview.meta.total_2025_eur)} in 2025).
           </p>
           <table class="data-table">
             <thead>
-              <tr><th>Country</th><th>10-Yr EUDR</th><th>EU Share</th><th>EU Risk Tier</th></tr>
+              <tr><th>Country</th><th>10-Yr EUDR</th><th>EU Global Share</th><th>EU Risk Tier</th></tr>
             </thead>
             <tbody>
               ${top12.map((c) => `
                 <tr>
                   <td><a href="#why-it-matters/dashboard/${c.iso3}" style="font-weight:600;">${esc(c.name)}</a></td>
                   <td>${fmtEur(c.eudr_10yr_eur)}</td>
-                  <td>${c.eudr_10yr_share_pct}%</td>
+                  <td>${c.wits_eudr_eu_share_pct !== null && c.wits_eudr_eu_share_pct !== undefined ? `${c.wits_eudr_eu_share_pct}%` : "—"}</td>
                   <td><span class="badge ${c.eu_risk_tier === "low" ? "badge-low" : "badge-standard"}">${esc(c.eu_risk_tier)}</span></td>
                 </tr>
               `).join("")}
@@ -899,7 +916,8 @@ async function renderAfricaOverviewTab(body) {
         tip.style.top = `${Math.max(8, e.clientY - rect.top - 10)}px`;
         tip.innerHTML = `
           <strong>${esc(c.name)}</strong><br>
-          10-yr EUDR: ${fmtEur(c.eudr_10yr_eur)} (${c.eudr_10yr_share_pct}% of EU exports)<br>
+          10-yr EUDR to EU: ${fmtEur(c.eudr_10yr_eur)}<br>
+          EU share of global EUDR (2022–25): ${c.wits_eudr_eu_share_pct !== null && c.wits_eudr_eu_share_pct !== undefined ? `${c.wits_eudr_eu_share_pct}%` : "—"}<br>
           Top: ${esc(c.top_commodity || "—")} · Tier: ${esc(c.eu_risk_tier)}
         `;
       });
