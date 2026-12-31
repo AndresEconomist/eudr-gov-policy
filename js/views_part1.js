@@ -158,7 +158,7 @@ export async function renderHome(mount) {
   const commSorted = Object.entries(commTotals).sort((a, b) => b[1] - a[1]);
   const maxBarVal = commSorted[0] ? commSorted[0][1] : 1;
 
-  // 5-tier botanical teal ramp for EU share of global EUDR exports (%, WITS 2022-25)
+  // 5-tier botanical teal ramp for % of covered-commodity exports sold to EU (WITS 2022-25)
   function dependenceShareFill(pct) {
     if (pct === null || pct === undefined) return "#ECEAE4";
     if (pct < 10) return "#E6ECEB";
@@ -177,7 +177,7 @@ export async function renderHome(mount) {
     return "#0E5A68";
   }
 
-  let mapMode = "value"; // "value" (10-yr €) default | "share" (WITS EU share of global EUDR exports %)
+  let mapMode = "value"; // "value" (10-yr €) default | "share" (% of covered-commodity exports sold to EU, WITS 2022-25)
   let selectedComm = null; // Optional clickable commodity filter on Homepage legend
 
   function drawHeroMap() {
@@ -631,14 +631,14 @@ async function renderDashboardTab(body, initialIso, initialComm = "All") {
     const hasWitsKpi = ov.wits_eudr_eu_share_pct !== null && ov.wits_eudr_eu_share_pct !== undefined;
     const kpi3Label = isFiltered
       ? `${currentComm} Value-Added Share`
-      : (hasWitsKpi ? "EU Share of Global EUDR Exports" : "EU-Export Dependency (10-Yr)");
+      : (hasWitsKpi ? "EU Share of Covered-Commodity Exports" : "EU-Export Dependency (10-Yr)");
     const kpi3Val = isFiltered
       ? `${cObj.processed_share_pct}%`
       : (hasWitsKpi ? `${ov.wits_eudr_eu_share_pct}%` : `${ov.eudr_10yr_share_pct}%`);
     const kpi3Sub = isFiltered
       ? "Share of processed products vs. raw material (competitiveness)"
       : (hasWitsKpi
-        ? `2022–25 WITS mirror · ${ov.wits_eudr_eu_share_of_world_total_pct}% of all global exports`
+        ? `2022–25 WITS · ${ov.wits_eudr_eu_share_of_world_total_pct}% of all exports (every product)`
         : `Share of total EU-27 exports (${fmtEur(ov.total_eu27_10yr_eur)})`);
     const kpi4Label = isFiltered ? `Top ${currentComm} Stage & Gateway` : "Primary Commodity & Gateway";
     const kpi4Val = isFiltered ? (destinations[0]?.country || "—") : (ov.top_commodity || "None");
@@ -775,7 +775,7 @@ async function renderDashboardTab(body, initialIso, initialComm = "All") {
       </div>
 
       <p style="font-size:0.8rem; color:var(--ink-muted);">
-        <strong>Sources:</strong> Eurostat Comext (DS-045409), EU-27 bilateral mirror imports (CIF, EUR), 2016–2025; UN Comtrade via World Bank WITS (HS 2022 mirror imports, 2022–2025) for EU share of global EUDR exports. Scope: Consolidated EUDR Annex I HS6. Removed 2025/2026 codes (${fmtEur(data.scope_context.removed_2025_2026_10yr_eur)}) and Dec 2027 additions (${fmtEur(data.scope_context.added_2026_eff_2027_10yr_eur)}) tracked separately.
+        <strong>Sources:</strong> Eurostat Comext (DS-045409), EU-27 bilateral mirror imports (CIF, EUR), 2016–2025; UN Comtrade via World Bank WITS (HS 2022 mirror imports, 2022–2025) for the EU’s share of each country’s exports in EUDR-covered commodities. Scope: Consolidated EUDR Annex I HS6. Removed 2025/2026 codes (${fmtEur(data.scope_context.removed_2025_2026_10yr_eur)}) and Dec 2027 additions (${fmtEur(data.scope_context.added_2026_eff_2027_10yr_eur)}) tracked separately.
       </p>
 
       <div class="next-step-footer">
@@ -847,7 +847,7 @@ async function renderAfricaOverviewTab(body) {
         <div class="control-group">
           <label>Map Lens:</label>
           <button class="tab-btn ${metric === "value" ? "active" : ""}" id="lens-val">Absolute EUDR Exposure (€)</button>
-          <button class="tab-btn ${metric === "share" ? "active" : ""}" id="lens-sh">EU Dependence (% of Global EUDR)</button>
+          <button class="tab-btn ${metric === "share" ? "active" : ""}" id="lens-sh">EU Share of Covered Exports (%)</button>
         </div>
         <span style="font-size:0.85rem; color:var(--ink-muted); margin-left:auto;">Click any country to open its detailed dashboard</span>
       </div>
@@ -866,14 +866,14 @@ async function renderAfricaOverviewTab(body) {
 
         <div class="card">
           <h3 style="margin:0 0 8px; font-size:1.1rem;">
-            ${metric === "value" ? "Top 12 African Exporters by 10-Year EUDR Value" : "Top 12 African Exporters by EU Share of Global EUDR (2022–25)"}
+            ${metric === "value" ? "Top 12 African Exporters by 10-Year EUDR Value" : "Top 12 African Exporters by EU Share of Covered Exports (2022–25)"}
           </h3>
           <p style="margin:0 0 12px; font-size:0.84rem; color:var(--ink-muted);">
             Total Africa to EU-27 (2016–2025): <strong>${fmtEur(overview.meta.total_10yr_eur)}</strong> (${fmtEur(overview.meta.total_2025_eur)} in 2025).
           </p>
           <table class="data-table">
             <thead>
-              <tr><th>Country</th><th>10-Yr EUDR</th><th>EU Global Share</th><th>EU Risk Tier</th></tr>
+              <tr><th>Country</th><th>10-Yr EUDR</th><th>Sold to EU</th><th>EU Risk Tier</th></tr>
             </thead>
             <tbody>
               ${top12.map((c) => `
@@ -917,7 +917,7 @@ async function renderAfricaOverviewTab(body) {
         tip.innerHTML = `
           <strong>${esc(c.name)}</strong><br>
           10-yr EUDR to EU: ${fmtEur(c.eudr_10yr_eur)}<br>
-          EU share of global EUDR (2022–25): ${c.wits_eudr_eu_share_pct !== null && c.wits_eudr_eu_share_pct !== undefined ? `${c.wits_eudr_eu_share_pct}%` : "—"}<br>
+          Share of covered exports sold to EU (2022–25): ${c.wits_eudr_eu_share_pct !== null && c.wits_eudr_eu_share_pct !== undefined ? `${c.wits_eudr_eu_share_pct}%` : "—"}<br>
           Top: ${esc(c.top_commodity || "—")} · Tier: ${esc(c.eu_risk_tier)}
         `;
       });
